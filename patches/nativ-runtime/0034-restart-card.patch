@@ -1,0 +1,156 @@
+diff --git a/runtime/ui/overlay.cpp b/runtime/ui/overlay.cpp
+index 1e66921..ff31918 100644
+--- a/runtime/ui/overlay.cpp
++++ b/runtime/ui/overlay.cpp
+@@ -216,6 +216,7 @@ static void intro_end(void); static void build_intro(void);
+ static std::atomic<bool> g_prep_card;             /* the shader prep card is up (in the menu's open state: the game paused, input to the card) */
+ static int g_prep_demo[3] = {-1, 0, 0};           /* RECOMP_OVERLAY_DUMP_UI=prep: the card with these numbers (done, total, seconds left) */
+ static void build_prep(void); static void build_prep_corner(float w, float hgt, int done, int total);
++static std::atomic<bool> g_opt_card, g_want_restart; static int g_opt_i, g_opt_v;   /* (VK3 patch 0034) the restart card: a game's option, its new value */
+ static std::atomic<bool> g_quit_card;             /* the quit card is (overlay_quit_confirm) */
+ static std::atomic<int> g_layout_ask, g_layout_answer;   /* the layout card: asked, and its answer (1 touch, 2 PS TV) */
+ static bool g_layout_card, g_layout_remember;
+@@ -281,7 +282,7 @@ void overlay_close(void) {   /* closing the menu resumes: a Game > Pause doesn't
+ 	if (g_layout_card) { g_layout_card = false; g_layout_ask = 0; g_layout_answer = 1; }   /* (Escape on the layout card: touch, the default) */
+ 	intro_end();
+ 	if (g_prep_card) { g_prep_card = false; gfx_gpu_shader_prep_skip(); }   /* (the card closed before the builds were done: Skip) */
+-	g_quit_card = false;
++	g_quit_card = false; g_opt_card = false;
+ 	g_open = false; g_paused = false; apply_pause();
+ }
+ void overlay_toggle(void) { if (g_open) overlay_close(); else overlay_open(); }
+@@ -303,6 +304,7 @@ void overlay_wheel_set(const char *title, const OverlayWheelItem *items, int n)
+ }
+ void overlay_wheel_sel(int sel) { g_wheel_s = sel; }
+ int overlay_wants_quit(void) { return g_want_quit.exchange(false); }
++int overlay_exit_code(void) { return g_want_restart ? OVERLAY_EXIT_RESTART : 0; }   /* (VK3 patch 0034) */
+ int overlay_quit_confirm(void) {   /* (window.c, on a request to close the window) 1: the card is up now; 0: it already was, or can't be: quit */
+ 	if (!g_ctx || !g_has_window || g_quit_card) return 0;
+ 	g_quit_card = true; overlay_open(); return 1;
+@@ -825,7 +827,7 @@ static void ctl_motion(void) {
+  * the touch screen (rows without a group), folded. A binding is a button: a click takes the next key or button. pad: a Vita button (PADB_), 100 + n the
+  * n-th extra action (window_padx_*), -1 none; pad2: held with it (shown, not changed); *_text: a thing that cannot be bound. */
+ typedef struct { const char *group, *label, *help, *key, *key_text; int pad, pad2; const char *pad_text; } GameCtlRow;
+-extern "C" { const GameCtlRow *game_control_rows(int *n) __attribute__((weak)); int game_kbm_option_page(int i) __attribute__((weak)); int window_kb_index(const char *setting); }
++extern "C" { const GameCtlRow *game_control_rows(int *n) __attribute__((weak)); int game_kbm_option_page(int i) __attribute__((weak)); int game_kbm_option_running(int i) __attribute__((weak)); int window_kb_index(const char *setting); }
+ static int g_ctl_row = -1;   /* the row whose binding is being taken (one button may stand in several rows) */
+ /* a frame: drawn on the page itself, as tall as its content was a frame ago. Not a child window: a pad's down went from a
+  * child's last row to the buttons under the page, not to the next child, which was still out of view */
+@@ -1060,7 +1062,12 @@ static void game_option_rows(int page) {   /* page: 0 Extras, 1 Controls (VK3 pa
+ 		while (game_kbm_option_choice && nw < 8 && *(names[nw] = game_kbm_option_choice(i, nw))) nw++;
+ 		if (nw > 1) { if (v < 0 || v >= nw) v = 0; hit = ui::segmented(names, nw, &v); }
+ 		else { bool on = v != 0; hit = ui::toggle("opt", &on); v = on; }
+-		if (hit) { settings_set_int(game_kbm_option_setting(i), v); settings_save(); }
++		if (hit && v != settings_int(game_kbm_option_setting(i), 0)) {
++			/* (VK3 patch 0034) one that is read as the game starts: the value of this run (-1: not such a one); another asks first */
++			const int now = game_kbm_option_running ? game_kbm_option_running(i) : -1;
++			if (now >= 0 && now != v) { g_opt_i = i; g_opt_v = v; g_opt_card = true; std::fprintf(stderr, "restart card: %s = %d (now %d)\n", game_kbm_option_setting(i), v, now); }
++			else { settings_set_int(game_kbm_option_setting(i), v); settings_save(); }
++		}
+ 		ImGui::PopID();
+ 	}
+ }
+@@ -2382,9 +2389,35 @@ static void build_quit(void) {
+ 	ImGui::End();
+ 	ImGui::PopStyleVar();
+ }
++/* ---- the restart card (VK3 patch 0034): a game's option that is read as the game starts was given another value. Restart now
++ * needs a launcher that starts the game again (RECOMP_CAN_RESTART=1: it knows the exit code); without one the game only quits */
++static void build_restart(void) {
++	const ImGuiViewport *vp = ImGui::GetMainViewport(); const float em = ImGui::GetFontSize();
++	ImGui::GetBackgroundDrawList()->AddRectFilled(vp->Pos, ImVec2(vp->Pos.x + vp->Size.x, vp->Pos.y + vp->Size.y), ui::u32(ui::bg, 0.55f));
++	const char *can = std::getenv("RECOMP_CAN_RESTART"); const bool again = can && *can == '1';
++	char title[160]; snprintf(title, sizeof title, "%s: %s", game_kbm_option_label(g_opt_i), game_kbm_option_choice(g_opt_i, g_opt_v));
++	ImGui::SetNextWindowPos(ImVec2(vp->Pos.x + vp->Size.x * 0.5f, vp->Pos.y + vp->Size.y * 0.5f), ImGuiCond_Always, ImVec2(0.5f, 0.5f));
++	ImGui::SetNextWindowSizeConstraints(ImVec2(fminf(vp->Size.x - 2 * em, 26 * em), 0), ImVec2(fminf(vp->Size.x - 2 * em, 26 * em), vp->Size.y));
++	ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(em * 1.4f, em * 1.2f));
++	ImGui::Begin("##restartcard", nullptr, ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_AlwaysAutoResize);
++	ui::heading(title, em * 1.35f);
++	ui::muted_wrapped(again ? "This needs a restart. If you restart now, progress since your last save will be lost." : "This needs a restart. If you quit now, progress since your last save will be lost.");
++	ImGui::Dummy(ImVec2(0, em * 0.3f));
++	int done = 0;   /* 1 now, 2 with the next start, 3 not at all */
++	if (ImGui::Button(again ? "Restart now" : "Quit now")) done = 1;
++	ImGui::SameLine(); if (ImGui::Button("At the next start")) done = 2;
++	ImGui::SameLine(); if (ImGui::IsWindowAppearing()) ImGui::SetKeyboardFocusHere();
++	if (ui::primary_button("Cancel")) done = 3;
++	ImGui::End();
++	ImGui::PopStyleVar();
++	if (!done || !g_opt_card) return;
++	g_opt_card = false; std::fprintf(stderr, "restart card: %s\n", done == 1 ? "now" : done == 2 ? "next start" : "cancel");
++	if (done < 3) { settings_set_int(game_kbm_option_setting(g_opt_i), g_opt_v); settings_save(); }
++	if (done == 1) { g_want_restart = again; g_want_quit = true; }
++}
+ void overlay_frame(SDL_GPUCommandBuffer *cmd, SDL_GPUTexture *target, uint32_t w, uint32_t h, double dt_s) {
+ 	if (!overlay_is_open()) return;
+-	render_frame(cmd, target, w, h, dt_s, g_has_window, g_quit_card ? build_quit : g_layout_card ? build_layout : g_prep_card ? build_prep : build_ui);
++	render_frame(cmd, target, w, h, dt_s, g_has_window, g_quit_card ? build_quit : g_opt_card ? build_restart : g_layout_card ? build_layout : g_prep_card ? build_prep : build_ui);
+ }
+ void overlay_marks(SDL_GPUCommandBuffer *cmd, SDL_GPUTexture *target, uint32_t w, uint32_t h, double dt_s, const OverlayMark *marks, int n, const float rear_rect[4]) {
+ 	metrics_set_window_size((int)w, (int)h);
+@@ -2441,6 +2474,7 @@ void overlay_render_forced(SDL_GPUDevice *device, SDL_GPUTexture *target, uint32
+ 		for (int i = 0; i < 3; i++) forced_frame(device, target, w, h, i == 2, [] { ImGuiIO &io = ImGui::GetIO(); build_osb(ImGui::GetBackgroundDrawList()); savedlg_ui_build(io.DisplaySize.x, io.DisplaySize.y); });
+ 		g_force_osb = false; savedlg_demo(SAVEDLG_NONE); return;
+ 	}
++	if (!strncmp(ui, "restart:", 8)) { if (sscanf(ui + 8, "%d:%d", &g_opt_i, &g_opt_v) == 2) for (int i = 0; i < 3; i++) forced_frame(device, target, w, h, i == 2, build_restart); return; }   /* (VK3 patch 0034: restart:<option>:<value>) */
+ 	if (!strcmp(ui, "quit")) { for (int i = 0; i < 3; i++) forced_frame(device, target, w, h, i == 2, build_quit); return; }   /* (the quit card) */
+ 	if (!strcmp(ui, "hud")) {   /* (VK3 patch 0011) a game's own HUD (game_hud_draw) over the last frame */
+ 		for (int i = 0; i < 3; i++) forced_frame(device, target, w, h, i == 2, [] { ImGuiIO &io = ImGui::GetIO(); build_game_hud(io.DisplaySize.x, io.DisplaySize.y, ImGui::GetTime()); });
+diff --git a/runtime/ui/overlay.h b/runtime/ui/overlay.h
+index a906471..938d5e7 100644
+--- a/runtime/ui/overlay.h
++++ b/runtime/ui/overlay.h
+@@ -89,6 +89,8 @@ void overlay_pad_added(void);
+ /* one-shot flags the Quit and Capture frame buttons set; window.c polls and clears them once a loop
+  * iteration, the same way it reacts to SDL_EVENT_QUIT and F12 */
+ int overlay_wants_quit(void);
++#define OVERLAY_EXIT_RESTART 86   /* (VK3 patch 0034) the exit code that asks the launcher to start the game again */
++int overlay_exit_code(void);   /* what to exit with once overlay_wants_quit said so: 0, or that */
+ int overlay_quit_confirm(void);   /* a request to close the window: 1 when the quit card is now up (stay), 0 to quit (it was up, or headless) */
+ int overlay_wants_capture(void);
+ 
+diff --git a/runtime/ui/window.c b/runtime/ui/window.c
+index 94c1d93..dadf939 100644
+--- a/runtime/ui/window.c
++++ b/runtime/ui/window.c
+@@ -1226,6 +1226,24 @@ static void dump_virtual_pad(void) {
+ 	virtual_pad = id; SDL_UpdateJoysticks();
+ 	fprintf(stderr, "RECOMP_OVERLAY_DUMP_PAD: %s attached (id %u, gamepad type %d)\n", d.name, (unsigned)id, id ? (int)SDL_GetGamepadTypeForID(id) : -1);
+ }
++/* (VK3 patch 0034) RECOMP_CLICK_SCRIPT="frame+ms:x:y,..." (a test's, with RECOMP_TEST_WINDOW=1): the left button at that point,
++ * x and y in thousandths of the window, through the window's own events */
++static void click_script_tick(void) {
++	extern uint64_t display_frames(void); static const char *s; static bool got; static uint64_t seen; static int at, step;
++	if (!got) { got = true; s = getenv("RECOMP_CLICK_SCRIPT"); }
++	if (!s || !*s || !win) return;
++	const char *p = s; for (int i = 0; i < at && p; i++) { p = strchr(p, ','); if (p) p++; }
++	unsigned long long fr; unsigned ms, x, y;
++	if (!p || sscanf(p, "%llu+%u:%u:%u", &fr, &ms, &x, &y) != 4 || display_frames() < fr) return;
++	if (!seen) seen = now_us();
++	if ((now_us() - seen) / 1000 < ms + 100u * step) return;
++	int w, h; SDL_GetWindowSize(win, &w, &h); SDL_Event e; SDL_zero(e);
++	if (!step) { e.type = SDL_EVENT_MOUSE_MOTION; e.motion.windowID = SDL_GetWindowID(win); e.motion.x = x * w / 1000.0f; e.motion.y = y * h / 1000.0f; }
++	else { e.type = step == 1 ? SDL_EVENT_MOUSE_BUTTON_DOWN : SDL_EVENT_MOUSE_BUTTON_UP; e.button.windowID = SDL_GetWindowID(win); e.button.button = SDL_BUTTON_LEFT; e.button.down = step == 1; e.button.clicks = 1; e.button.x = x * w / 1000.0f; e.button.y = y * h / 1000.0f; }
++	SDL_PushEvent(&e);
++	if (!step) fprintf(stderr, "    click script: %u:%u of %dx%d\n", x, y, w, h);
++	if (++step == 3) { step = 0; at++; }
++}
+ /* (VK3 patch 0032) RECOMP_PAD_SCRIPT="frame+ms-ms:name[+name],..." (a test's, with RECOMP_TEST_WINDOW=1): a virtual controller
+  * (its kind: RECOMP_OVERLAY_DUMP_PAD, else xbox) whose buttons and sticks are held for those milliseconds counted from the
+  * moment that frame was reached (a radial menu stops the frames, not the clock). Names: SDL's buttons (a, b, rightstick,
+@@ -1640,6 +1658,7 @@ void window_run(void *(*fn)(void *), void *arg) {
+ 		finger_script();
+ 		if (overlay_is_open()) padx_held = padx_pressed = 0;   /* (VK3 patch 0032: a release under the menu is the menu's) */
+ 		pad_script_tick();
++		click_script_tick();
+ 		ff_poll();   /* (VK3 patch 0005) */
+ 		wheel_tick();   /* (VK3 patch 0007) */
+ 		while (SDL_PollEvent(&e)) {
+@@ -2088,7 +2107,7 @@ void window_run(void *(*fn)(void *), void *arg) {
+ 			}
+ 			was_open = open;
+ 		}
+-		if (overlay_wants_quit()) { extern void host_summary(const char *why); extern void gfx_gpu_quit(void); host_summary("window closed"); gfx_gpu_quit(); _exit(0); }
++		if (overlay_wants_quit()) { extern void host_summary(const char *why); extern void gfx_gpu_quit(void); host_summary("window closed"); gfx_gpu_quit(); _exit(overlay_exit_code()); }
+ 		if (overlay_wants_capture()) { extern void gfxcap_request(void); gfxcap_request(); fprintf(stderr, "capture requested (overlay)\n"); }
+ 
+ 

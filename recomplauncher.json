@@ -1,0 +1,138 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Valhalla Knights 3 GOLD: The Complete PC Overhaul",
+  "repo": "caesarnothere/vk3g-recomp",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your copy of the Japanese GOLD edition, PCSG00307",
+      "help": "The folder (or .zip / .7z) copied from your Vita with NoNpDrm: app, patch and addcont. The update, all DLC and the licences are found by themselves. More DLC can be added later with Open DLC Folder.",
+      "role": "game",
+      "formats": [
+        { "type": "folder" },
+        { "type": "file", "extensions": ["zip", "7z", "rar", "vpk", "pkg"] }
+      ]
+    },
+    {
+      "id": "firmware",
+      "label": "PS Vita firmware 3.74 (PSVUPDAT.PUP)",
+      "help": "A free download from Sony's support site. The game uses a few system libraries from it.",
+      "role": "other",
+      "formats": [{ "type": "file", "extensions": ["pup"] }]
+    },
+    {
+      "id": "update",
+      "label": "Update 1.05",
+      "help": "The game cannot be built without it. Only when it is not in your copy: the folder patch\\PCSG00307, an archive or a .pkg file.",
+      "role": "update",
+      "optional": true,
+      "formats": [
+        { "type": "folder" },
+        { "type": "file", "extensions": ["zip", "7z", "rar", "vpk", "pkg"] }
+      ]
+    },
+    {
+      "id": "licence",
+      "label": "Licence of the game",
+      "help": "Only when it is not in your copy: work.bin, a .rif file or a text file with the zRIF line.",
+      "role": "key",
+      "optional": true,
+      "formats": [{ "type": "file", "extensions": ["bin", "rif", "txt"] }]
+    }
+  ],
+  "start": {
+    "program": ["Valhalla Knights 3 GOLD.exe"],
+    "args": ["--play"]
+  },
+  "prepare": {
+    "program": ["Valhalla Knights 3 GOLD.exe"],
+    "args": [
+      "prepare",
+      "--from={input:game}",
+      "--firmware={input:firmware}",
+      "--update={input:update}",
+      "--licence={input:licence}",
+      "--to={data}"
+    ],
+    "label": "The game, built on your PC from your copy, in English",
+    "done": ["{data}/installed.txt", "{data}/game/decrypted/PCSG00307/recomp/game_host.exe"],
+    "keeps_copy": true
+  },
+  "saves": ["{data}/saves", "{data}/settings/settings.ini"],
+  "folders": {
+    "game": [{ "path": "{data}/game" }],
+    "logs": [{ "path": "{data}/logs" }],
+    "dlc": [{ "path": "{data}/dlc" }],
+    "saves": [{ "path": "{data}/saves" }]
+  },
+  "actions": [
+    { "id": "dlc", "label": "Open DLC Folder", "help": "Put DLC packs here, as folders or archives, with their licences. They are added at the next start.", "open": "dlc" },
+    { "id": "saves", "label": "Open Saves Folder", "open": "saves" },
+    { "id": "logs", "label": "Open Logs Folder", "open": "logs" }
+  ],
+  "config": [
+    { "id": "main", "format": "ini", "file": [{ "path": "{data}/settings/settings.ini" }] },
+    { "id": "game", "format": "ini", "file": [{ "path": "{data}/game/decrypted/PCSG00307/recomp/settings.ini" }] }
+  ],
+  "settings": [
+    {
+      "id": "resolution",
+      "label": "Resolution",
+      "help": "What the game draws at. 1x is the Vita's own.",
+      "choices": [
+        { "label": "1x (544p)", "set": { "render_scale": "1" } },
+        { "label": "2x (1088p)", "set": { "render_scale": "2" } },
+        { "label": "3x (1632p)", "set": { "render_scale": "3" } },
+        { "label": "4x (4K)", "set": { "render_scale": "4" } },
+        { "label": "5x", "set": { "render_scale": "5" } },
+        { "label": "6x", "set": { "render_scale": "6" } }
+      ],
+      "defaults": { "render_scale": "1" }
+    },
+    {
+      "id": "fullscreen",
+      "label": "Fullscreen",
+      "choices": [
+        { "label": "Off", "set": { "fullscreen": "0" } },
+        { "label": "On", "set": { "fullscreen": "1" } }
+      ],
+      "defaults": { "fullscreen": "0" }
+    },
+    {
+      "id": "frame_rate",
+      "label": "Frame Rate",
+      "help": "30 is the game's own. The others are experimental.",
+      "in": "game",
+      "choices": [
+        { "label": "30", "set": { "frame_rate": "30" } },
+        { "label": "60", "set": { "frame_rate": "60" } },
+        { "label": "100", "set": { "frame_rate": "100" } },
+        { "label": "120", "set": { "frame_rate": "120" } },
+        { "label": "144", "set": { "frame_rate": "144" } },
+        { "label": "Unlocked", "set": { "frame_rate": "1000" } }
+      ],
+      "defaults": { "frame_rate": "30" }
+    },
+    {
+      "id": "aspect",
+      "label": "Picture",
+      "help": "How the game's 16:9 picture meets a window of another shape.",
+      "choices": [
+        { "label": "Fit", "set": { "aspect": "fit" } },
+        { "label": "Stretch", "set": { "aspect": "stretch" } },
+        { "label": "Fill", "set": { "aspect": "fill" } }
+      ],
+      "defaults": { "aspect": "fit" }
+    },
+    {
+      "id": "volume",
+      "label": "Volume",
+      "slider": { "key": "volume", "min": 0, "max": 1, "step": 0.05, "format": "%g" },
+      "defaults": { "volume": "1" }
+    }
+  ],
+  "system": {
+    "windows": { "version": "10.0.18362", "graphics": { "vulkan": "1.1" } }
+  }
+}

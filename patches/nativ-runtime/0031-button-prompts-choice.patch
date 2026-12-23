@@ -1,0 +1,31 @@
+diff --git a/runtime/ui/overlay.cpp b/runtime/ui/overlay.cpp
+--- a/runtime/ui/overlay.cpp
++++ b/runtime/ui/overlay.cpp
+@@ -916,13 +916,14 @@
+ 			ImGui::PopID();
+ 		}
+ 		if (game_kbm_option_count) for (int i = 0, n = game_kbm_option_count(); i < n; i++) {
+-			bool on = settings_int(game_kbm_option_setting(i), 0) != 0;
++			int v = settings_int(game_kbm_option_setting(i), 0);
+ 			ui::row(game_kbm_option_label(i), game_kbm_option_help ? game_kbm_option_help(i) : nullptr);
+ 			ImGui::PushID(3000 + i);
+-			const char *w0 = game_kbm_option_choice ? game_kbm_option_choice(i, 0) : ""; bool hit;
+-			if (*w0) { const char *const names[2] = {w0, game_kbm_option_choice(i, 1)}; int v = on; hit = ui::segmented(names, 2, &v); on = v != 0; }
+-			else hit = ui::toggle("opt", &on);
+-			if (hit) { settings_set_int(game_kbm_option_setting(i), on ? 1 : 0); settings_save(); }
++			const char *names[8]; int nw = 0; bool hit;   /* (VK3 patch 0031: up to 8 words, the setting their number) */
++			while (game_kbm_option_choice && nw < 8 && *(names[nw] = game_kbm_option_choice(i, nw))) nw++;
++			if (nw > 1) { if (v < 0 || v >= nw) v = 0; hit = ui::segmented(names, nw, &v); }
++			else { bool on = v != 0; hit = ui::toggle("opt", &on); v = on; }
++			if (hit) { settings_set_int(game_kbm_option_setting(i), v); settings_save(); }
+ 			ImGui::PopID();
+ 		}
+ 		ui::rows_end();
+@@ -1660,6 +1661,7 @@
+ 	return type;
+ }
+ static bool steam_deck(void) { const char *d = std::getenv("SteamDeck"); return d && !strcmp(d, "1"); }
++extern "C" int window_pad_family(void) { return pad_family(player_pad_type(), steam_deck()); }   /* (VK3 patch 0031) the kind of the player's pad (pad_family.h), for a game's own button prompts */
+ /* a touch screen is there (SDL's direct touch devices; RECOMP_OVERLAY_DUMP_TOUCH=1: as if, for a dump) */
+ static bool touch_screen_present(void) {
+ 	if (std::getenv("RECOMP_OVERLAY_DUMP_TOUCH") && atoi(std::getenv("RECOMP_OVERLAY_DUMP_TOUCH"))) return true;

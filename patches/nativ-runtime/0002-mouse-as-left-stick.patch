@@ -1,0 +1,19 @@
+--- a/runtime/ui/window.c
++++ b/runtime/ui/window.c
+@@ -1539,7 +1539,15 @@
+ 					float m2 = dz + m * (1 - dz); if (m2 > 1) m2 = 1;
+ 					ox = vx * m2 / m; oy = vy * m2 / m;
+ 				} else ox = oy = 0;
+-				sticks[2] = (uint8_t)lroundf(127.5f + ox * 127.5f); sticks[3] = (uint8_t)lroundf(127.5f + oy * 127.5f);
++				/* "mouse_stick" (VK3 patch 0002): "right", the default, the mouse is the look; "left": it is the left stick
++				 * (the movement) instead -- the move keys, held, win over it -- and the right stick is its keys alone */
++				static int mouse_left = -1;
++				if (mouse_left < 0) { char mb[16]; mouse_left = !strcmp(settings_str("mouse_stick", "right", mb, sizeof mb), "left"); }
++				const uint8_t mx = (uint8_t)lroundf(127.5f + ox * 127.5f), my = (uint8_t)lroundf(127.5f + oy * 127.5f);
++				if (mouse_left) {
++					if (!(kb_binds[KB_MOVE_UP].held | kb_binds[KB_MOVE_DOWN].held | kb_binds[KB_MOVE_LEFT].held | kb_binds[KB_MOVE_RIGHT].held)) { sticks[0] = mx; sticks[1] = my; }
++					sticks[2] = sticks[3] = 128;
++				} else { sticks[2] = mx; sticks[3] = my; }
+ 				/* the right stick's keys (I J K L): held, they are the stick, over the mouse (KB-MAP) */
+ 				uint8_t rx, ry;
+ 				if (kb_stick(kb_binds[KB_LOOK_UP].held, kb_binds[KB_LOOK_DOWN].held, kb_binds[KB_LOOK_LEFT].held, kb_binds[KB_LOOK_RIGHT].held, &rx, &ry)) { sticks[2] = rx; sticks[3] = ry; vx = vy = 0; }

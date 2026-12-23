@@ -1,0 +1,694 @@
+diff --git a/runtime/ui/overlay.cpp b/runtime/ui/overlay.cpp
+index 0613155..1e66921 100644
+--- a/runtime/ui/overlay.cpp
++++ b/runtime/ui/overlay.cpp
+@@ -75,6 +75,7 @@
+ #include <atomic>
+ #include <cfloat>
+ #include <cmath>
++#include <algorithm>
+ #include <cstdio>
+ #include <cstdlib>
+ #include <cstring>
+@@ -315,6 +316,7 @@ extern "C" { int window_kb_count(void); const char *window_kb_label(int i); cons
+              void window_kb_bind(int i, SDL_Keycode k); void window_kb_reset(void); int window_kbm_active(void); SDL_Keycode window_kb_key(int i); }
+ extern "C" { int window_pad_count(void); const char *window_pad_label(int i); const char *window_pad_button_name(int i);
+              int window_pad_bind(int i, int button); void window_pad_reset(void);
++             int window_padx_count(void); const char *window_padx_label(int i); const char *window_padx_button_name(int i); int window_padx_bind(int i, int button);   /* (VK3 patch 0032) */
+              const char *window_pad_group(int i); int window_pad_order(int k); }
+ static int g_rebind = -1;   /* the Controls page's Rebind: the next key pressed goes to this action */
+ static bool g_speed_rebind;   /* (VK3 patch 0005) the Game page's fast-forward key: the next key pressed becomes it (Escape cancels) */
+@@ -338,6 +340,8 @@ static void game_bind_set(const char *name) {
+ 	settings_set_str(game_kbm_action_setting(g_game_rebind), name); settings_save(); g_game_rebind = -1;
+ 	if (game_kbm_reload) game_kbm_reload();
+ }
++/* (VK3 patch 0032) the capture's answer: rows from 100 on are the extra actions */
++static bool pad_rebind_to(int button) { return (g_pad_rebind >= 100 ? window_padx_bind(g_pad_rebind - 100, button) : window_pad_bind(g_pad_rebind, button)) != 0; }
+ int overlay_pad_capturing(void) { return g_pad_rebind >= 0; }   /* (PAD-MAP: window.c leaves the PS button's press to the capture) */
+ void overlay_process_event(const SDL_Event *event) {
+ 	if (!g_ctx || !g_has_window) return;
+@@ -367,12 +371,13 @@ void overlay_process_event(const SDL_Event *event) {
+ 	                            * a nameless button (a paddle, Misc) is refused and keeps the capture; a trigger pulled
+ 	                            * past ~37% is a button too, and Guide (PAD-MAP); Escape or B cancels (a gamepad press
+ 	                            * would be a binding, so cancel is the keyboard's) */
+-		if (event->type == SDL_EVENT_GAMEPAD_BUTTON_DOWN) { if (window_pad_bind(g_pad_rebind, event->gbutton.button)) g_pad_rebind = -1; return; }
+-		if (event->type == SDL_EVENT_GAMEPAD_BUTTON_UP) return;
++		if (event->type == SDL_EVENT_GAMEPAD_BUTTON_DOWN) { if (pad_rebind_to(event->gbutton.button)) g_pad_rebind = -1; return; }
++		/* (VK3 patch 0032: a release goes on to the menu below: the A that began the capture, swallowed, stayed held and the next A did nothing) */
+ 		if (event->type == SDL_EVENT_GAMEPAD_AXIS_MOTION && (event->gaxis.axis == SDL_GAMEPAD_AXIS_LEFT_TRIGGER || event->gaxis.axis == SDL_GAMEPAD_AXIS_RIGHT_TRIGGER)) {
+-			if (event->gaxis.value > 12000 && window_pad_bind(g_pad_rebind, event->gaxis.axis == SDL_GAMEPAD_AXIS_RIGHT_TRIGGER ? PAD_TRIGGER_RIGHT : PAD_TRIGGER_LEFT)) g_pad_rebind = -1;
++			if (event->gaxis.value > 12000 && pad_rebind_to(event->gaxis.axis == SDL_GAMEPAD_AXIS_RIGHT_TRIGGER ? PAD_TRIGGER_RIGHT : PAD_TRIGGER_LEFT)) g_pad_rebind = -1;
+ 			return;
+ 		}
++		if (event->type == SDL_EVENT_KEY_DOWN && !event->key.repeat && event->key.key == SDLK_DELETE && g_pad_rebind >= 100) { pad_rebind_to(-1); g_pad_rebind = -1; return; }
+ 		if (event->type == SDL_EVENT_KEY_DOWN && !event->key.repeat && (event->key.key == SDLK_ESCAPE || event->key.key == SDLK_B)) { g_pad_rebind = -1; return; }
+ 	}
+ 	ImGui::SetCurrentContext(g_ctx);
+@@ -442,12 +447,8 @@ static void set_osd(int level) { metrics_osd_set(level); settings_set_int("osd",
+  * beside them -- keep in sync with its event loop). The bar's own shortcut texts name the same keys. */
+ static const char *const g_shortcuts[][3] = {
+ 	{"sb.menu", "sb.menu_kbd", "sb.menu_pad"},
+-	{"sb.osd", "F1", "-"},
+-	{"sb.res", "F2", "-"},
+-	{"sb.lamp", "F7", "-"},
+ 	{"sb.capture", "F12", "-"},
+ 	{"sb.mark", "F5", "-"},
+-	{"sb.gyro", "-", "R3"},
+ };
+ static void volume_slider(void) {   /* (the bar's Game menu) */
+ 	prefs_load();
+@@ -734,87 +735,229 @@ static void shortcuts_row(int i, const char **a, const char **k, const char **p)
+ }   /* (U12b) key names fall through ui_tr */
+ static void controls_row_tr(int i, const char **a, const char **k, const char **p) { window_controls_row(i, a, k, p); *a = ui_tr(*a); *k = ui_tr(*k); *p = ui_tr(*p); }   /* (MAP-UI: catalog ids) */
+ static int player_pad_type(void); static bool steam_deck(void);   /* (below: the pad in hand, for its own button names) */
++static void ctl_play(void) {
++	ui::row(ui_tr("ctrl.play_with"), window_kbm_active() ? ui_tr("ctrl.play_with_kbm") : ui_tr("ctrl.play_with_pad"), note_s("input_mode"));
++	{	static const char *const ids[3] = {"auto", "pad", "kbm"}; char t0[48], t1[48], t2[48];
++		const char *names[3] = {tr_suf(ui_tr("ctrl.in_auto"), "##in", t0, sizeof t0), tr_suf(ui_tr("common.controller"), "##in", t1, sizeof t1),
++		                        tr_suf(ui_tr("ctrl.in_kbm"), "##in", t2, sizeof t2)};
++		char cur[8]; settings_str("input_mode", "auto", cur, sizeof cur);
++		int v = 0; for (int i = 0; i < 3; i++) if (!strcmp(cur, ids[i])) v = i;
++		if (ui::segmented(names, 3, &v)) { settings_set_str("input_mode", ids[v]); save_settings(); }
++	}
++	ui::row(ui_tr("ctrl.pad_device"), ui_tr("ctrl.pad_device_help"), note_s("pad_device"));   /* (UI-02b: the game switches as the menu closes) */
++	device_choice("pd", "pad_device", pad_list());
++}
++static void ctl_mouse_mode(void) {
++	ui::row(ui_tr("ctrl.mouse_look"), ui_tr("ctrl.mouse_look_help"), note_int("mouse_look", settings_int("mouse_look", 1)));
++	{ bool look = settings_int("mouse_look", 1) != 0; if (ui::toggle("ml", &look)) { settings_set_int("mouse_look", look ? 1 : 0); save_settings(); } }
++	ui::row(ui_tr("ctrl.mouse_aim"), ui_tr("ctrl.mouse_aim_help"), note_int("raw_look", window_raw_look()));
++	{ char t0[48], t1[48];
++		const char *names[2] = {tr_suf(ui_tr("ctrl.aim_direct"), "##ma", t0, sizeof t0), tr_suf(ui_tr("ctrl.aim_stick"), "##ma", t1, sizeof t1)};
++		int v = window_raw_look() ? 0 : 1; if (ui::segmented(names, 2, &v)) window_set_raw_look(v == 0); }
++}
++static void ctl_mouse(void) {
++	ui::row(ui_tr("ctrl.mouse_sens"), nullptr, note_flt("mouse_sens", settings_float("mouse_sens", 1.0)));
++	{ static float sens = -1; static int epoch; if (sens < 0 || epoch != g_prefs_epoch) { sens = (float)settings_float("mouse_sens", 1.0); epoch = g_prefs_epoch; } ImGui::SetNextItemWidth(-FLT_MIN);
++	  if (ui::slider_float("##ms", &sens, 0.1f, 5.0f, "%.2f×", ImGuiSliderFlags_Logarithmic)) { settings_set_float("mouse_sens", sens); save_settings(); } }
++	ui::row(ui_tr("ctrl.mouse_invert"), nullptr, note_int("mouse_invert", settings_int("mouse_invert", 0)));
++	{ bool inv = settings_int("mouse_invert", 0) != 0; if (ui::toggle("mi", &inv)) { settings_set_int("mouse_invert", inv ? 1 : 0); save_settings(); } }
++}
++static void ctl_shoulder(void) {
++	ui::row(ui_tr("ctrl.shoulder"), ui_tr("ctrl.shoulder_help"), note_s("shoulder_buttons"));
++	{ char t0[48], t1[48];
++		const char *names[2] = {tr_suf(ui_tr("ctrl.shoulder_trig"), "##sb", t0, sizeof t0), tr_suf(ui_tr("ctrl.shoulder_bump"), "##sb", t1, sizeof t1)};
++		char cur[16]; int v = !strcmp(settings_str("shoulder_buttons", "triggers", cur, sizeof cur), "bumpers");
++		if (ui::segmented(names, 2, &v)) { settings_set_str("shoulder_buttons", v ? "bumpers" : "triggers"); save_settings(); } }
++}
++static void ctl_touch_speed(void) {
++	ui::row(ui_tr("ctrl.touch_speed"), ui_tr("ctrl.touch_speed_help"), note_flt("touch_cursor_speed", settings_float("touch_cursor_speed", 1.0)));
++	ImGui::SetNextItemWidth(-FLT_MIN); if (ui::slider_float("##tcs", &P.tcs, 0.25f, 3.0f, "%.2f×")) set_tcs(P.tcs);
++}
++static void ctl_osb(void) {
++	ui::row(ui_tr("ctrl.osb"), ui_tr("ctrl.osb_help"), note_s("osb"));   /* (UI-01n) */
++	{ char t0[48], t1[48], t2[48];
++		const char *names[3] = {tr_suf(ui_tr("ctrl.osb_auto"), "##osb", t0, sizeof t0), tr_suf(ui_tr("ctrl.osb_on"), "##osb", t1, sizeof t1), tr_suf(ui_tr("ctrl.osb_off"), "##osb", t2, sizeof t2)};
++		char cur[8]; settings_str("osb", "auto", cur, sizeof cur); int v = !strcmp(cur, "on") ? 1 : !strcmp(cur, "off") ? 2 : 0;
++		if (ui::segmented(names, 3, &v)) { settings_set_str("osb", v == 1 ? "on" : v == 2 ? "off" : "auto"); save_settings(); } }
++	ui::row(ui_tr("ctrl.osb_size"), nullptr, note_flt("osb_size", settings_float("osb_size", 1.0)));
++	{ static float sz = -1; static int epoch; if (sz < 0 || epoch != g_prefs_epoch) { sz = (float)settings_float("osb_size", 1.0); epoch = g_prefs_epoch; } ImGui::SetNextItemWidth(-FLT_MIN);
++	  if (ui::slider_float("##osbs", &sz, 0.75f, 1.5f, "%.2f×")) { settings_set_float("osb_size", sz); save_settings(); } }
++}
++static void ctl_sticks(void) {
++	static const char *const keys[4] = {"stick_l_sens", "stick_l_dead", "stick_r_sens", "stick_r_dead"};
++	static const char *const names[4] = {"ctrl.stick_l_sens", "ctrl.stick_l_dead", "ctrl.stick_r_sens", "ctrl.stick_r_dead"};
++	static float val[4]; static int epoch = -1;
++	if (epoch != g_prefs_epoch) { for (int i = 0; i < 4; i++) val[i] = (float)settings_float(keys[i], i & 1 ? 0.0 : 1.0) * (i & 1 ? 100.0f : 1.0f); epoch = g_prefs_epoch; }
++	for (int i = 0; i < 4; i++) {
++		const bool dead = i & 1;
++		ui::row(ui_tr(names[i]), ui_tr(dead ? "ctrl.stick_dead_help" : "ctrl.stick_sens_help"), note_flt(keys[i], settings_float(keys[i], dead ? 0.0 : 1.0)));
++		char id[16]; std::snprintf(id, sizeof id, "##stk%d", i);
++		ImGui::SetNextItemWidth(-FLT_MIN);
++		if (dead ? ui::slider_float(id, &val[i], 0.0f, 30.0f, "%.0f%%") : ui::slider_float(id, &val[i], 0.5f, 2.0f, "%.2f×")) {
++			settings_set_float(keys[i], dead ? val[i] / 100.0f : val[i]); save_settings();
++		}
++	}
++}
++static void ctl_motion(void) {
++	ui::row(ui_tr("ctrl.gyro"), window_gyro_present() ? ui_tr("ctrl.gyro_present") : ui_tr("ctrl.gyro_absent"), note_int("gyro", P.gyro));
++	{ bool on = P.gyro != 0; if (ui::toggle("gy", &on)) set_gyro(on); }
++	ui::row(ui_tr("ctrl.gyro_pose"), ui_tr("ctrl.gyro_pose_help"), note_s("gyro_pose"));
++	{ char t0[48], t1[48];
++		const char *names[2] = {tr_suf(ui_tr("ctrl.gyro_upright"), "##gp", t0, sizeof t0), tr_suf(ui_tr("ctrl.gyro_flat"), "##gp", t1, sizeof t1)};
++		int v = P.gyro_flat ? 1 : 0; if (ui::segmented(names, 2, &v)) set_gyro_pose(v); }
++	ui::row(ui_tr("ctrl.gyro_sens"), nullptr, note_flt("gyro_sens", settings_float("gyro_sens", 1.0)));
++	ImGui::SetNextItemWidth(-FLT_MIN); if (ui::slider_float("##gs", &P.gyro_sens, 0.25f, 3.0f, "%.2f×")) set_gyro_sens(P.gyro_sens);
++	ui::row(ui_tr("ctrl.recentre"), ui_tr("ctrl.recentre_help"));
++	if (ImGui::Button(ui_tr("ctrl.recentre_btn"))) motion_recenter();
++	ui::row(ui_tr("ctrl.camera"), ui_tr("ctrl.camera_help"), note_s("camera"));
++	{	static const char *const ids[3] = {"light", "webcam", "dark"}; char t0[48], t1[48], t2[48];
++		const char *names[3] = {tr_suf(ui_tr("ctrl.cam_lamp"), "##cam", t0, sizeof t0), tr_suf(ui_tr("ctrl.cam_webcam"), "##cam", t1, sizeof t1),
++		                        tr_suf(ui_tr("ctrl.cam_dark"), "##cam", t2, sizeof t2)};
++		char cur[16]; settings_str("camera", "light", cur, sizeof cur);
++		int v = 0; for (int i = 0; i < 3; i++) if (!strcmp(cur, ids[i])) v = i;
++		if (ui::segmented(names, 3, &v)) { settings_set_str("camera", ids[v]); save_settings(); }
++		if (v == 0) { bool lit = camera_light() != 0; ImGui::SameLine(); ImGui::TextDisabled("%s", ui_tr("ctrl.cam_lamp_lbl")); ImGui::SameLine(); if (ui::toggle("lamp", &lit)) camera_light_set(lit ? 1 : 0); }
++		if (v == 1) { ImGui::TextDisabled("%s", ui_tr("ctrl.cam_device")); device_choice("cd", "camera_device", camera_list()); }   /* (UI-02b) */
++	}
++}
++/* (VK3 patch 0032) a game that lists its controls itself (game_control_rows in its hooks.c): what each thing is done with, the key and
++ * the controller's button side by side, in framed groups by what they are for; under them the devices' settings; last what
++ * the touch screen (rows without a group), folded. A binding is a button: a click takes the next key or button. pad: a Vita button (PADB_), 100 + n the
++ * n-th extra action (window_padx_*), -1 none; pad2: held with it (shown, not changed); *_text: a thing that cannot be bound. */
++typedef struct { const char *group, *label, *help, *key, *key_text; int pad, pad2; const char *pad_text; } GameCtlRow;
++extern "C" { const GameCtlRow *game_control_rows(int *n) __attribute__((weak)); int game_kbm_option_page(int i) __attribute__((weak)); int window_kb_index(const char *setting); }
++static int g_ctl_row = -1;   /* the row whose binding is being taken (one button may stand in several rows) */
++/* a frame: drawn on the page itself, as tall as its content was a frame ago. Not a child window: a pad's down went from a
++ * child's last row to the buttons under the page, not to the next child, which was still out of view */
++static float g_fr_y, g_fr_w0, g_fr_w1, g_fr_pad;
++static void frame_begin(const char *title) {
++	ImGuiWindow *w = ImGui::GetCurrentWindow(); const float em = ImGui::GetFontSize();
++	ImGui::Dummy(ImVec2(0, em * 0.15f)); ImGui::PushID(title);
++	const ImVec2 at = ImGui::GetCursorScreenPos(); const float h = ImGui::GetStateStorage()->GetFloat(ImGui::GetID("h")), x1 = at.x + ImGui::GetContentRegionAvail().x;
++	if (h > 0) { const float r = ImGui::GetStyle().ChildRounding; w->DrawList->AddRectFilled(at, ImVec2(x1, at.y + h), ui::u32(ImVec4(1, 1, 1, 0.025f)), r); w->DrawList->AddRect(at, ImVec2(x1, at.y + h), ImGui::GetColorU32(ImGuiCol_Border), r); }
++	g_fr_y = at.y; g_fr_pad = em * 0.9f; g_fr_w0 = w->WorkRect.Max.x; g_fr_w1 = w->ContentRegionRect.Max.x;
++	w->WorkRect.Max.x -= g_fr_pad; w->ContentRegionRect.Max.x -= g_fr_pad;
++	ImGui::Indent(g_fr_pad); ImGui::SetCursorScreenPos(ImVec2(at.x + g_fr_pad, at.y + em * 0.7f));
++	ImGui::PushStyleColor(ImGuiCol_Text, ui::accent); ImGui::TextUnformatted(title); ImGui::PopStyleColor();
++}
++static void frame_end(void) {
++	ImGuiWindow *w = ImGui::GetCurrentWindow(); const float em = ImGui::GetFontSize();
++	ImGui::Unindent(g_fr_pad); w->WorkRect.Max.x = g_fr_w0; w->ContentRegionRect.Max.x = g_fr_w1;
++	ImGui::Dummy(ImVec2(0, em * 0.4f));
++	ImGui::GetStateStorage()->SetFloat(ImGui::GetID("h"), ImGui::GetCursorScreenPos().y - ImGui::GetStyle().ItemSpacing.y - g_fr_y); ImGui::PopID();
++}
++static void ctl_stop(void) { g_rebind = g_game_rebind = g_pad_rebind = -1; g_speed_rebind = false; }
++static int ctl_action(const char *setting) { for (int i = 0, n = game_kbm_action_count ? game_kbm_action_count() : 0; i < n; i++) if (!strcmp(game_kbm_action_setting(i), setting)) return i; return -1; }
++static bool ctl_bind(const char *id, const char *s, bool taking, const char *ask, bool set) {   /* a binding: a button with its name; the one being taken lit */
++	char b[96]; snprintf(b, sizeof b, "%s###%s", taking ? ask : s, id);
++	ImGui::PushStyleColor(ImGuiCol_Text, taking ? ui::accent : set ? ui::text : ui::muted);
++	const bool hit = ImGui::Button(b, ImVec2(std::min(ImGui::GetFontSize() * 10.5f, ImGui::GetContentRegionAvail().x), 0));
++	ImGui::PopStyleColor(); return hit;
++}
++static const char *ctl_pad_name(int pad, int fam) {
++	const char *nm = pad_phys_label(fam, pad >= 100 ? window_padx_button_name(pad - 100) : window_pad_button_name(pad));
++	return !strncmp(nm, "btn.", 4) ? ui_tr(nm) : nm;
++}
++static void ctl_row(const GameCtlRow *r, int i, int fam) {
++	ImGui::TableNextRow(); const float y0 = ImGui::GetCursorScreenPos().y;
++	ImGui::TableNextColumn(); const float x0 = ImGui::GetCursorScreenPos().x; ImGui::AlignTextToFramePadding(); ImGui::TextUnformatted(r->label);
++	ImGui::PushID(4000 + i);
++	const bool mine = g_ctl_row == i;
++	ImGui::TableNextColumn();
++	if (r->key) {
++		const int kb = window_kb_index(r->key), act = kb >= 0 ? -1 : ctl_action(r->key); const bool ff = !strcmp(r->key, "speed_key");
++		char kn[48]; const char *v;
++		if (kb >= 0) { v = window_kb_key_name(kb); if (!v || !*v) v = "none"; }
++		else { settings_str(r->key, ff ? "`" : act >= 0 ? game_kbm_action_default(act) : "none", kn, sizeof kn); v = ff ? speed_key_shown(kn) : kn; if (!*v) v = "none"; }
++		const bool set = strcmp(v, "none") != 0, taking = mine && (g_rebind >= 0 || g_game_rebind >= 0 || g_speed_rebind);
++		if (ctl_bind("k", set ? v : ui_tr("ctrl.none"), taking, "Press a key...", set)) {
++			ctl_stop(); g_ctl_row = i;
++			if (kb >= 0) g_rebind = kb; else if (ff) g_speed_rebind = true; else if (act >= 0) { g_game_rebind = act; g_game_rebind_armed = !ImGui::IsAnyMouseDown(); }
++		}
++	} else { ImGui::AlignTextToFramePadding(); ImGui::TextColored(ui::muted, "%s", r->key_text ? r->key_text : "-"); }
++	ImGui::TableNextColumn();
++	if (r->pad >= 0 && r->pad2 >= 0) { ImGui::AlignTextToFramePadding(); char a[48]; snprintf(a, sizeof a, "%s", ctl_pad_name(r->pad, fam)); ImGui::TextColored(ui::muted, "%s + %s", a, ctl_pad_name(r->pad2, fam)); }
++	else if (r->pad >= 0) {
++		const bool set = strcmp(r->pad >= 100 ? window_padx_button_name(r->pad - 100) : window_pad_button_name(r->pad), "none") != 0;
++		if (ctl_bind("p", ctl_pad_name(r->pad, fam), mine && g_pad_rebind >= 0, "Press a button...", set)) { ctl_stop(); g_ctl_row = i; g_pad_rebind = r->pad; }
++		if (r->pad >= 100 && set) { ImGui::SameLine(); if (ImGui::Button("Clear")) { window_padx_bind(r->pad - 100, -1); ctl_stop(); } }
++	} else { ImGui::AlignTextToFramePadding(); ImGui::TextColored(ui::muted, "%s", r->pad_text ? r->pad_text : "-"); }
++	ImGui::PopID();
++	if (ImGui::IsMouseHoveringRect(ImVec2(x0, y0), ImVec2(x0 + ImGui::GetWindowWidth(), ImGui::GetCursorScreenPos().y)) || mine) { ui::help_label = r->label; ui::help_text = r->help; }
++}
++static int ctl_table(const GameCtlRow *rows, int i, int n, int fam) {   /* the rows of one group, from i; the next group's first */
++	const char *g = rows[i].group;
++	ImGui::PushStyleVar(ImGuiStyleVar_CellPadding, ImVec2(ImGui::GetStyle().CellPadding.x, ImGui::GetFontSize() * 0.12f)); ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(ImGui::GetStyle().FramePadding.x, ImGui::GetFontSize() * 0.2f));
++	const bool t = ImGui::BeginTable("t", 3, ImGuiTableFlags_BordersInnerH | ImGuiTableFlags_SizingStretchProp);
++	if (t) {
++		ImGui::TableSetupColumn("a", ImGuiTableColumnFlags_WidthStretch, 1.15f); ImGui::TableSetupColumn("k", ImGuiTableColumnFlags_WidthStretch, 1.0f); ImGui::TableSetupColumn("p", ImGuiTableColumnFlags_WidthStretch, 1.15f);
++		ImGui::TableNextRow(); ImGui::PushStyleColor(ImGuiCol_Text, ui::muted);
++		ImGui::TableNextColumn(); ImGui::TableNextColumn(); ImGui::TextUnformatted("Keyboard and mouse"); ImGui::TableNextColumn(); ImGui::TextUnformatted("Controller"); ImGui::PopStyleColor();
++	}
++	for (; i < n && (rows[i].group == g || (g && rows[i].group && !strcmp(rows[i].group, g))); i++) if (t) ctl_row(&rows[i], i, fam);
++	if (t) ImGui::EndTable();
++	ImGui::PopStyleVar(2); return i;
++}
++static void game_option_rows(int page);
++static void page_controls_game(void) {
++	int n = 0; const GameCtlRow *rows = game_control_rows(&n); const int fam = pad_family(SDL_HasGamepad() ? player_pad_type() : -1, steam_deck());
++	if (g_rebind < 0 && g_game_rebind < 0 && g_pad_rebind < 0 && !g_speed_rebind) g_ctl_row = -1;
++	frame_begin("Input");
++	if (ui::rows_begin("cg-in")) { ctl_play(); game_option_rows(1); ui::rows_end(); }
++	frame_end();
++	ImGui::Dummy(ImVec2(0, ImGui::GetFontSize() * 0.15f));
++	ImGui::PushStyleColor(ImGuiCol_Text, ui::muted);
++	ImGui::TextWrapped("%s", "Click a key or a button to change it; Delete clears a key, Escape cancels. On the controller one button does several things, as on the Vita: change it in one row and it changes in all of them.");
++	ImGui::PopStyleColor();
++	int i = 0;
++	while (i < n && rows[i].group) { frame_begin(rows[i].group); i = ctl_table(rows, i, n, fam); frame_end(); }
++	frame_begin("Reset to default");   /* (in the rows' own columns: a pad's down from them reaches both buttons) */
++	if (ImGui::BeginTable("t", 3, ImGuiTableFlags_SizingStretchProp)) {
++		ImGui::TableSetupColumn("a", ImGuiTableColumnFlags_WidthStretch, 1.15f); ImGui::TableSetupColumn("k", ImGuiTableColumnFlags_WidthStretch, 1.0f); ImGui::TableSetupColumn("p", ImGuiTableColumnFlags_WidthStretch, 1.15f);
++		const float w = ImGui::GetFontSize() * 10.5f;
++		ImGui::TableNextRow(); ImGui::TableNextColumn(); ImGui::AlignTextToFramePadding(); ImGui::TextUnformatted("All keys and buttons above");
++		ImGui::TableNextColumn();
++		if (ImGui::Button("Reset keys", ImVec2(std::min(w, ImGui::GetContentRegionAvail().x), 0))) {
++			ctl_stop(); window_kb_reset(); settings_set_str("speed_key", "`");
++			for (int i = 0, m = game_kbm_action_count ? game_kbm_action_count() : 0; i < m; i++) settings_set_str(game_kbm_action_setting(i), game_kbm_action_default(i));
++			settings_save(); if (game_kbm_reload) game_kbm_reload();
++		}
++		ImGui::TableNextColumn();
++		if (ImGui::Button("Reset controller", ImVec2(std::min(w, ImGui::GetContentRegionAvail().x), 0))) { ctl_stop(); window_pad_reset(); }
++		ImGui::EndTable();
++	}
++	frame_end();
++	frame_begin("Mouse"); if (ui::rows_begin("cg-m")) { ctl_mouse(); ui::rows_end(); } frame_end();
++	frame_begin("Controller settings"); if (ui::rows_begin("cg-p")) { ctl_sticks(); ui::rows_end(); } frame_end();
++	frame_begin("Touch mini-games");   /* (the rows without a group) */
++	if (ImGui::TreeNodeEx("Show", ImGuiTreeNodeFlags_SpanAvailWidth)) {
++		if (i < n) ctl_table(rows, i, n, fam);
++		if (ui::rows_begin("cg-o")) { ctl_touch_speed(); ctl_osb(); ui::rows_end(); }
++		ImGui::TreePop();
++	}
++	frame_end();
++}
+ static void page_controls(void) {
+ 	prefs_load();
++	if (game_control_rows) { page_controls_game(); return; }   /* (VK3 patch 0032) */
+ 	section_label(ui_tr("ctrl.input"));
+ 	if (ui::rows_begin("input")) {
+-		ui::row(ui_tr("ctrl.play_with"), window_kbm_active() ? ui_tr("ctrl.play_with_kbm") : ui_tr("ctrl.play_with_pad"), note_s("input_mode"));
+-		{	static const char *const ids[3] = {"auto", "pad", "kbm"}; char t0[48], t1[48], t2[48];
+-			const char *names[3] = {tr_suf(ui_tr("ctrl.in_auto"), "##in", t0, sizeof t0), tr_suf(ui_tr("common.controller"), "##in", t1, sizeof t1),
+-			                        tr_suf(ui_tr("ctrl.in_kbm"), "##in", t2, sizeof t2)};
+-			char cur[8]; settings_str("input_mode", "auto", cur, sizeof cur);
+-			int v = 0; for (int i = 0; i < 3; i++) if (!strcmp(cur, ids[i])) v = i;
+-			if (ui::segmented(names, 3, &v)) { settings_set_str("input_mode", ids[v]); save_settings(); }
+-		}
+-		ui::row(ui_tr("ctrl.pad_device"), ui_tr("ctrl.pad_device_help"), note_s("pad_device"));   /* (UI-02b: the game switches as the menu closes) */
+-		device_choice("pd", "pad_device", pad_list());
+-		ui::row(ui_tr("ctrl.mouse_look"), ui_tr("ctrl.mouse_look_help"), note_int("mouse_look", settings_int("mouse_look", 1)));
+-		{ bool look = settings_int("mouse_look", 1) != 0; if (ui::toggle("ml", &look)) { settings_set_int("mouse_look", look ? 1 : 0); save_settings(); } }
+-		ui::row(ui_tr("ctrl.mouse_aim"), ui_tr("ctrl.mouse_aim_help"), note_int("raw_look", window_raw_look()));
+-		{ char t0[48], t1[48];
+-			const char *names[2] = {tr_suf(ui_tr("ctrl.aim_direct"), "##ma", t0, sizeof t0), tr_suf(ui_tr("ctrl.aim_stick"), "##ma", t1, sizeof t1)};
+-			int v = window_raw_look() ? 0 : 1; if (ui::segmented(names, 2, &v)) window_set_raw_look(v == 0); }
+-		ui::row(ui_tr("ctrl.mouse_sens"), nullptr, note_flt("mouse_sens", settings_float("mouse_sens", 1.0)));
+-		{ static float sens = -1; static int epoch; if (sens < 0 || epoch != g_prefs_epoch) { sens = (float)settings_float("mouse_sens", 1.0); epoch = g_prefs_epoch; } ImGui::SetNextItemWidth(-FLT_MIN);
+-		  if (ui::slider_float("##ms", &sens, 0.1f, 5.0f, "%.2f×", ImGuiSliderFlags_Logarithmic)) { settings_set_float("mouse_sens", sens); save_settings(); } }
+-		ui::row(ui_tr("ctrl.mouse_invert"), nullptr, note_int("mouse_invert", settings_int("mouse_invert", 0)));
+-		{ bool inv = settings_int("mouse_invert", 0) != 0; if (ui::toggle("mi", &inv)) { settings_set_int("mouse_invert", inv ? 1 : 0); save_settings(); } }
+-		ui::row(ui_tr("ctrl.shoulder"), ui_tr("ctrl.shoulder_help"), note_s("shoulder_buttons"));
+-		{ char t0[48], t1[48];
+-			const char *names[2] = {tr_suf(ui_tr("ctrl.shoulder_trig"), "##sb", t0, sizeof t0), tr_suf(ui_tr("ctrl.shoulder_bump"), "##sb", t1, sizeof t1)};
+-			char cur[16]; int v = !strcmp(settings_str("shoulder_buttons", "triggers", cur, sizeof cur), "bumpers");
+-			if (ui::segmented(names, 2, &v)) { settings_set_str("shoulder_buttons", v ? "bumpers" : "triggers"); save_settings(); } }
+-		ui::row(ui_tr("ctrl.touch_speed"), ui_tr("ctrl.touch_speed_help"), note_flt("touch_cursor_speed", settings_float("touch_cursor_speed", 1.0)));
+-		ImGui::SetNextItemWidth(-FLT_MIN); if (ui::slider_float("##tcs", &P.tcs, 0.25f, 3.0f, "%.2f×")) set_tcs(P.tcs);
+-		ui::row(ui_tr("ctrl.osb"), ui_tr("ctrl.osb_help"), note_s("osb"));   /* (UI-01n) */
+-		{ char t0[48], t1[48], t2[48];
+-			const char *names[3] = {tr_suf(ui_tr("ctrl.osb_auto"), "##osb", t0, sizeof t0), tr_suf(ui_tr("ctrl.osb_on"), "##osb", t1, sizeof t1), tr_suf(ui_tr("ctrl.osb_off"), "##osb", t2, sizeof t2)};
+-			char cur[8]; settings_str("osb", "auto", cur, sizeof cur); int v = !strcmp(cur, "on") ? 1 : !strcmp(cur, "off") ? 2 : 0;
+-			if (ui::segmented(names, 3, &v)) { settings_set_str("osb", v == 1 ? "on" : v == 2 ? "off" : "auto"); save_settings(); } }
+-		ui::row(ui_tr("ctrl.osb_size"), nullptr, note_flt("osb_size", settings_float("osb_size", 1.0)));
+-		{ static float sz = -1; static int epoch; if (sz < 0 || epoch != g_prefs_epoch) { sz = (float)settings_float("osb_size", 1.0); epoch = g_prefs_epoch; } ImGui::SetNextItemWidth(-FLT_MIN);
+-		  if (ui::slider_float("##osbs", &sz, 0.75f, 1.5f, "%.2f×")) { settings_set_float("osb_size", sz); save_settings(); } }
++		ctl_play();
++		ctl_mouse_mode();
++		ctl_mouse();
++		ctl_shoulder();
++		ctl_touch_speed();
++		ctl_osb();
+ 		ui::rows_end();
+ 	}
+ 	section_label(ui_tr("ctrl.sticks"));   /* (UI-04b: each stick's sensitivity and dead zone -- window.c reads them as the menu closes) */
+ 	if (ui::rows_begin("sticks")) {
+-		static const char *const keys[4] = {"stick_l_sens", "stick_l_dead", "stick_r_sens", "stick_r_dead"};
+-		static const char *const names[4] = {"ctrl.stick_l_sens", "ctrl.stick_l_dead", "ctrl.stick_r_sens", "ctrl.stick_r_dead"};
+-		static float val[4]; static int epoch = -1;
+-		if (epoch != g_prefs_epoch) { for (int i = 0; i < 4; i++) val[i] = (float)settings_float(keys[i], i & 1 ? 0.0 : 1.0) * (i & 1 ? 100.0f : 1.0f); epoch = g_prefs_epoch; }
+-		for (int i = 0; i < 4; i++) {
+-			const bool dead = i & 1;
+-			ui::row(ui_tr(names[i]), ui_tr(dead ? "ctrl.stick_dead_help" : "ctrl.stick_sens_help"), note_flt(keys[i], settings_float(keys[i], dead ? 0.0 : 1.0)));
+-			char id[16]; std::snprintf(id, sizeof id, "##stk%d", i);
+-			ImGui::SetNextItemWidth(-FLT_MIN);
+-			if (dead ? ui::slider_float(id, &val[i], 0.0f, 30.0f, "%.0f%%") : ui::slider_float(id, &val[i], 0.5f, 2.0f, "%.2f×")) {
+-				settings_set_float(keys[i], dead ? val[i] / 100.0f : val[i]); save_settings();
+-			}
+-		}
++		ctl_sticks();
+ 		ui::rows_end();
+ 	}
+ 	section_label(ui_tr("ctrl.motion"));
+ 	if (ui::rows_begin("motion")) {
+-		ui::row(ui_tr("ctrl.gyro"), window_gyro_present() ? ui_tr("ctrl.gyro_present") : ui_tr("ctrl.gyro_absent"), note_int("gyro", P.gyro));
+-		{ bool on = P.gyro != 0; if (ui::toggle("gy", &on)) set_gyro(on); }
+-		ui::row(ui_tr("ctrl.gyro_pose"), ui_tr("ctrl.gyro_pose_help"), note_s("gyro_pose"));
+-		{ char t0[48], t1[48];
+-			const char *names[2] = {tr_suf(ui_tr("ctrl.gyro_upright"), "##gp", t0, sizeof t0), tr_suf(ui_tr("ctrl.gyro_flat"), "##gp", t1, sizeof t1)};
+-			int v = P.gyro_flat ? 1 : 0; if (ui::segmented(names, 2, &v)) set_gyro_pose(v); }
+-		ui::row(ui_tr("ctrl.gyro_sens"), nullptr, note_flt("gyro_sens", settings_float("gyro_sens", 1.0)));
+-		ImGui::SetNextItemWidth(-FLT_MIN); if (ui::slider_float("##gs", &P.gyro_sens, 0.25f, 3.0f, "%.2f×")) set_gyro_sens(P.gyro_sens);
+-		ui::row(ui_tr("ctrl.recentre"), ui_tr("ctrl.recentre_help"));
+-		if (ImGui::Button(ui_tr("ctrl.recentre_btn"))) motion_recenter();
+-		ui::row(ui_tr("ctrl.camera"), ui_tr("ctrl.camera_help"), note_s("camera"));
+-		{	static const char *const ids[3] = {"light", "webcam", "dark"}; char t0[48], t1[48], t2[48];
+-			const char *names[3] = {tr_suf(ui_tr("ctrl.cam_lamp"), "##cam", t0, sizeof t0), tr_suf(ui_tr("ctrl.cam_webcam"), "##cam", t1, sizeof t1),
+-			                        tr_suf(ui_tr("ctrl.cam_dark"), "##cam", t2, sizeof t2)};
+-			char cur[16]; settings_str("camera", "light", cur, sizeof cur);
+-			int v = 0; for (int i = 0; i < 3; i++) if (!strcmp(cur, ids[i])) v = i;
+-			if (ui::segmented(names, 3, &v)) { settings_set_str("camera", ids[v]); save_settings(); }
+-			if (v == 0) { bool lit = camera_light() != 0; ImGui::SameLine(); ImGui::TextDisabled("%s", ui_tr("ctrl.cam_lamp_lbl")); ImGui::SameLine(); if (ui::toggle("lamp", &lit)) camera_light_set(lit ? 1 : 0); }
+-			if (v == 1) { ImGui::TextDisabled("%s", ui_tr("ctrl.cam_device")); device_choice("cd", "camera_device", camera_list()); }   /* (UI-02b) */
+-		}
++		ctl_motion();
+ 		ui::rows_end();
+ 	}
+ 	if (game_kbm_action_count && game_kbm_action_count() > 0) {   /* (VK3 patch 0007) the game's own keyboard+mouse actions */
+@@ -907,6 +1050,20 @@ static void version_line(char *out, size_t n) {
+ 	if (tv && *tv) snprintf(out, n, "Nativ %s", tv);
+ 	if (right[0]) snprintf(out + strlen(out), n - strlen(out), "%s%s", out[0] ? " · " : "", right);
+ }
++static void game_option_rows(int page) {   /* page: 0 Extras, 1 Controls (VK3 patch 0032: game_kbm_option_page) */
++	if (game_kbm_option_count) for (int i = 0, n = game_kbm_option_count(); i < n; i++) {
++		if ((game_kbm_option_page ? game_kbm_option_page(i) : 0) != page) continue;
++		int v = settings_int(game_kbm_option_setting(i), 0);
++		ui::row(game_kbm_option_label(i), game_kbm_option_help ? game_kbm_option_help(i) : nullptr);
++		ImGui::PushID(3000 + i);
++		const char *names[8]; int nw = 0; bool hit;   /* (VK3 patch 0031: up to 8 words, the setting their number) */
++		while (game_kbm_option_choice && nw < 8 && *(names[nw] = game_kbm_option_choice(i, nw))) nw++;
++		if (nw > 1) { if (v < 0 || v >= nw) v = 0; hit = ui::segmented(names, nw, &v); }
++		else { bool on = v != 0; hit = ui::toggle("opt", &on); v = on; }
++		if (hit) { settings_set_int(game_kbm_option_setting(i), v); settings_save(); }
++		ImGui::PopID();
++	}
++}
+ static void page_extras(void) {   /* (VK3 patch 0017) what the PC version adds, in one place: the game's own options and sliders (its hooks), the fast-forward */
+ 	prefs_load();
+ 	section_label("Game");
+@@ -921,17 +1078,7 @@ static void page_extras(void) {   /* (VK3 patch 0017) what the PC version adds,
+ 			ImGui::SameLine(); if (ImGui::Button("Default")) { settings_set_float(key, def); settings_save(); }
+ 			ImGui::PopID();
+ 		}
+-		if (game_kbm_option_count) for (int i = 0, n = game_kbm_option_count(); i < n; i++) {
+-			int v = settings_int(game_kbm_option_setting(i), 0);
+-			ui::row(game_kbm_option_label(i), game_kbm_option_help ? game_kbm_option_help(i) : nullptr);
+-			ImGui::PushID(3000 + i);
+-			const char *names[8]; int nw = 0; bool hit;   /* (VK3 patch 0031: up to 8 words, the setting their number) */
+-			while (game_kbm_option_choice && nw < 8 && *(names[nw] = game_kbm_option_choice(i, nw))) nw++;
+-			if (nw > 1) { if (v < 0 || v >= nw) v = 0; hit = ui::segmented(names, nw, &v); }
+-			else { bool on = v != 0; hit = ui::toggle("opt", &on); v = on; }
+-			if (hit) { settings_set_int(game_kbm_option_setting(i), v); settings_save(); }
+-			ImGui::PopID();
+-		}
++		game_option_rows(0);
+ 		ui::rows_end();
+ 	}
+ 	section_label("Fast-forward");
+@@ -1045,7 +1192,7 @@ enum { TAB_DISPLAY, TAB_PERF, TAB_GAME, TAB_CONTROLS, TAB_EXTRAS, TAB_HELP, TAB_
+ static const char *const g_tab_names[TAB_N] = {"Display", "Performance", "Game", "Controls", "Extras", "Help"};   /* (U12b: English names -- the dump's page selector matches them (:1656); the UI shows the catalog) */
+ static const char *const g_tab_ids[TAB_N] = {"nav.display", "nav.performance", "nav.game", "nav.controls", "nav.extras", "nav.help"};
+ static const char *const g_tab_blurbs[TAB_N] = {"Resolution, picture and image quality", "Frame rate and on-screen stats",
+-	"Frame rate, view and detail options, volume", "Keyboard, mouse, controller, gyro and camera", "What the PC version adds: camera, combat, fast-forward", "Shortcuts and about"};
++	"Frame rate, view and detail options, volume", "Keyboard, mouse and controller", "What the PC version adds: camera, combat, fast-forward", "Shortcuts and about"};
+ static const char *const g_tab_blurb_ids[TAB_N] = {"blurb.display", "blurb.performance", "blurb.game", "blurb.controls", "blurb.extras", "blurb.help"};
+ static int g_select_tab = -1;   /* the bar asked for this page (open_page): selected on the menu's next frame, then -1 */
+ static int g_section = TAB_DISPLAY;
+diff --git a/runtime/ui/ui_text.c b/runtime/ui/ui_text.c
+index f3acd6a..0962521 100644
+--- a/runtime/ui/ui_text.c
++++ b/runtime/ui/ui_text.c
+@@ -32,7 +32,7 @@ static const Str catalog[] = {
+ 	{"blurb.display", "Resolution, picture and image quality", "Auflösung, Bild und Bildqualität"},
+ 	{"blurb.performance", "Frame rate and on-screen stats", "Bildrate und Statistiken auf dem Bildschirm"},
+ 	{"blurb.game", "Frame rate, view and detail options, volume", "Bildrate, Sicht und Detailoptionen, Lautstärke"},
+-	{"blurb.controls", "Keyboard, mouse, controller, gyro and camera", "Tastatur, Maus, Controller, Gyroskop und Kamera"},
++	{"blurb.controls", "Keyboard, mouse and controller", "Tastatur, Maus, Controller, Gyroskop und Kamera"},
+ 	{"blurb.extras", "What the PC version adds: frame rate, camera, combat, fast-forward", "Was die PC-Version hinzufügt: Bildrate, Kamera, Kampf, Zeitraffer"},
+ 	{"blurb.help", "Shortcuts and about", "Tastenkürzel und Über"},
+ 	{"header.paused", "Paused", "Pausiert"},
+diff --git a/runtime/ui/window.c b/runtime/ui/window.c
+index 8310575..94c1d93 100644
+--- a/runtime/ui/window.c
++++ b/runtime/ui/window.c
+@@ -167,6 +167,10 @@ static int wheel_n, wheel_hold, wheel_sel, wheel_hot[12], wheel_layout; static f
+ /* the layouts: 0 a ring from the top, clockwise; 1 two rows -- the first half across the top half of the ring, left to
+  * right, the second across the bottom half, left to right (the way the keys 1 2 3 4 / 5 6 7 8 read); the arrows and W A S D
+  * then step: left / right along a row, up / down to the other row. The mouse points either way, its wheel steps through. */
++static int wheel_pad = -1, wheel_latch, wheel_stick; static uint64_t wheel_rest;   /* (VK3 patch 0032) opened by a pad's extra action (its number, -1 a key's); a short press left it up; the stick that points; when that went back to its middle */
++static int stick_hush; static uint64_t stick_hush_t0;   /* (the stick that pointed says nothing to the game until it is let go) */
++static uint32_t padx_held, padx_pressed; static int padx_find(int button);   /* (the pad's extra actions, below) */
++static int pad_map[PADB_N];
+ static volatile int wheel_result = -3;   /* -2 up, -1 backed out, n the item, -3 nothing to take */
+ static uint64_t now_us(void);
+ static void wheel_point(float x, float y) {
+@@ -179,6 +183,7 @@ static void wheel_point(float x, float y) {
+ static void wheel_finish(int r) {
+ 	if (!wheel_on) return;
+ 	wheel_on = 0; overlay_wheel_set(NULL, NULL, 0);
++	if (wheel_pad >= 0) { __atomic_store_n(&padx_pressed, 0, __ATOMIC_RELAXED); stick_hush_t0 = now_us(); stick_hush = 1 + wheel_stick; }   /* (the press that ended it opens nothing) */
+ 	__atomic_store_n(&wheel_result, r, __ATOMIC_RELEASE);
+ 	fprintf(stderr, "    wheel: %s %d\n", r >= 0 ? "picked" : "backed out", r);
+ }
+@@ -190,6 +195,7 @@ int window_wheel_open2(const char *title, const OverlayWheelItem *items, int n,
+ 		wheel_ang[i] = !wheel_layout ? i * 2 * pi / n : i < n / 2 ? -pi / 2 + pi * (i + 0.5f) / k : 3 * pi / 2 - pi * (i - n / 2 + 0.5f) / k;
+ 		if (wheel_ang[i] < 0) wheel_ang[i] += 2 * pi;
+ 	}
++	wheel_pad = hold_scancode < 0 ? -hold_scancode - 1 : -1; wheel_latch = 0; wheel_rest = 0;   /* (VK3 patch 0032: -1 - n: held by the pad's extra action n) */
+ 	wheel_n = n; wheel_hold = hold_scancode; wheel_sel = -1; wheel_vx = wheel_vy = 0; wheel_t0 = now_us();
+ 	for (int i = 0; i < n; i++) wheel_hot[i] = items[i].hotkey;
+ 	__atomic_store_n(&wheel_result, -2, __ATOMIC_RELEASE);
+@@ -206,6 +212,7 @@ int window_wheel_take(void) {   /* -2: still up; -3: nothing; else the answer, o
+ 	if (r >= -1) __atomic_store_n(&wheel_result, -3, __ATOMIC_RELEASE);
+ 	return r;
+ }
++static const char *pad_script(void) { static const char *s = (const char *)1; if (s == (const char *)1) { s = getenv("RECOMP_PAD_SCRIPT"); if (s && !*s) s = NULL; } return s; }
+ static int wheel_event(const SDL_Event *e) {   /* 1: the wheel's, the game never sees it */
+ 	switch (e->type) {
+ 	case SDL_EVENT_MOUSE_MOTION: {
+@@ -254,6 +261,19 @@ static int wheel_event(const SDL_Event *e) {   /* 1: the wheel's, the game never
+ 		}
+ 		return 1;
+ 	}
++	case SDL_EVENT_GAMEPAD_BUTTON_DOWN: {   /* (VK3 patch 0032) the pad: the button that is Circle picks, Cross backs out, the D-pad steps; the action's own button passes (wheel_tick), the rest press nothing */
++		const int b = e->gbutton.button;
++		if (wheel_pad >= 0 && padx_find(b) == wheel_pad) return 0;
++		if (b == pad_map[PADB_CIRCLE]) wheel_finish(wheel_sel);
++		else if (b == pad_map[PADB_CROSS]) wheel_finish(-1);
++		else if (b >= SDL_GAMEPAD_BUTTON_DPAD_UP && b <= SDL_GAMEPAD_BUTTON_DPAD_RIGHT) {
++			SDL_Event k; memset(&k, 0, sizeof k);
++			if (wheel_layout == 1) { k.type = SDL_EVENT_KEY_DOWN; k.key.scancode = b == SDL_GAMEPAD_BUTTON_DPAD_UP ? SDL_SCANCODE_UP : b == SDL_GAMEPAD_BUTTON_DPAD_DOWN ? SDL_SCANCODE_DOWN : b == SDL_GAMEPAD_BUTTON_DPAD_LEFT ? SDL_SCANCODE_LEFT : SDL_SCANCODE_RIGHT; }
++			else { k.type = SDL_EVENT_MOUSE_WHEEL; k.wheel.y = b == SDL_GAMEPAD_BUTTON_DPAD_DOWN || b == SDL_GAMEPAD_BUTTON_DPAD_RIGHT ? -1.0f : 1.0f; }
++			wheel_event(&k); wheel_rest = 0;
++		}
++		return 1;
++	}
+ 	case SDL_EVENT_KEY_UP:
+ 		if (e->key.scancode == wheel_hold) wheel_finish(wheel_sel);
+ 		return 0;   /* (a release goes on: what it held lets go) */
+@@ -262,7 +282,23 @@ static int wheel_event(const SDL_Event *e) {   /* 1: the wheel's, the game never
+ }
+ static void wheel_tick(void) {   /* each pass of the window's loop while it is up */
+ 	if (!wheel_on) return;
+-	if (overlay_is_open() || (win && !(SDL_GetWindowFlags(win) & SDL_WINDOW_INPUT_FOCUS) && !kbm_force())) { wheel_finish(-1); return; }
++	if (overlay_is_open() || (win && !(SDL_GetWindowFlags(win) & SDL_WINDOW_INPUT_FOCUS) && !kbm_force() && !pad_script())) { wheel_finish(-1); return; }
++	{	/* (VK3 patch 0032) a pad: either stick points (the one pushed further); back in its middle for a third of a second:
++		 * nothing pointed at. Letting the action's button go picks; let go at once with nothing pointed at (a tap), the wheel
++		 * stays up and the next press of it picks */
++		float best = 0; int st = -1;
++		for (int k = 0; k < 2; k++) { const float x = raw_axis[2 * k] / 32767.f, y = raw_axis[2 * k + 1] / 32767.f, l = sqrtf(x * x + y * y); if (l > best) { best = l; st = k; } }
++		if (st >= 0 && best > 0.55f) { wheel_stick = st; wheel_point(raw_axis[2 * st], raw_axis[2 * st + 1]); wheel_rest = now_us(); }
++		else if (wheel_rest && best < 0.35f && !wheel_latch && now_us() - wheel_rest > 330000u && wheel_sel >= 0) { wheel_rest = 0; wheel_sel = -1; overlay_wheel_sel(-1); }
++		if (wheel_pad >= 0) {
++			const int dn = __atomic_load_n(&padx_held, __ATOMIC_ACQUIRE) >> wheel_pad & 1;
++			if (wheel_latch == 1 && dn) wheel_latch = 2;
++			else if (wheel_latch == 2 ? !dn : !wheel_latch && !dn) {
++				if (!wheel_latch && wheel_sel < 0 && now_us() - wheel_t0 < 300000u) wheel_latch = 1;
++				else { wheel_finish(wheel_sel); return; }
++			}
++		}
++	}
+ 	static int test_ms = -2, test_item; if (test_ms == -2) { const char *e = getenv("RECOMP_WHEEL_TEST"); test_ms = -1; if (e && *e) { test_ms = atoi(e); const char *c = strchr(e, ':'); test_item = c ? atoi(c + 1) : 0; } }
+ 	if (test_ms >= 0) { if (now_us() - wheel_t0 > (uint64_t)test_ms * 1000u) { wheel_sel = test_item < wheel_n ? test_item : -1; overlay_wheel_sel(wheel_sel); wheel_finish(wheel_sel); } return; }
+ 	{	/* RECOMP_WHEEL_KEYS="ms:key,...": a test run's input, through wheel_event as the window's would come -- a key's
+@@ -397,6 +433,7 @@ static void kb_reload(void) {   /* the bindings from settings (at start, and whe
+ 	{	char b[128]; snprintf(pad_want, sizeof pad_want, "%s", settings_str("pad_device", "", b, sizeof b)); pad_rechoose = 1; }   /* (UI-02b) */
+ }
+ int window_kb_count(void) { return KB_N; }
++int window_kb_index(const char *setting) { for (int i = 0; i < KB_N; i++) if (!strcmp(kb_defs[i].key, setting)) return i; return -1; }   /* (VK3 patch 0032) */
+ const char *window_kb_label(int i) { return i >= 0 && i < KB_N ? kb_defs[i].label : ""; }
+ const char *window_kb_group(int i) { return i >= 0 && i < KB_N ? kb_defs[i].group : ""; }   /* (KB-MAP: the menu's headings) */
+ const char *window_kb_key_name(int i) { return i >= 0 && i < KB_N ? SDL_GetKeyName(kb_binds[i].kc) : ""; }
+@@ -427,6 +464,30 @@ static const PadBind pad_binds[] = {
+ 	{"pad_bind_ps", "PS button (the menu)", 0},
+ };
+ enum { PAD_N = (int)(sizeof pad_binds / sizeof pad_binds[0]) };
++/* (VK3 patch 0032) the pad's extra actions: what the PC version adds (a game's own: game_pad_action_* in its hooks.c -- a radial
++ * menu, a target lock ...; last, the fast-forward), each on any button of the pad, none by default, so the game's own controls
++ * stay as they are. A button bound here is taken from its Vita row and the other way round. Settings: the action's key, a
++ * button's name. The game's layer takes what is held and pressed in window_input (game_pad_input). */
++int game_pad_action_count(void) __attribute__((weak)); const char *game_pad_action_label(int i) __attribute__((weak)); const char *game_pad_action_setting(int i) __attribute__((weak));
++void game_pad_input(uint32_t held, uint32_t pressed, uint32_t *b, uint8_t s[4]) __attribute__((weak));
++enum { PADX_MAX = 16 };
++static int padx_map[PADX_MAX] = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1};
++static int padx_game(void) { const int n = game_pad_action_count ? game_pad_action_count() : 0; return n < PADX_MAX - 1 ? n : PADX_MAX - 1; }
++int window_padx_count(void) { return padx_game() + 1; }
++const char *window_padx_label(int i) { return i < padx_game() ? game_pad_action_label(i) : "Fast-forward"; }
++static const char *padx_key(int i) { return i < padx_game() ? game_pad_action_setting(i) : "speed_pad"; }
++const char *window_padx_button_name(int i) { const char *n = i >= 0 && i < window_padx_count() && padx_map[i] >= 0 ? pad_bind_button_name(padx_map[i]) : NULL; return n ? n : "none"; }
++static int padx_find(int button) { for (int i = 0, n = window_padx_count(); i < n; i++) if (button >= 0 && padx_map[i] == button) return i; return -1; }
++static void padx_clear(int button) { for (int i = 0, n = window_padx_count(); i < n; i++) if (padx_map[i] == button) { padx_map[i] = -1; settings_set_str(padx_key(i), "none"); } }
++int window_padx_bind(int i, int button) {   /* button -1: none. 1 = bound, 0 = refused (a button without a name) */
++	if (i < 0 || i >= window_padx_count() || (button >= 0 && !pad_bind_button_name(button))) return 0;
++	if (button >= 0) {
++		padx_clear(button);
++		for (int j = 0; j < PAD_N; j++) if (pad_map[j] == button) { pad_map[j] = -1; settings_set_str(pad_binds[j].key, "none"); }
++	}
++	padx_map[i] = button; settings_set_str(padx_key(i), button >= 0 ? pad_bind_button_name(button) : "none"); settings_save();
++	return 1;
++}
+ static int pad_map[PADB_N];
+ static void pad_reload(void) {   /* the bindings from settings (at start, and as the menu closes) */
+ 	char sb[16]; shoulders_swapped = !strcmp(settings_str("shoulder_buttons", "triggers", sb, sizeof sb), "bumpers");   /* (the shoulders' default pairs) */
+@@ -437,6 +498,7 @@ static void pad_reload(void) {   /* the bindings from settings (at start, and as
+ 		else if (!strcmp(name, "none")) pad_map[i] = -1;
+ 		else { int btn = pad_bind_name_button(name); pad_map[i] = btn >= 0 ? btn : def; }
+ 	}
++	for (int i = 0, n = window_padx_count(); i < n; i++) { char b[24]; padx_map[i] = pad_bind_name_button(settings_str(padx_key(i), "none", b, sizeof b)); }
+ }
+ int window_pad_count(void) { return PAD_N; }
+ const char *window_pad_label(int i) { return i >= 0 && i < PAD_N ? pad_rows[i].label : ""; }   /* (MAP-UI: catalog ids, pad_rows.h) */
+@@ -453,12 +515,13 @@ int window_pad_bind(int i, int button) {   /* the menu's Change: that action now
+                                             * mapping doesn't use: a paddle, Misc). button: an SDL_GamepadButton or PAD_TRIGGER_* */
+ 	if (i < 0 || i >= PAD_N || !pad_bind_button_name(button)) return 0;
+ 	for (int j = 0; j < PAD_N; j++) if (j != i && pad_map[j] == button) { pad_map[j] = -1; settings_set_str(pad_binds[j].key, "none"); }
++	padx_clear(button);   /* (VK3 patch 0032) */
+ 	pad_map[i] = button;
+ 	settings_set_str(pad_binds[i].key, pad_bind_button_name(button));
+ 	settings_save();
+ 	return 1;
+ }
+-void window_pad_reset(void) { for (int i = 0; i < PAD_N; i++) settings_set_str(pad_binds[i].key, ""); settings_save(); pad_reload(); }
++void window_pad_reset(void) { for (int i = 0, n = window_padx_count(); i < n; i++) settings_set_str(padx_key(i), "none"); for (int i = 0; i < PAD_N; i++) settings_set_str(pad_binds[i].key, ""); settings_save(); pad_reload(); }
+ /* a game's raw-look hook, once per game frame: the mouse's motion since its last call, in counts (y down),
+  * and whether the mouse is looking at all (0: nothing to apply, the deltas are 0) */
+ /* RECOMP_INPUT_MOUSE="from-to:dx,dy;...": mouse counts per call over presented-frame ranges -- a headless
+@@ -514,6 +577,7 @@ static void ff_set(int on, int say) {
+ }
+ static void ff_poll(void) {   /* hold mode: off once the key is up (a release the menu or a lost focus swallowed) */
+ 	if (!ff_on || !ff_hold()) return;
++	if (__atomic_load_n(&padx_held, __ATOMIC_ACQUIRE) >> padx_game() & 1 && !overlay_is_open()) return;   /* (held on the pad) */
+ 	const SDL_Scancode sc = ff_sc();
+ 	const bool *ks = SDL_GetKeyboardState(NULL);
+ 	if (sc == SDL_SCANCODE_UNKNOWN || !ks[sc] || overlay_is_open()) ff_set(0, 0);
+@@ -1147,9 +1211,11 @@ void window_present_gpu(void *src, uint32_t w, uint32_t h, int raw) {
+ /* RECOMP_OVERLAY_DUMP_PAD=ps|xbox|switch (a test's, with RECOMP_OVERLAY_DUMP): a virtual controller of that kind (SDL's
+  * virtual joystick, a real pad's vendor and product ids, so SDL names its type as for the real one) attached before the dump,
+  * so the menu's foot shows that pad's button names (UI-01e) without a controller plugged in; with SteamDeck=1, the Deck's */
++static SDL_JoystickID virtual_pad;
+ static void dump_virtual_pad(void) {
+ 	const char *k = getenv("RECOMP_OVERLAY_DUMP_PAD");
+-	if (!k || !*k) return;
++	if (pad_script() && (!k || !*k)) k = "xbox";
++	if (!k || !*k || virtual_pad) return;
+ 	const int ps = !strcmp(k, "ps"), sw = !strcmp(k, "switch");
+ 	if (!SDL_WasInit(SDL_INIT_GAMEPAD) && !SDL_InitSubSystem(SDL_INIT_GAMEPAD)) { fprintf(stderr, "RECOMP_OVERLAY_DUMP_PAD: %s\n", SDL_GetError()); return; }
+ 	SDL_VirtualJoystickDesc d; SDL_INIT_INTERFACE(&d);
+@@ -1157,9 +1223,36 @@ static void dump_virtual_pad(void) {
+ 	d.vendor_id = ps ? 0x054c : sw ? 0x057e : 0x045e; d.product_id = ps ? 0x09cc : sw ? 0x2009 : 0x02ea;   /* DualShock 4, Switch Pro, Xbox One S */
+ 	d.name = ps ? "virtual DualShock 4" : sw ? "virtual Switch Pro" : "virtual Xbox pad";
+ 	const SDL_JoystickID id = SDL_AttachVirtualJoystick(&d);
+-	SDL_UpdateJoysticks();
++	virtual_pad = id; SDL_UpdateJoysticks();
+ 	fprintf(stderr, "RECOMP_OVERLAY_DUMP_PAD: %s attached (id %u, gamepad type %d)\n", d.name, (unsigned)id, id ? (int)SDL_GetGamepadTypeForID(id) : -1);
+ }
++/* (VK3 patch 0032) RECOMP_PAD_SCRIPT="frame+ms-ms:name[+name],..." (a test's, with RECOMP_TEST_WINDOW=1): a virtual controller
++ * (its kind: RECOMP_OVERLAY_DUMP_PAD, else xbox) whose buttons and sticks are held for those milliseconds counted from the
++ * moment that frame was reached (a radial menu stops the frames, not the clock). Names: SDL's buttons (a, b, rightstick,
++ * leftshoulder, dpup ...) and axes with a value ("rightx=1", "lefty=-0.8", "lefttrigger=1") */
++static void pad_script_tick(void) {
++	extern uint64_t display_frames(void); static SDL_Joystick *j; static uint64_t seen[64], was;
++	const char *p = pad_script(); if (!p) return;
++	if (!j) { SDL_SetHint(SDL_HINT_JOYSTICK_ALLOW_BACKGROUND_EVENTS, "1"); dump_virtual_pad(); j = virtual_pad ? SDL_OpenJoystick(virtual_pad) : NULL; if (!j) return; }
++	bool btn[SDL_GAMEPAD_BUTTON_COUNT] = {0}; float ax[SDL_GAMEPAD_AXIS_COUNT] = {0}; uint64_t on = 0;
++	for (int i = 0; *p && i < 64; i++) {
++		char ent[160]; const size_t n = strcspn(p, ","); snprintf(ent, sizeof ent, "%.*s", (int)n, p); p += n + (p[n] != 0);
++		unsigned long long fr; unsigned a, z; int at = 0;
++		if (sscanf(ent, "%llu+%u-%u:%n", &fr, &a, &z, &at) < 3 || !at) continue;
++		if (!seen[i] && display_frames() >= fr) seen[i] = now_us();
++		const uint64_t ms = seen[i] ? (now_us() - seen[i]) / 1000 : 0; if (!seen[i] || ms < a || ms > z) continue;
++		on |= 1ull << i;
++		if (!(was >> i & 1)) fprintf(stderr, "    pad script: frame %llu: %s\n", (unsigned long long)display_frames(), ent + at);
++		for (char *t = strtok(ent + at, "+"); t; t = strtok(NULL, "+")) {
++			char *eq = strchr(t, '='); if (eq) *eq = 0;
++			if (eq) { const SDL_GamepadAxis x = SDL_GetGamepadAxisFromString(t); if (x != SDL_GAMEPAD_AXIS_INVALID) ax[x] = (float)atof(eq + 1); }
++			else { const SDL_GamepadButton b = SDL_GetGamepadButtonFromString(t); if (b != SDL_GAMEPAD_BUTTON_INVALID) btn[b] = true; }
++		}
++	}
++	was = on;
++	for (int b = 0; b < SDL_GAMEPAD_BUTTON_COUNT; b++) SDL_SetJoystickVirtualButton(j, b, btn[b]);
++	for (int x = 0; x < SDL_GAMEPAD_AXIS_COUNT; x++) SDL_SetJoystickVirtualAxis(j, x, (Sint16)(x >= SDL_GAMEPAD_AXIS_LEFT_TRIGGER ? ax[x] * 65535 - 32768 : ax[x] * 32767));
++}
+ static void overlay_dump_maybe(uint32_t base, uint32_t w, uint32_t h, uint32_t pitch) {
+ 	static int done = -1;
+ 	if (done < 0) { const char *e = getenv("RECOMP_OVERLAY_DUMP"); done = e ? 0 : 1; }
+@@ -1178,7 +1271,7 @@ static void overlay_dump_maybe(uint32_t base, uint32_t w, uint32_t h, uint32_t p
+ 	const char *path = getenv("RECOMP_OVERLAY_DUMP");
+ 	if (!gpu) { fprintf(stderr, "RECOMP_OVERLAY_DUMP: no GPU device, skipping\n"); return; }
+ 	if (!overlay_init(gpu, 0, SDL_GPU_TEXTUREFORMAT_R8G8B8A8_UNORM)) { fprintf(stderr, "RECOMP_OVERLAY_DUMP: overlay_init failed\n"); return; }
+-	dump_virtual_pad();
++	dump_virtual_pad(); kb_reload(); pad_reload();   /* (the bindings as the pages show them: no window loop has read them) */
+ 	uint8_t *tmp = malloc(4u * w * h);
+ 	if (!tmp) return;
+ 	for (uint32_t y = 0; y < h; y++) memcpy(tmp + 4u * w * y, G(base + 4 * pitch * y), 4u * w);
+@@ -1278,6 +1371,10 @@ void window_input(uint32_t *b, uint8_t s[4]) {
+ 	/* the sticks are the touch cursor while a bumper is held -- unless the touchpad is doing the touching
+ 	 * (RB held only to put its fingers on the rear panel: the sticks stay the game's) */
+ 	if (cur_mode && !touchpad_active()) s[0] = s[1] = s[2] = s[3] = 128;
++	if (stick_hush) {   /* (VK3 patch 0032) the stick that pointed at a radial menu, until it is let go (at most 0.6 s) */
++		const int k = 2 * (stick_hush - 1);
++		if ((abs(s[k] - 128) < 40 && abs(s[k + 1] - 128) < 40) || now_us() - stick_hush_t0 > 600000u) stick_hush = 0; else s[k] = s[k + 1] = 128;
++	}
+ 	if (gesture_wanted()) s[2] = s[3] = 128;   /* a gesture window: the right stick flicks a swipe (window_touch_gesture_hint) */
+ 	if (twist_wanted() && !kbm_on) s[0] = s[1] = s[2] = s[3] = 128;   /* a twist: the sticks are its fingers (window_touch_twist_hint) */
+ 	if (tilt_section && (kbm_on || !pad_gyro)) s[0] = 128;   /* a tilt section: left/right is the tilt (A / D, a gyro-less pad's stick), not a step or a steer */
+@@ -1321,6 +1418,7 @@ void window_input(uint32_t *b, uint8_t s[4]) {
+ 		r.blocked = overlay_is_open() || overlay_dialog_active() || (!kbm_force() && (!win || !(SDL_GetWindowFlags(win) & SDL_WINDOW_INPUT_FOCUS)));
+ 		game_kbm_input(&r, b, s);
+ 	}
++	if (game_pad_input) game_pad_input(__atomic_load_n(&padx_held, __ATOMIC_ACQUIRE), __atomic_exchange_n(&padx_pressed, 0, __ATOMIC_ACQ_REL), b, s);   /* (VK3 patch 0032) */
+ }
+ /* a PS TV's pad (display.c: the "2" reads of port 1): the handheld's L and R are its L1 and R1, as a PS TV gives them to a
+  * game that never asks; the other shoulder pair is its L2 and R2, and the stick clicks are there */
+@@ -1361,6 +1459,13 @@ static void pad_second(SDL_Gamepad *pad, int k, int dn) {
+  * bound to: L / R the game's (pad_main), L2 / R2 a PS TV's or the touch cursor (pad_second), Cross the cursor's touch while
+  * that is up, the rest their Vita bits. The PS button's row is the menu's: the event loop opens it before the game sees it. */
+ static void pad_press(SDL_Gamepad *pad, int b, int dn) {
++	const int x = padx_find(b);
++	if (x >= 0) {   /* (VK3 patch 0032) an extra action */
++		if (dn) { __atomic_fetch_or(&padx_held, 1u << x, __ATOMIC_ACQ_REL); if (!wheel_on) __atomic_fetch_or(&padx_pressed, 1u << x, __ATOMIC_ACQ_REL); }
++		else __atomic_fetch_and(&padx_held, ~(1u << x), __ATOMIC_ACQ_REL);
++		if (x == padx_game() && !wheel_on) { if (ff_hold()) ff_set(dn, 0); else if (dn) ff_set(!ff_on, 1); }
++		return;
++	}
+ 	const int i = pad_bind_find(pad_map, b);
+ 	if (i < 0 || i == PADB_PS) return;
+ 	if (i == PADB_L || i == PADB_R) { pad_main(pad, i == PADB_R, dn); return; }
+@@ -1379,6 +1484,7 @@ static void pad_close(SDL_Gamepad **pp) {   /* the player's controller let go: n
+ 	if (!*pp) return;
+ 	SDL_CloseGamepad(*pp); *pp = 0;
+ 	__atomic_store_n(&pad_connected, 0, __ATOMIC_RELAXED); pad_gyro = 0; motion_lost(); gamepad_touch_release(); buttons = 0; for (int i = 0; i < 4; i++) { sticks[i] = 128; raw_axis[i] = 0; }
++	padx_held = 0;
+ }
+ static void pad_choose(SDL_Gamepad **pp) {   /* (UI-02b) open the chosen controller, else the first connected one */
+ 	int n = 0; SDL_JoystickID *ids = SDL_GetGamepads(&n);
+@@ -1465,7 +1571,8 @@ void window_run(void *(*fn)(void *), void *arg) {
+ #endif
+ 		SDL_Surface *icon = ip ? SDL_LoadPNG(ip) : NULL; if (icon) { SDL_SetWindowIcon(win, icon); SDL_DestroySurface(icon); }
+ 	}
+-	SDL_SetWindowPosition(win, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
++	if (pad_script()) SDL_SetWindowPosition(win, -20000, -20000);   /* (a scripted test: not over anyone's work) */
++	else SDL_SetWindowPosition(win, SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
+ 	{ extern void *gfx_gpu_create_device(void); gpu = gfx_gpu_create_device(); }
+ 	if (gpu) {
+ 		if (SDL_ClaimWindowForGPUDevice(gpu, win)) {
+@@ -1531,6 +1638,8 @@ void window_run(void *(*fn)(void *), void *arg) {
+ 	for (;;) {
+ 		SDL_Event e;
+ 		finger_script();
++		if (overlay_is_open()) padx_held = padx_pressed = 0;   /* (VK3 patch 0032: a release under the menu is the menu's) */
++		pad_script_tick();
+ 		ff_poll();   /* (VK3 patch 0005) */
+ 		wheel_tick();   /* (VK3 patch 0007) */
+ 		while (SDL_PollEvent(&e)) {

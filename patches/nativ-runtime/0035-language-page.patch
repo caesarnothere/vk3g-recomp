@@ -1,0 +1,78 @@
+diff --git a/runtime/ui/overlay.cpp b/runtime/ui/overlay.cpp
+index ff31918..039e989 100644
+--- a/runtime/ui/overlay.cpp
++++ b/runtime/ui/overlay.cpp
+@@ -1052,7 +1052,7 @@ static void version_line(char *out, size_t n) {
+ 	if (tv && *tv) snprintf(out, n, "Nativ %s", tv);
+ 	if (right[0]) snprintf(out + strlen(out), n - strlen(out), "%s%s", out[0] ? " · " : "", right);
+ }
+-static void game_option_rows(int page) {   /* page: 0 Extras, 1 Controls (VK3 patch 0032: game_kbm_option_page) */
++static void game_option_rows(int page) {   /* page: 0 Extras, 1 Controls, 2 Language (VK3 patches 0032, 0035: game_kbm_option_page) */
+ 	if (game_kbm_option_count) for (int i = 0, n = game_kbm_option_count(); i < n; i++) {
+ 		if ((game_kbm_option_page ? game_kbm_option_page(i) : 0) != page) continue;
+ 		int v = settings_int(game_kbm_option_setting(i), 0);
+@@ -1071,6 +1071,9 @@ static void game_option_rows(int page) {   /* page: 0 Extras, 1 Controls (VK3 pa
+ 		ImGui::PopID();
+ 	}
+ }
++static void page_language(void) {   /* (VK3 patch 0035) the language of the game itself */
++	if (ui::rows_begin("language-g")) { game_option_rows(2); ui::rows_end(); }
++}
+ static void page_extras(void) {   /* (VK3 patch 0017) what the PC version adds, in one place: the game's own options and sliders (its hooks), the fast-forward */
+ 	prefs_load();
+ 	section_label("Game");
+@@ -1195,12 +1198,12 @@ static void page_help(void) {
+ 
+ /* ---- the full menu (build_ui): a panel over the paused, dimmed game -- the game's name and a Paused chip, the
+  * sections down the side, the page, and Resume / Capture / Quit at the foot */
+-enum { TAB_DISPLAY, TAB_PERF, TAB_GAME, TAB_CONTROLS, TAB_EXTRAS, TAB_HELP, TAB_N };
+-static const char *const g_tab_names[TAB_N] = {"Display", "Performance", "Game", "Controls", "Extras", "Help"};   /* (U12b: English names -- the dump's page selector matches them (:1656); the UI shows the catalog) */
+-static const char *const g_tab_ids[TAB_N] = {"nav.display", "nav.performance", "nav.game", "nav.controls", "nav.extras", "nav.help"};
++enum { TAB_DISPLAY, TAB_PERF, TAB_GAME, TAB_CONTROLS, TAB_EXTRAS, TAB_HELP, TAB_LANGUAGE, TAB_N };
++static const char *const g_tab_names[TAB_N] = {"Display", "Performance", "Game", "Controls", "Extras", "Help", "Language"};   /* (U12b: English names -- the dump's page selector matches them (:1656); the UI shows the catalog) */
++static const char *const g_tab_ids[TAB_N] = {"nav.display", "nav.performance", "nav.game", "nav.controls", "nav.extras", "nav.help", "nav.language"};
+ static const char *const g_tab_blurbs[TAB_N] = {"Resolution, picture and image quality", "Frame rate and on-screen stats",
+-	"Frame rate, view and detail options, volume", "Keyboard, mouse and controller", "What the PC version adds: camera, combat, fast-forward", "Shortcuts and about"};
+-static const char *const g_tab_blurb_ids[TAB_N] = {"blurb.display", "blurb.performance", "blurb.game", "blurb.controls", "blurb.extras", "blurb.help"};
++	"Frame rate, view and detail options, volume", "Keyboard, mouse and controller", "What the PC version adds: camera, combat, fast-forward", "Shortcuts and about", "The game's text and pictures"};
++static const char *const g_tab_blurb_ids[TAB_N] = {"blurb.display", "blurb.performance", "blurb.game", "blurb.controls", "blurb.extras", "blurb.help", "blurb.language"};
+ static int g_select_tab = -1;   /* the bar asked for this page (open_page): selected on the menu's next frame, then -1 */
+ static int g_section = TAB_DISPLAY;
+ static void open_page(int tab) { g_select_tab = tab; overlay_open(); }
+@@ -1239,7 +1242,7 @@ static void build_ui(void) {
+ 	/* the sections: tabs across the top (UI-03, menu_shell.h); a controller's L1 / R1 (or Ctrl+Tab, Ctrl+Shift+Tab) step them
+ 	 * and the new page's first row takes the focus; left / right on the tabs pick one; D-pad down from the tabs enters
+ 	 * the rows, up from the first row comes back */
+-	static const int order[TAB_N] = {TAB_DISPLAY, TAB_GAME, TAB_CONTROLS, TAB_EXTRAS, TAB_PERF, TAB_HELP};
++	static const int order[TAB_N] = {TAB_DISPLAY, TAB_GAME, TAB_CONTROLS, TAB_EXTRAS, TAB_LANGUAGE, TAB_PERF, TAB_HELP};
+ 	static bool focus_page;
+ 	/* (U12c) Circle goes up one level -- a row: to its tab; the tabs: resumes the game, as Esc does (UI-03) -- unless it had
+ 	 * something to cancel: an edited slider, a combo or the reset dialog in the frame before (ImGui's nav took this
+@@ -1271,7 +1274,7 @@ static void build_ui(void) {
+ 	ImGui::TextDisabled("%s", ui_tr(g_tab_blurb_ids[g_section]));
+ 	if (focus_page) { ui::focus_next_item(); focus_page = false; }   /* (the page's first control -- not taken: UI-03) */
+ 	ImGui::Dummy(ImVec2(0, em * 0.2f));
+-	static void (*const pages[TAB_N])(void) = {page_display, page_performance, page_game, page_controls, page_extras, page_help};
++	static void (*const pages[TAB_N])(void) = {page_display, page_performance, page_game, page_controls, page_extras, page_help, page_language};
+ 	static int shown_section = -1;
+ 	if (shown_section != g_section) { shown_section = g_section; ui::help_label = nullptr; }   /* (U10) a new page: the pane starts at its first row */
+ 	/* (U12c, owner: "why so much space for the explanation?") the help pane takes 26 % of the page, 12-16 em
+diff --git a/runtime/ui/ui_text.c b/runtime/ui/ui_text.c
+index 0962521..815a6df 100644
+--- a/runtime/ui/ui_text.c
++++ b/runtime/ui/ui_text.c
+@@ -28,12 +28,14 @@ static const Str catalog[] = {
+ 	{"nav.game", "Game", "Spiel"},
+ 	{"nav.controls", "Controls", "Steuerung"},
+ 	{"nav.extras", "Extras", "Extras"},   /* (VK3 patch 0017) */
++	{"nav.language", "Language", "Sprache"},   /* (VK3 patch 0035) */
+ 	{"nav.help", "Help", "Hilfe"},
+ 	{"blurb.display", "Resolution, picture and image quality", "Auflösung, Bild und Bildqualität"},
+ 	{"blurb.performance", "Frame rate and on-screen stats", "Bildrate und Statistiken auf dem Bildschirm"},
+ 	{"blurb.game", "Frame rate, view and detail options, volume", "Bildrate, Sicht und Detailoptionen, Lautstärke"},
+ 	{"blurb.controls", "Keyboard, mouse and controller", "Tastatur, Maus, Controller, Gyroskop und Kamera"},
+ 	{"blurb.extras", "What the PC version adds: frame rate, camera, combat, fast-forward", "Was die PC-Version hinzufügt: Bildrate, Kamera, Kampf, Zeitraffer"},
++	{"blurb.language", "The game's text and pictures", "Text und Bilder des Spiels"},
+ 	{"blurb.help", "Shortcuts and about", "Tastenkürzel und Über"},
+ 	{"header.paused", "Paused", "Pausiert"},
+ 	{"header.resume", "Resume", "Weiter"},

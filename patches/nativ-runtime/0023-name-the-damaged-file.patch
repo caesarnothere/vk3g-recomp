@@ -1,0 +1,16 @@
+A damaged file in a copy of the game is named in the error, not only its sector.
+
+--- a/decrypt/vitadecrypt/pfs.py
++++ b/decrypt/vitadecrypt/pfs.py
+@@ -657,7 +657,10 @@
+ 
+         with open(real[entry.path], "rb") as f:
+             on_disk = f.read()
+-        plain = decrypt_pfs_file(on_disk, table, klicensee, header.files_salt, decrypt=decrypt)
++        try:
++            plain = decrypt_pfs_file(on_disk, table, klicensee, header.files_salt, decrypt=decrypt)
++        except PfsError as e:
++            raise PfsError(f"{entry.path}: {e}") from None   # which file of the copy is damaged
+         with open(dest, "wb") as f:
+             f.write(plain[: entry.size])
+         n_dec += 1 if decrypt else 0

@@ -1,0 +1,25 @@
+VK3 patch 0018: a game's option on the Extras page may name its two states instead of Off / On.
+--- a/runtime/ui/overlay.cpp
++++ b/runtime/ui/overlay.cpp
+@@ -329,7 +329,8 @@
+              const char *game_kbm_action_default(int) __attribute__((weak)); void game_kbm_reload(void) __attribute__((weak));
+              int game_kbm_option_count(void) __attribute__((weak)); const char *game_kbm_option_label(int) __attribute__((weak));
+              const char *game_kbm_option_setting(int) __attribute__((weak));
+-             int game_kbm_slider_count(void) __attribute__((weak)); const char *game_kbm_option_help(int) __attribute__((weak)); const char *game_kbm_slider_help(int) __attribute__((weak)); const char *game_kbm_slider(int, const char **, float *, float *, float *) __attribute__((weak)); }   /* (VK3 patch 0016) */
++             int game_kbm_slider_count(void) __attribute__((weak)); const char *game_kbm_option_help(int) __attribute__((weak)); const char *game_kbm_option_choice(int, int) __attribute__((weak));   /* (VK3 patch 0018: the words of its two states, "": Off / On) */
++             const char *game_kbm_slider_help(int) __attribute__((weak)); const char *game_kbm_slider(int, const char **, float *, float *, float *) __attribute__((weak)); }   /* (VK3 patch 0016) */
+ static int g_game_rebind = -1;   /* the action being captured */
+ static bool g_game_rebind_armed;   /* (a mouse button binds only once the click on Change is let go) */
+ static void game_bind_set(const char *name) {
+@@ -919,7 +920,10 @@
+ 			bool on = settings_int(game_kbm_option_setting(i), 0) != 0;
+ 			ui::row(game_kbm_option_label(i), game_kbm_option_help ? game_kbm_option_help(i) : nullptr);
+ 			ImGui::PushID(3000 + i);
+-			if (ui::toggle("opt", &on)) { settings_set_int(game_kbm_option_setting(i), on ? 1 : 0); settings_save(); }
++			const char *w0 = game_kbm_option_choice ? game_kbm_option_choice(i, 0) : ""; bool hit;
++			if (*w0) { const char *const names[2] = {w0, game_kbm_option_choice(i, 1)}; int v = on; hit = ui::segmented(names, 2, &v); on = v != 0; }
++			else hit = ui::toggle("opt", &on);
++			if (hit) { settings_set_int(game_kbm_option_setting(i), on ? 1 : 0); settings_save(); }
+ 			ImGui::PopID();
+ 		}
+ 		ui::rows_end();

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Valhalla Knights 3 GOLD</title>
+<!-- The window's page. Its look is design/installer-mockup.html, agreed on: change it there first. All it shows comes from
+     app/core/window.py as one state; all it does is sent there ({"do": ...}) or to the window's program ("@verb"). -->
+<style>
+:root{color-scheme:dark;--bg:#111318;--panel:#191c23;--raise:#252932;--line:#ffffff14;--gold:#dcb66c;--ink:#f1efe9;--dim:#a3a5ad;--red:#ff8672;--ok:#7fce8d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Segoe UI Variable Text","Segoe UI",sans-serif;user-select:none;overflow:hidden}
+#win{width:100%;height:100vh;background:radial-gradient(120% 60% at 85% -10%,#3b2c14 0,transparent 60%),var(--bg);overflow:hidden;display:flex;flex-direction:column}
+header{padding:22px 28px 6px}
+h1{margin:0;font:400 33px/1.1 "Sitka Display","Sitka Text",Constantia,Georgia,serif;letter-spacing:-.005em}h1 i{font-style:normal;color:var(--gold)}h1 small{display:block;margin-top:5px;font:15px "Segoe UI Variable Text","Segoe UI",sans-serif;letter-spacing:0;color:var(--dim)}
+h2{font:600 21px/1.25 "Segoe UI Variable Display","Segoe UI",sans-serif}
+main{flex:1;overflow:auto;padding:14px 28px 10px}
+footer{padding:14px 28px;background:#0c0e12;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px;min-height:70px}
+footer .why{flex:1;color:var(--dim)}footer .why.bad{color:var(--red)}
+.btn{font:600 14px "Segoe UI Variable Text","Segoe UI",sans-serif;color:var(--ink);background:var(--raise);border:0;padding:8px 15px;cursor:pointer;border-radius:8px;white-space:nowrap;transition:background .12s}.btn:hover{background:#323743}
+.btn.main{font-size:15px;padding:11px 26px;color:#1d1505;background:var(--gold)}.btn.main:hover{background:#ecca86}.btn.main:disabled{background:var(--raise);color:#747781;cursor:not-allowed}
+.btn.need{background:var(--red);color:#2b0903}.btn.need:hover{background:#ffa292}.btn.quiet{background:none;color:var(--dim);font-weight:400;padding:8px 10px}.btn.quiet:hover{color:var(--ink);background:var(--raise)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}a{color:var(--gold);text-underline-offset:2px}
+#ft{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 18px;margin-bottom:16px;font-size:12.5px;color:var(--dim)}#ft div{display:grid;grid-template-columns:22px 1fr;column-gap:10px}#ft b{font-weight:600;font-size:14px;color:var(--ink)}#ft span{grid-column:2}#ft svg{grid-row:1/3;width:22px;height:22px;margin-top:2px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#find{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 16px 14px 18px;border-radius:12px;background:#dcb66c1c;min-height:62px;margin-bottom:12px}#find h2{margin:0;font-size:18px}#find p{margin:0;color:#c9c5ba}
+.or{text-align:center;color:var(--dim);margin:-3px 0 8px}
+#parts{background:var(--panel);border-radius:12px;overflow:hidden}
+.row{display:grid;grid-template-columns:22px 1fr auto;gap:14px;align-items:center;padding:8px 14px 8px 18px;min-height:56px}.row+.row,.pick+.row{border-top:1px solid var(--line)}.row.bad{background:#ff867217}
+.ic{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;line-height:1;color:var(--dim);box-shadow:inset 0 0 0 1.5px #ffffff2e}.ok .ic{background:var(--ok);color:#0c2411;box-shadow:none}.bad .ic{background:var(--red);color:#2b0903;box-shadow:none}.ask .ic{background:var(--gold);color:#1d1505;box-shadow:none}
+.row b{font-weight:600;font-size:15px}.d{color:var(--dim);font-size:13px;font-weight:400;overflow-wrap:anywhere}.row.bad .d{color:#ffb3a5}.row.ask .d{color:var(--gold)}
+.chip{background:var(--raise);color:var(--ink);border-radius:6px;padding:3px 9px;margin-left:4px}
+#dlc{max-height:150px;overflow:auto;border-radius:8px;background:#111318;margin:0 14px 8px 54px;padding:8px 12px;display:grid;grid-template-columns:1fr 1fr;align-content:start;column-gap:16px;font-size:13px}#dlc label{display:block;padding:2px 0;break-inside:avoid;cursor:pointer}input{accent-color:var(--gold)}
+#dest{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:12px;padding:9px 14px 9px 18px;border-radius:12px;background:var(--panel)}#dest b{font-weight:400;color:var(--dim);margin-right:10px}#dest span{font-weight:600}#dest small{display:block;color:var(--dim);font-size:13px}
+.steps{list-style:none;margin:18px 0;padding:0;font-size:15px}.steps li{padding:7px 0;color:var(--dim)}.steps li.now{color:var(--ink);font-weight:600}.steps li.done{color:var(--ok)}
+.bar{height:8px;border-radius:4px;background:var(--raise);overflow:hidden}.bar i{display:block;height:100%;border-radius:4px;width:0;background:var(--gold);transition:width .25s}
+.paper{background:var(--panel);border-radius:12px;padding:14px 18px;margin-top:20px;color:#cfccc3}.paper b{color:var(--ink)}
+.pick{margin:0 0 10px 54px}.pick label{display:block;padding:4px 0;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+main{scrollbar-color:#ffffff2e transparent}.sel{user-select:text}
+#dlc label.off{color:var(--dim);cursor:default}.chip{display:inline-block;margin-top:2px;overflow-wrap:anywhere}#dest .bad,.msg{color:#ffb3a5}#dest>div,.row>div{min-width:0}#dest span{overflow-wrap:anywhere}
+.ver{color:var(--dim);font-size:13px}.btn:disabled{opacity:.45;cursor:default}.msg{margin:0 0 10px 2px;font-size:13px}.msg.good{color:var(--ok)}
+#menu{position:fixed;background:var(--raise);border-radius:8px;box-shadow:0 10px 30px #000a;padding:4px;z-index:9;max-width:520px;max-height:50vh;overflow:auto}#menu .btn{display:block;width:100%;text-align:left;font-weight:400;white-space:normal;overflow-wrap:anywhere}
+body.drag #win{outline:2px dashed var(--gold);outline-offset:-6px}
+textarea{width:100%;height:120px;margin-top:8px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;font:12px Consolas,monospace}
+</style></head><body>
+<div id="win"><header><h1>Valhalla Knights 3 <i>GOLD</i><small>The Complete PC Overhaul</small></h1></header><main id="m"></main><footer id="f"></footer></div>
+<script>
+const FT=[['Native PC game','Rebuilt for Windows, no emulator'],['Mouse or gamepad','Every menu works by mouse'],['New interface','Quick wheels, icons for your buttons'],['English or Japanese','Story, quests, menus and items'],['Sharp at 4K','Letters, icons and signs'],['High frame rates','60 to 144 FPS, experimental']];
+const IC=['<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/>','<rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 7v3"/>','<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/>','<path d="M4 5h16v11H11l-4 4v-4H4zM8 9h8M8 12h5"/>','<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>','<path d="M4 17a9 9 0 1 1 16 0M12 14l4-5"/>'];
+const FW='https://www.playstation.com/en-us/support/hardware/psvita/system-software/';
+const $=q=>document.querySelector(q),host=window.chrome&&chrome.webview;
+const send=o=>host&&host.postMessage(typeof o=='string'?o:JSON.stringify(o));
+const H=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const B=(a,t,c='',off)=>`<button class="btn ${c}" data-a="${H(a)}" ${off?'disabled':''}>${t}</button>`;
+const link=(u,t)=>`<a href="#" data-url="${H(u)}">${t}</a>`;
+const row=(c,i,n,d,b)=>`<div class="row ${c}"><div class="ic">${i}</div><div><b>${n}</b><div class="d">${d}</div></div><div>${b}</div></div>`;
+const NAMES={game:'Game',update:'Update 1.05',licence:'Licence',firmware:'PS Vita firmware 3.74'};
+const INFO={game:'Japanese GOLD version, PCSG00307',update:'The official patch for the game',firmware:'PSVUPDAT.PUP · '+link(FW,"download from Sony's site")};
+const NEED='Not found. The game cannot be built without it.';
+let S=null,open=false,ask=false,rows={},last='';
+const opt='<span class="d">(optional)</span>';
+const ver=()=>`<span class="ver">Version ${H(S.version)}</span>`,project=()=>ver()+B('project','Project page on GitHub','quiet',!S.site);
+const msg=()=>S.msg?`<div class="msg ${/^(Ready|Saves copied|\d+ added\.$)/.test(S.msg)?'good':''}">${H(S.msg)}</div>`:'';
+
+function part(k){const r=S.rows[k],n=NAMES[k];if(!r)return'';
+ if(r.st=='kept')return row('ok','✓',n,'Already in the install folder','');
+ if(r.st=='ok')return row('ok','✓',n,H(r.text)+(k=='firmware'?' · '+link(FW,"download from Sony's site"):''),B('pick:'+k,'Change','quiet'));
+ if(r.st=='ask')return row('ask','?',n,(r.copies.length==2?'Two':r.copies.length)+' copies found. Which one should we use?',B('pick:'+k,'Browse…','quiet'))+`<div class="pick">${r.copies.map(c=>`<label><input type="radio" name="g" data-use="${H(c.ref)}" data-part="${k}"> ${H(c.where)}</label>`).join('')}</div>`;
+ if(r.st=='bad')return row('bad','✕',n,H(r.text)+(k=='firmware'?' · '+link(FW,"download from Sony's site"):''),B('pick:'+k,'Browse…','need'));
+ return S.looked?row('bad','✕',n,k=='firmware'?'Not found. Download PSVUPDAT.PUP from '+link(FW,"Sony's site"):NEED,B('pick:'+k,'Browse…','need')):row('opt','',n,INFO[k],B('pick:'+k,'Browse…'))}
+
+function list(){const sn=S.screen=='scan',d=S.dlc,n=d.filter(x=>x.on).length,ask2=S.rows.game.st=='ask';
+ let h=open&&d.length||ask2?'':`<div id="ft">${FT.map((x,i)=>`<div><svg viewBox="0 0 24 24" aria-hidden="true">${IC[i]}</svg><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>`;
+ h+=`<div id="find">${sn?`<div><h2>Looking for your files…</h2><p style="overflow-wrap:anywhere">${H(S.scan)}</p></div>${B('stop','Stop')}`:S.folders.length?`<div><p>Searched in: ${S.folders.map(x=>`<span class="chip">${H(x)}</span>`).join(' ')}</p></div>${B('folder','Add another folder…')}`:`<div><h2>Everything in one folder?</h2><p>Choose it, and we find the game, update, firmware and DLC for you.</p></div>${B('folder','Choose folder…','main')}`}</div>`;
+ if(!sn)h+=msg();
+ if(!S.looked&&!sn&&!S.msg)h+='<div class="or">Or choose each part separately</div>';
+ h+='<div id="parts">'+part('game')+part('licence')+part('update')+part('firmware');
+ const add=c=>B('dlcfolder','Add folder',c)+(c?'':' ')+B('dlcfiles','Add files',c),inn=S.dlcIn?`${S.dlcIn} in the install folder already. `:'';
+ h+=d.length?row('ok','✓','DLC '+opt,`${inn}${n} of ${d.length} selected`,B('open',open?'Hide':'List','quiet')+add('quiet')):row(S.dlcIn?'ok':'opt',S.dlcIn?'✓':S.looked?'–':'','DLC '+opt,S.dlcBad?H(S.dlcBad):inn||(S.looked?'Not found. You can play without it or add it later.':'38 in total. You can play without it or add it later.'),add(''));
+ if(d.length&&open)h+=`<div id="dlc">${d.map(x=>`<label class="${x.lic?'':'off'}"><input type="checkbox" data-cid="${H(x.cid)}" ${x.on?'checked':''} ${x.lic?'':'disabled'}> ${H(x.name)}${x.lic?'':' (no licence)'}</label>`).join('')}</div><div class="d" style="margin:0 14px 10px 54px;color:var(--dim);font-size:13px">DLC a save was started with cannot be removed later: the game will not open that save.</div>`;
+ h+='</div>';
+ const w=S.dest;if(!w.hidden)h+=`<div id="dest"><div><b>Install to</b><span>${H(w.path)}</span><small class="${w.bad?'bad':''}">${w.bad?H(w.bad):`needs about ${w.need} GB, ${w.free} GB free`}</small></div>${B('dest','Change')}</div>`;
+ const none=!S.looked&&S.miss.length==3,bad=S.miss.length||ask2||w.bad;
+ return[h,`<div class="why ${bad&&(S.looked||!S.miss.length)?'bad':''}">${sn?'':none?'Choose your game files to begin.':S.miss.length?'Still needed: '+S.miss.join(', '):ask2?'Choose a copy of the game.':w.bad?(w.hidden?H(w.bad):'Choose another folder to install to.'):'Ready to install.'}</div>${project()}${B('install','Install','main',bad||sn)}`]}
+
+function run(){const r=S.run;return[`<h2 style="margin:6px 0 16px">${H(r.title)}</h2><div class="bar"><i style="width:${r.at*100}%"></i></div><ul class="steps">${r.steps.map((x,i)=>`<li class="${i<r.step?'done':i==r.step?'now':''}">${i<r.step?'✓':i==r.step?'▸':'·'} ${x}</li>`).join('')}</ul>${r.tip?'<div class="paper">The game is built on your PC from your own copy. This happens once.</div>':''}`,
+ `<div class="why">${r.tip?'You can close this window: we will continue from here next time.':''}</div>${ver()}${B('stop','Stop')}`]}
+
+const saved=()=>S.report.file?`<b>Report saved${S.report.short!=S.report.file?' in the game folder':''}:</b> <span class="sel">${H(S.report.short)}</span><br>It holds the log, version, PC details and the list of files found. No game files and not your name.`:`<b>The report could not be saved. Copy this text instead:</b><textarea readonly>${H(S.report.text)}</textarea>`;
+const repb=c=>S.report?(S.report.file?B('show','Show file',c):B('copy','Copy',c))+B('issue','Report on GitHub',c,!S.site):B('report','Create report',c);
+function fail(){const e=S.fail;return[`<h2 style="margin:6px 0 16px;color:var(--red)">${H(e.title)}</h2><p class="sel" style="overflow-wrap:anywhere"><b>${H(e.text)}</b><br>${H(e.fix).replace(/\n/g,'<br>')}</p>${e.at?`<div class="bar"><i style="width:${e.at*100}%"></i></div>`:''}<div class="paper">${S.report?saved():'Still stuck? Press Create report and attach the file to your GitHub issue.'}</div>`,
+ `<div class="why">${ver()}</div>${e.back?B('home','Back','quiet'):''}${repb('')}${e.again?B('continue',e.again,'main',S.busy):''}`]}
+
+function have(){const u=S.up,news=S.news?' '+link(S.news,"What's new"):'';
+ const up=S.newer?[`Version ${H(S.newer)} is installed here, newer than this program (${H(S.version)}). Start the newer one.`,'']:
+  S.update?[`${S.update==S.installed?'This program is newer than the installed game.':`Version ${H(S.update)} is ready to replace ${H(S.installed)}.`} Your saves are copied first.${news}`,B('update','Update','main')]:
+  u.st=='new'?[`Version ${H(u.version)} is out. Unzip it over this folder and start it: only what changed is built again. ${link(u.url,"What's new")}`,B('get','Download')]:
+  [{asking:'Checking…',latest:'You have the latest version.'+news,'no-answer':'GitHub did not answer. Check the connection and try again.'}[u.st]||`Version ${H(S.version)}${news}`,S.launcher?'':B('check','Check','',!S.site||u.st=='asking')];
+ const n=S.have,add=B('havefolder','Add folder')+' '+B('havefiles','Add files');
+ return[`<div id="find" style="margin-top:14px"><div><h2>The game is already installed</h2><p style="overflow-wrap:anywhere">${H(S.dest.path)}</p></div>${B('play',S.busy?'Starting…':'Play','main',S.busy)}</div>${msg()}<div id="parts">${row(n?'ok':'opt',n?'✓':'–','DLC',(n>S.known?`${n} installed.`:`${n} of ${S.known} installed.`)+' New ones are added without building the game again.',add)}${row(S.update||S.newer||u.st=='new'?'ask':'ok',S.update||S.newer||u.st=='new'?'!':'✓','Updates',...up)}${row('opt','','Repair','Builds the game again from your files.',B('repair','Repair','',S.newer))}${ask?row('bad','?','Uninstall','Remove the game? Your saves stay in the folder.',B('uninstall','Uninstall','need')+' '+B('noask','Cancel')):row('opt','','Uninstall','Removes the game and keeps your saves.',B('ask','Uninstall'))}</div><div class="paper">${S.report?saved():'Your saves are safe: nothing here changes or deletes them.'+(S.saves?'':' <a href="#" data-a="saves">Copy saves from another install…</a>')}</div>`,
+ `<div class="why"></div>${B('openf','Open game folder','quiet')}${repb('quiet')}${project()}`]}
+
+function done(){return[`<div style="text-align:center;padding-top:44px"><h2 style="font-size:28px;color:var(--gold);margin:0 0 22px">Done. Enjoy the game!</h2>${B('play',S.busy?'Starting…':'Play','main',S.busy)}${S.launcher?'':`<p><label><input type="checkbox" data-short ${S.shortcut?'checked':''}> Desktop shortcut</label></p>`}<p style="color:var(--dim);font-size:14px;overflow-wrap:anywhere">Installed in ${H(S.dest.path)}</p>${B('openf','Open game folder')}${S.msg?`<p class="msg">${H(S.msg)}</p>`:''}<div class="paper" style="margin:26px auto 0;max-width:560px">${S.report?saved():'To add DLC, update or repair the game, open this installer again.'}</div></div>`,
+ `<div class="why"></div>${repb('quiet')}${project()}`]}
+function gone(){return[`<div style="text-align:center;padding-top:44px"><h2 style="font-size:28px;color:var(--gold);margin:0 0 22px">The game is removed</h2>${S.saves?`<p style="color:var(--dim);overflow-wrap:anywhere">Your saves are kept in ${H(S.savesAt)}</p>`:''}</div>`,`<div class="why">${ver()}</div>${B('close','Close','main')}`]}
+
+function draw(){if(!S)return;const m=$('#m'),[h,f]={list,scan:list,run,fail,have,done,gone}[S.screen]();
+ if(S.screen=='run'&&last=='run'&&$('.bar i')&&$('h2').textContent==S.run.title){$('.bar i').style.width=S.run.at*100+'%';const t=document.createElement('div');t.innerHTML=h;$('.steps').innerHTML=t.querySelector('.steps').innerHTML;return}
+ const y=m.scrollTop,o=$('#dlc')?.scrollTop,a=document.activeElement?.dataset,key=a&&(a.a?['a',a.a]:a.cid?['cid',a.cid]:null);
+ m.innerHTML=h;$('#f').innerHTML=f;m.scrollTop=last==S.screen||S.screen=='scan'||last=='scan'?y:0;if($('#dlc')&&o)$('#dlc').scrollTop=o;
+ if(key)[...document.querySelectorAll(`[data-${key[0]}]`)].find(e=>e.dataset[key[0]]==key[1])?.focus({preventScroll:true});
+ last=S.screen}
+
+// the dialogs: the token says what the answer is for
+const T={folder:t=>['folder','folder','Choose the folder with your game files'],dlcfolder:()=>['dlc','folder','Choose a folder with DLC'],dlcfiles:()=>['dlc','files','Choose DLC files'],
+ havefolder:()=>['add-dlc','folder','Choose a folder with DLC'],havefiles:()=>['add-dlc','files','Choose DLC files'],dest:()=>['dest','folder','Choose where to install the game'],saves:()=>['copy-saves','folder','Choose the folder of the other install']};
+const pick=(tok,kind,title)=>send(['@pick',tok,kind,title].join('\t'));
+function menu(at,k){const c=S.rows[k].copies||[],cur=S.rows[k].ref,x=document.createElement('div');x.id='menu';
+ x.innerHTML=(c.length>1?c.filter(e=>e.ref!=cur).map(e=>`<button class="btn" data-use="${H(e.ref)}" data-part="${k}">${H(e.where)}</button>`).join(''):'')+B('pf:'+k,'A folder…')+B('pa:'+k,k=='licence'?'A file (work.bin, .rif, .txt)…':'A file (.zip, .vpk, .7z, .rar, .pkg)…');
+ document.body.append(x);const r=at.getBoundingClientRect(),h=x.offsetHeight;x.style.right=innerWidth-r.right+'px';x.style.top=(r.bottom+4+h>innerHeight?r.top-h-4:r.bottom+4)+'px';x.querySelector('button').focus()}
+document.addEventListener('click',e=>{const had=$('#menu');const b=e.target.closest('[data-a],[data-url],[data-use],[data-cid],[data-short]');
+ if(had&&!(b&&had.contains(b)&&0))setTimeout(()=>had.remove());
+ if(!b||b.disabled)return;const d=b.dataset,a=d.a;if(b.tagName=='A')e.preventDefault();
+ if(d.url)return send('@url\t'+d.url);
+ if(d.use)return send({do:'use',part:d.part,ref:d.use});
+ if(d.cid)return send({do:'pack',cid:d.cid,on:b.checked});
+ if('short' in d)return send({do:'shortcut',on:b.checked});
+ if(T[a])return pick(...T[a]());
+ if(a.startsWith('pick:')){const k=a.slice(5);if(k=='firmware')return pick(k,'firmware','Choose PSVUPDAT.PUP');if(had&&had.dataset.k==k)return;menu(b,k);$('#menu').dataset.k=k;return}
+ if(a.startsWith('pf:'))return pick(a.slice(3),'folder','Choose the folder: '+NAMES[a.slice(3)]);
+ if(a.startsWith('pa:'))return pick(a.slice(3),a=='pa:licence'?'licence':'file','Choose the file: '+NAMES[a.slice(3)]);
+ if(a=='open'){open=!open;return draw()}
+ if(a=='ask'||a=='noask'){ask=a=='ask';return draw()}
+ if(a=='project')return send('@url\t'+S.site);
+ if(a=='issue')return send('@url\t'+S.site+'/issues/new?template=bug.yml');
+ if(a=='get')return send('@url\t'+S.up.url);
+ if(a=='show')return send('@show\t'+S.report.file);
+ if(a=='openf')return send('@open\t'+S.dest.path);
+ if(a=='close')return send('@quit');
+ if(a=='copy'){$('textarea').select();document.execCommand('copy');b.textContent='Copied';return}
+ ask=false;send({do:a})});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&$('#menu'))$('#menu').remove();
+ if(e.key=='F5'||e.key=='F3'||e.key=='F7'||(e.ctrlKey&&/^[rpfgjsuo]$/i.test(e.key))||(e.altKey&&/^Arrow/.test(e.key)))e.preventDefault()});
+// files and folders dropped anywhere
+let deep=0;const can=()=>S&&(S.screen=='list'||S.screen=='have')&&!S.busy;
+addEventListener('dragenter',e=>{e.preventDefault();deep++;if(can())document.body.classList.add('drag')});
+addEventListener('dragleave',()=>{if(--deep<=0){deep=0;document.body.classList.remove('drag')}});
+addEventListener('dragover',e=>{e.preventDefault();e.dataTransfer.dropEffect=can()?'copy':'none'});
+addEventListener('drop',e=>{e.preventDefault();deep=0;document.body.classList.remove('drag');if(can()&&e.dataTransfer.files.length)host.postMessageWithAdditionalObjects('@drop',e.dataTransfer.files)});
+function got(e){if(e.event=='state'){S=e;if(S.screen!='have')ask=false;draw()}
+ else if(e.event=='picked'){const k=e.token;send({do:['folder','drop','dest','add-dlc','copy-saves'].includes(k)?k:'part',part:k,paths:e.paths})}}
+if(host){host.addEventListener('message',e=>got(e.data));send('@ready')}
+</script></body></html>

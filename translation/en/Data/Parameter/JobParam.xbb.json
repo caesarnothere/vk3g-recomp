@@ -1,0 +1,1632 @@
+{
+ "kind": "table",
+ "tables": {
+  "JobParameterTable.pp": {
+   "key": null,
+   "records": {
+    "0": {
+     "83": [
+      "681569d8",
+      "None",
+      1
+     ],
+     "84": [
+      "681569d8",
+      "None",
+      1
+     ],
+     "85": [
+      "681569d8",
+      "None",
+      1
+     ],
+     "86": [
+      "681569d8",
+      "None",
+      1
+     ],
+     "87": [
+      "681569d8",
+      "None",
+      1
+     ],
+     "88": [
+      "681569d8",
+      "None",
+      1
+     ],
+     "89": [
+      "681569d8",
+      "None",
+      1
+     ]
+    },
+    "1": {
+     "1": [
+      "1815588f",
+      "Prisoner",
+      1
+     ],
+     "83": [
+      "957e1d67",
+      "The brand of a criminal.",
+      1
+     ],
+     "84": [
+      "33aa291f",
+      "Its abilities are low, and few choose it.",
+      1
+     ],
+     "85": [
+      "e28ace5d",
+      "But if you could master it... perhaps...",
+      1
+     ],
+     "86": [
+      "957e1d67",
+      "The brand of a criminal.",
+      1
+     ],
+     "87": [
+      "1ac0951d",
+      "Its abilities are low, and",
+      1
+     ],
+     "88": [
+      "84594b47",
+      "few choose it. But if you",
+      1
+     ],
+     "89": [
+      "4088cbb5",
+      "master it... perhaps...",
+      1
+     ]
+    },
+    "10": {
+     "1": [
+      "b8e5ddc5",
+      "Samurai",
+      1
+     ],
+     "83": [
+      "e1a2fde6",
+      "A master of the katana.",
+      1
+     ],
+     "84": [
+      "09c095e6",
+      "Wields an amazingly sharp katana",
+      1
+     ],
+     "85": [
+      "dcc29769",
+      "and cuts foes in two with secret techniques.",
+      1
+     ],
+     "86": [
+      "e1a2fde6",
+      "A master of the katana.",
+      1
+     ],
+     "87": [
+      "77e6c60c",
+      "Wields an amazingly sharp",
+      1
+     ],
+     "88": [
+      "e07476c1",
+      "katana, and cuts foes in",
+      1
+     ],
+     "89": [
+      "1e8af090",
+      "two with secret arts.",
+      1
+     ]
+    },
+    "11": {
+     "1": [
+      "7b4fb44d",
+      "Ninja",
+      1
+     ],
+     "83": [
+      "30b9920c",
+      "Fabled Eastern assassin.",
+      1
+     ],
+     "84": [
+      "aaf7218b",
+      "Skilled at sneaking up on enemies unnoticed",
+      1
+     ],
+     "85": [
+      "80bc2630",
+      "to strike a blow from their blind spot.",
+      1
+     ],
+     "86": [
+      "30b9920c",
+      "Fabled Eastern assassin.",
+      1
+     ],
+     "87": [
+      "df3ac83a",
+      "Sneaks up on enemies",
+      1
+     ],
+     "88": [
+      "8c1e67a3",
+      "unnoticed to strike from",
+      1
+     ],
+     "89": [
+      "8baa5fb8",
+      "their blind spot.",
+      1
+     ]
+    },
+    "12": {
+     "1": [
+      "0abc62c0",
+      "Shaman",
+      1
+     ],
+     "83": [
+      "475597f9",
+      "For men only. Commands the magic of words.",
+      1
+     ],
+     "84": [
+      "b68e89ba",
+      "Learns magic that saps enemies' abilities",
+      1
+     ],
+     "85": [
+      "e165d959",
+      "and magic that revives fallen allies.",
+      1
+     ],
+     "86": [
+      "790c0e41",
+      "For men only. Commands the",
+      1
+     ],
+     "87": [
+      "399d118a",
+      "magic of words. Learns to",
+      1
+     ],
+     "88": [
+      "f5c9d26a",
+      "sap enemies' abilities and",
+      1
+     ],
+     "89": [
+      "20b01ee6",
+      "revive fallen allies.",
+      1
+     ]
+    },
+    "13": {
+     "1": [
+      "bdea0ec9",
+      "Merchant",
+      1
+     ],
+     "83": [
+      "2f995051",
+      "Knows all about items.",
+      1
+     ],
+     "84": [
+      "4bdc3994",
+      "Not suited to battle, but it can raise money",
+      1
+     ],
+     "85": [
+      "d4f986a2",
+      "and identify items.",
+      1
+     ],
+     "86": [
+      "2f995051",
+      "Knows all about items.",
+      1
+     ],
+     "87": [
+      "7146ef97",
+      "Weak in battle, but good at",
+      1
+     ],
+     "88": [
+      "d4f986a2",
+      "raising money and identifying.",
+      1
+     ]
+    },
+    "14": {
+     "1": [
+      "dece4f18",
+      "Amazon",
+      1
+     ],
+     "83": [
+      "e04bc0fa",
+      "For women only. Excels at weakening enemies.",
+      1
+     ],
+     "84": [
+      "4c9d10d9",
+      "Weakens and torments foes, then kills them.",
+      1
+     ],
+     "86": [
+      "e5ef9063",
+      "For women only. Excels at",
+      1
+     ],
+     "87": [
+      "4d2bdb9d",
+      "weakening enemies. Torments",
+      1
+     ],
+     "88": [
+      "76f2c8d2",
+      "foes with many kinds of",
+      1
+     ],
+     "89": [
+      "58c1167e",
+      "weakness, then kills them.",
+      1
+     ]
+    },
+    "15": {
+     "1": [
+      "52d70f39",
+      "Night Fever",
+      1
+     ],
+     "83": [
+      "0c911275",
+      "Races across the battlefield, dancing.",
+      1
+     ],
+     "84": [
+      "9b133f8f",
+      "Its dances have all kinds of effects.",
+      1
+     ],
+     "85": [
+      "ef701ace",
+      "Good at brawling, and tough.",
+      1
+     ],
+     "86": [
+      "4a9c77be",
+      "Races across the",
+      1
+     ],
+     "87": [
+      "b551340d",
+      "battlefield, dancing. Its",
+      1
+     ],
+     "88": [
+      "4afe1bf3",
+      "dances have many effects.",
+      1
+     ],
+     "89": [
+      "ef701ace",
+      "Good at brawling, and tough.",
+      1
+     ]
+    },
+    "16": {
+     "1": [
+      "94070c04",
+      "Hero of Legend",
+      1
+     ],
+     "83": [
+      "8f34f47d",
+      "A hero of legend???",
+      1
+     ],
+     "84": [
+      "39b5c3a1",
+      "...It may be a joke, but",
+      1
+     ],
+     "85": [
+      "a514d018",
+      "its power can only be called real...",
+      1
+     ],
+     "86": [
+      "8f34f47d",
+      "A hero of legend???",
+      1
+     ],
+     "87": [
+      "39b5c3a1",
+      "...May be a joke, but its",
+      1
+     ],
+     "88": [
+      "a514d018",
+      "power can only be real...",
+      1
+     ]
+    },
+    "17": {
+     "1": [
+      "b88456c2",
+      "Freeman",
+      1
+     ],
+     "83": [
+      "7b810d58",
+      "Changes its fighting style with the battle.",
+      1
+     ],
+     "84": [
+      "3e05cea6",
+      "A strong fighter that suits any situation",
+      1
+     ],
+     "85": [
+      "a1c0cbe4",
+      "with its flexible skills.",
+      1
+     ],
+     "86": [
+      "088a6d09",
+      "Changes its fighting style",
+      1
+     ],
+     "87": [
+      "b99878c0",
+      "with the battle. Strong,",
+      1
+     ],
+     "88": [
+      "c26f14b2",
+      "and suits any situation",
+      1
+     ],
+     "89": [
+      "a1c0cbe4",
+      "with its flexible skills.",
+      1
+     ]
+    },
+    "18": {
+     "1": [
+      "a53cb14c",
+      "Alchemist",
+      1
+     ],
+     "83": [
+      "11e17388",
+      "Unlocked all creation and neared God's law.",
+      1
+     ],
+     "84": [
+      "cbc8047e",
+      "With its miraculous arts, it can cause",
+      1
+     ],
+     "85": [
+      "dd68e7d8",
+      "all kinds of phenomena.",
+      1
+     ],
+     "86": [
+      "7c474f82",
+      "Unlocked all creation and",
+      1
+     ],
+     "87": [
+      "2d4b3ca2",
+      "neared God's law. Its arts",
+      1
+     ],
+     "88": [
+      "5e719f0d",
+      "are a miracle, and cause",
+      1
+     ],
+     "89": [
+      "dd68e7d8",
+      "all kinds of phenomena.",
+      1
+     ]
+    },
+    "19": {
+     "1": [
+      "b14c52d7",
+      "Berserker",
+      1
+     ],
+     "83": [
+      "9ffc88b2",
+      "For men only. Excels with two-handed swords.",
+      1
+     ],
+     "84": [
+      "cab75ecb",
+      "The more enemies, the more it loves battle,",
+      1
+     ],
+     "85": [
+      "a1022ea0",
+      "giving itself up to madness.",
+      1
+     ],
+     "86": [
+      "642a5075",
+      "For men only. Excels with",
+      1
+     ],
+     "87": [
+      "3afa94fd",
+      "two-handed swords. The more",
+      1
+     ],
+     "88": [
+      "8b7951a9",
+      "foes, the more it loves war,",
+      1
+     ],
+     "89": [
+      "a1022ea0",
+      "giving itself up to madness.",
+      1
+     ]
+    },
+    "2": {
+     "1": [
+      "ac205cb8",
+      "Fighter",
+      1
+     ],
+     "83": [
+      "813116a4",
+      "Skilled with many weapons.",
+      1
+     ],
+     "84": [
+      "652fbbde",
+      "Balanced in attack and defense, it is popular",
+      1
+     ],
+     "85": [
+      "4c095108",
+      "with the ruffians who live here.",
+      1
+     ],
+     "86": [
+      "813116a4",
+      "Skilled with many weapons.",
+      1
+     ],
+     "87": [
+      "9a540888",
+      "Balanced in offense and",
+      1
+     ],
+     "88": [
+      "0d9c801d",
+      "defense. Ruffians love it.",
+      1
+     ]
+    },
+    "20": {
+     "1": [
+      "f2dd9507",
+      "Bunny Girl",
+      1
+     ],
+     "83": [
+      "2837bbba",
+      "For women only. Tames even wild fighters.",
+      1
+     ],
+     "84": [
+      "d069a262",
+      "Its clever techniques seal enemies' moves",
+      1
+     ],
+     "85": [
+      "2c3b8c9a",
+      "or enthrall them.",
+      1
+     ],
+     "86": [
+      "a38aa349",
+      "For women only. Tames even",
+      1
+     ],
+     "87": [
+      "318ddc74",
+      "wild fighters. Its clever",
+      1
+     ],
+     "88": [
+      "c000cf94",
+      "techniques seal enemies",
+      1
+     ],
+     "89": [
+      "2c3b8c9a",
+      "or enthrall them.",
+      1
+     ]
+    },
+    "21": {
+     "1": [
+      "66ae6428",
+      "Bug Master",
+      1
+     ],
+     "83": [
+      "b8add084",
+      "Lives with the bugs of the prison castle.",
+      1
+     ],
+     "84": [
+      "815f6738",
+      "Resists status ailments, and can inflict",
+      1
+     ],
+     "85": [
+      "165ee579",
+      "several of them on an enemy at once.",
+      1
+     ],
+     "86": [
+      "39774cad",
+      "Lives with the prison's",
+      1
+     ],
+     "87": [
+      "3474d543",
+      "bugs. Resists ailments,",
+      1
+     ],
+     "88": [
+      "fd6e44d6",
+      "and can inflict several",
+      1
+     ],
+     "89": [
+      "97673a23",
+      "on an enemy at once.",
+      1
+     ]
+    },
+    "22": {
+     "1": [
+      "79dcaaea",
+      "Hyena",
+      1
+     ],
+     "83": [
+      "1a497981",
+      "Greedy for its own safety and for riches,",
+      1
+     ],
+     "84": [
+      "3556c94d",
+      "it is built for skills outside of battle.",
+      1
+     ],
+     "85": [
+      "861190e8",
+      "Don't expect much of it in a fight...",
+      1
+     ],
+     "86": [
+      "82673fd5",
+      "Greedy for safety and",
+      1
+     ],
+     "87": [
+      "de9d8583",
+      "riches, it is built for",
+      1
+     ],
+     "88": [
+      "080a614e",
+      "skills outside of battle.",
+      1
+     ],
+     "89": [
+      "1d39b57e",
+      "Don't expect it to fight...",
+      1
+     ]
+    },
+    "23": {
+     "1": [
+      "8a0ab4bb",
+      "Gunner",
+      1
+     ],
+     "83": [
+      "69916c03",
+      "Equips heavy arms of a lost civilization,",
+      1
+     ],
+     "84": [
+      "2f746a57",
+      "and has a talent for guns.",
+      1
+     ],
+     "85": [
+      "2dd6d36d",
+      "Passive skills customize its normal attack.",
+      1
+     ],
+     "86": [
+      "4f8c07d5",
+      "Equips heavy arms of a",
+      1
+     ],
+     "87": [
+      "50807a6f",
+      "lost civilization. Passive",
+      1
+     ],
+     "88": [
+      "b990f64b",
+      "skills customize its",
+      1
+     ],
+     "89": [
+      "35abb254",
+      "normal attack.",
+      1
+     ]
+    },
+    "24": {
+     "1": [
+      "8d3ccf6a",
+      "Saint",
+      1
+     ],
+     "83": [
+      "840b4e05",
+      "Once a criminal, enlightened by penance.",
+      1
+     ],
+     "84": [
+      "897c3bf6",
+      "In exchange for its own health, it can give",
+      1
+     ],
+     "85": [
+      "cf9846bc",
+      "great blessings to its allies.",
+      1
+     ],
+     "86": [
+      "5e2438de",
+      "Once a criminal, now",
+      1
+     ],
+     "87": [
+      "abbcef42",
+      "enlightened. Gives up its",
+      1
+     ],
+     "88": [
+      "6895b4de",
+      "own health for blessings",
+      1
+     ],
+     "89": [
+      "aa4f4aad",
+      "on its allies.",
+      1
+     ]
+    },
+    "25": {
+     "1": [
+      "005368a7",
+      "Dark Lord",
+      1
+     ],
+     "83": [
+      "6c212a75",
+      "Sins as it breathes and betrays without care.",
+      1
+     ],
+     "84": [
+      "18e232fc",
+      "The elite of the underworld.",
+      1
+     ],
+     "85": [
+      "af749b2b",
+      "The wilder it acts, the more allies suffer.",
+      1
+     ],
+     "86": [
+      "2832fbee",
+      "Sins as it breathes and",
+      1
+     ],
+     "87": [
+      "f6a1bea6",
+      "betrays without care. The",
+      1
+     ],
+     "88": [
+      "bee4a863",
+      "wilder it acts, the more",
+      1
+     ],
+     "89": [
+      "1d8f87fb",
+      "its allies suffer.",
+      1
+     ]
+    },
+    "26": {
+     "83": [
+      "957e1d67",
+      "The brand of a criminal.",
+      1
+     ],
+     "84": [
+      "33aa291f",
+      "Its abilities are low, and few choose it.",
+      1
+     ],
+     "85": [
+      "e28ace5d",
+      "But if you could master it... perhaps...",
+      1
+     ],
+     "86": [
+      "957e1d67",
+      "The brand of a criminal.",
+      1
+     ],
+     "87": [
+      "1ac0951d",
+      "Its abilities are low, and",
+      1
+     ],
+     "88": [
+      "84594b47",
+      "few choose it. But if you",
+      1
+     ],
+     "89": [
+      "4088cbb5",
+      "master it... perhaps...",
+      1
+     ]
+    },
+    "27": {
+     "83": [
+      "957e1d67",
+      "The brand of a criminal.",
+      1
+     ],
+     "84": [
+      "33aa291f",
+      "Its abilities are low, and few choose it.",
+      1
+     ],
+     "85": [
+      "e28ace5d",
+      "But if you could master it... perhaps...",
+      1
+     ],
+     "86": [
+      "957e1d67",
+      "The brand of a criminal.",
+      1
+     ],
+     "87": [
+      "1ac0951d",
+      "Its abilities are low, and",
+      1
+     ],
+     "88": [
+      "84594b47",
+      "few choose it. But if you",
+      1
+     ],
+     "89": [
+      "4088cbb5",
+      "master it... perhaps...",
+      1
+     ]
+    },
+    "28": {
+     "83": [
+      "957e1d67",
+      "The brand of a criminal.",
+      1
+     ],
+     "84": [
+      "33aa291f",
+      "Its abilities are low, and few choose it.",
+      1
+     ],
+     "85": [
+      "e28ace5d",
+      "But if you could master it... perhaps...",
+      1
+     ],
+     "86": [
+      "957e1d67",
+      "The brand of a criminal.",
+      1
+     ],
+     "87": [
+      "1ac0951d",
+      "Its abilities are low, and",
+      1
+     ],
+     "88": [
+      "84594b47",
+      "few choose it. But if you",
+      1
+     ],
+     "89": [
+      "4088cbb5",
+      "master it... perhaps...",
+      1
+     ]
+    },
+    "29": {
+     "83": [
+      "957e1d67",
+      "The brand of a criminal.",
+      1
+     ],
+     "84": [
+      "33aa291f",
+      "Its abilities are low, and few choose it.",
+      1
+     ],
+     "85": [
+      "e28ace5d",
+      "But if you could master it... perhaps...",
+      1
+     ],
+     "86": [
+      "957e1d67",
+      "The brand of a criminal.",
+      1
+     ],
+     "87": [
+      "1ac0951d",
+      "Its abilities are low, and",
+      1
+     ],
+     "88": [
+      "84594b47",
+      "few choose it. But if you",
+      1
+     ],
+     "89": [
+      "4088cbb5",
+      "master it... perhaps...",
+      1
+     ]
+    },
+    "3": {
+     "1": [
+      "278e5861",
+      "Mage",
+      1
+     ],
+     "83": [
+      "9a43c3fa",
+      "Excels at magic attacks.",
+      1
+     ],
+     "84": [
+      "c36e9661",
+      "Its magic takes time to cast, but it deals",
+      1
+     ],
+     "85": [
+      "a22ef413",
+      "heavy damage even from out of range.",
+      1
+     ],
+     "86": [
+      "9a43c3fa",
+      "Excels at magic attacks.",
+      1
+     ],
+     "87": [
+      "f7e0af8e",
+      "Its magic takes time to",
+      1
+     ],
+     "88": [
+      "48ee6857",
+      "cast, but deals heavy",
+      1
+     ],
+     "89": [
+      "72e830e5",
+      "damage from out of range.",
+      1
+     ]
+    },
+    "30": {
+     "83": [
+      "957e1d67",
+      "The brand of a criminal.",
+      1
+     ],
+     "84": [
+      "33aa291f",
+      "Its abilities are low, and few choose it.",
+      1
+     ],
+     "85": [
+      "e28ace5d",
+      "But if you could master it... perhaps...",
+      1
+     ],
+     "86": [
+      "957e1d67",
+      "The brand of a criminal.",
+      1
+     ],
+     "87": [
+      "1ac0951d",
+      "Its abilities are low, and",
+      1
+     ],
+     "88": [
+      "84594b47",
+      "few choose it. But if you",
+      1
+     ],
+     "89": [
+      "4088cbb5",
+      "master it... perhaps...",
+      1
+     ]
+    },
+    "31": {
+     "83": [
+      "957e1d67",
+      "The brand of a criminal.",
+      1
+     ],
+     "84": [
+      "33aa291f",
+      "Its abilities are low, and few choose it.",
+      1
+     ],
+     "85": [
+      "e28ace5d",
+      "But if you could master it... perhaps...",
+      1
+     ],
+     "86": [
+      "957e1d67",
+      "The brand of a criminal.",
+      1
+     ],
+     "87": [
+      "1ac0951d",
+      "Its abilities are low, and",
+      1
+     ],
+     "88": [
+      "84594b47",
+      "few choose it. But if you",
+      1
+     ],
+     "89": [
+      "4088cbb5",
+      "master it... perhaps...",
+      1
+     ]
+    },
+    "32": {
+     "83": [
+      "957e1d67",
+      "The brand of a criminal.",
+      1
+     ],
+     "84": [
+      "33aa291f",
+      "Its abilities are low, and few choose it.",
+      1
+     ],
+     "85": [
+      "e28ace5d",
+      "But if you could master it... perhaps...",
+      1
+     ],
+     "86": [
+      "957e1d67",
+      "The brand of a criminal.",
+      1
+     ],
+     "87": [
+      "1ac0951d",
+      "Its abilities are low, and",
+      1
+     ],
+     "88": [
+      "84594b47",
+      "few choose it. But if you",
+      1
+     ],
+     "89": [
+      "4088cbb5",
+      "master it... perhaps...",
+      1
+     ]
+    },
+    "33": {
+     "83": [
+      "957e1d67",
+      "The brand of a criminal.",
+      1
+     ],
+     "84": [
+      "33aa291f",
+      "Its abilities are low, and few choose it.",
+      1
+     ],
+     "85": [
+      "e28ace5d",
+      "But if you could master it... perhaps...",
+      1
+     ],
+     "86": [
+      "957e1d67",
+      "The brand of a criminal.",
+      1
+     ],
+     "87": [
+      "1ac0951d",
+      "Its abilities are low, and",
+      1
+     ],
+     "88": [
+      "84594b47",
+      "few choose it. But if you",
+      1
+     ],
+     "89": [
+      "4088cbb5",
+      "master it... perhaps...",
+      1
+     ]
+    },
+    "34": {
+     "83": [
+      "957e1d67",
+      "The brand of a criminal.",
+      1
+     ],
+     "84": [
+      "33aa291f",
+      "Its abilities are low, and few choose it.",
+      1
+     ],
+     "85": [
+      "e28ace5d",
+      "But if you could master it... perhaps...",
+      1
+     ],
+     "86": [
+      "957e1d67",
+      "The brand of a criminal.",
+      1
+     ],
+     "87": [
+      "1ac0951d",
+      "Its abilities are low, and",
+      1
+     ],
+     "88": [
+      "84594b47",
+      "few choose it. But if you",
+      1
+     ],
+     "89": [
+      "4088cbb5",
+      "master it... perhaps...",
+      1
+     ]
+    },
+    "35": {
+     "83": [
+      "957e1d67",
+      "The brand of a criminal.",
+      1
+     ],
+     "84": [
+      "33aa291f",
+      "Its abilities are low, and few choose it.",
+      1
+     ],
+     "85": [
+      "e28ace5d",
+      "But if you could master it... perhaps...",
+      1
+     ],
+     "86": [
+      "957e1d67",
+      "The brand of a criminal.",
+      1
+     ],
+     "87": [
+      "1ac0951d",
+      "Its abilities are low, and",
+      1
+     ],
+     "88": [
+      "84594b47",
+      "few choose it. But if you",
+      1
+     ],
+     "89": [
+      "4088cbb5",
+      "master it... perhaps...",
+      1
+     ]
+    },
+    "36": {
+     "83": [
+      "957e1d67",
+      "The brand of a criminal.",
+      1
+     ],
+     "84": [
+      "33aa291f",
+      "Its abilities are low, and few choose it.",
+      1
+     ],
+     "85": [
+      "e28ace5d",
+      "But if you could master it... perhaps...",
+      1
+     ],
+     "86": [
+      "957e1d67",
+      "The brand of a criminal.",
+      1
+     ],
+     "87": [
+      "1ac0951d",
+      "Its abilities are low, and",
+      1
+     ],
+     "88": [
+      "84594b47",
+      "few choose it. But if you",
+      1
+     ],
+     "89": [
+      "4088cbb5",
+      "master it... perhaps...",
+      1
+     ]
+    },
+    "37": {
+     "83": [
+      "957e1d67",
+      "The brand of a criminal.",
+      1
+     ],
+     "84": [
+      "33aa291f",
+      "Its abilities are low, and few choose it.",
+      1
+     ],
+     "85": [
+      "e28ace5d",
+      "But if you could master it... perhaps...",
+      1
+     ],
+     "86": [
+      "957e1d67",
+      "The brand of a criminal.",
+      1
+     ],
+     "87": [
+      "1ac0951d",
+      "Its abilities are low, and",
+      1
+     ],
+     "88": [
+      "84594b47",
+      "few choose it. But if you",
+      1
+     ],
+     "89": [
+      "4088cbb5",
+      "master it... perhaps...",
+      1
+     ]
+    },
+    "38": {
+     "83": [
+      "957e1d67",
+      "The brand of a criminal.",
+      1
+     ],
+     "84": [
+      "33aa291f",
+      "Its abilities are low, and few choose it.",
+      1
+     ],
+     "85": [
+      "e28ace5d",
+      "But if you could master it... perhaps...",
+      1
+     ],
+     "86": [
+      "957e1d67",
+      "The brand of a criminal.",
+      1
+     ],
+     "87": [
+      "1ac0951d",
+      "Its abilities are low, and",
+      1
+     ],
+     "88": [
+      "84594b47",
+      "few choose it. But if you",
+      1
+     ],
+     "89": [
+      "4088cbb5",
+      "master it... perhaps...",
+      1
+     ]
+    },
+    "39": {
+     "83": [
+      "957e1d67",
+      "The brand of a criminal.",
+      1
+     ],
+     "84": [
+      "33aa291f",
+      "Its abilities are low, and few choose it.",
+      1
+     ],
+     "85": [
+      "e28ace5d",
+      "But if you could master it... perhaps...",
+      1
+     ],
+     "86": [
+      "957e1d67",
+      "The brand of a criminal.",
+      1
+     ],
+     "87": [
+      "1ac0951d",
+      "Its abilities are low, and",
+      1
+     ],
+     "88": [
+      "84594b47",
+      "few choose it. But if you",
+      1
+     ],
+     "89": [
+      "4088cbb5",
+      "master it... perhaps...",
+      1
+     ]
+    },
+    "4": {
+     "1": [
+      "6956b49a",
+      "Priest",
+      1
+     ],
+     "83": [
+      "7a53ba53",
+      "Excels at healing magic.",
+      1
+     ],
+     "84": [
+      "ddadcefe",
+      "Choose it if you want to live long...",
+      1
+     ],
+     "85": [
+      "f2a1948a",
+      "It also has attack magic, if not a Mage's.",
+      1
+     ],
+     "86": [
+      "7a53ba53",
+      "Excels at healing magic.",
+      1
+     ],
+     "87": [
+      "30ff74f2",
+      "Choose it to live long...",
+      1
+     ],
+     "88": [
+      "3025acd2",
+      "Has attack magic, too, but",
+      1
+     ],
+     "89": [
+      "988d4da8",
+      "weaker than a Mage's.",
+      1
+     ]
+    },
+    "40": {
+     "83": [
+      "957e1d67",
+      "The brand of a criminal.",
+      1
+     ],
+     "84": [
+      "33aa291f",
+      "Its abilities are low, and few choose it.",
+      1
+     ],
+     "85": [
+      "e28ace5d",
+      "But if you could master it... perhaps...",
+      1
+     ],
+     "86": [
+      "957e1d67",
+      "The brand of a criminal.",
+      1
+     ],
+     "87": [
+      "1ac0951d",
+      "Its abilities are low, and",
+      1
+     ],
+     "88": [
+      "84594b47",
+      "few choose it. But if you",
+      1
+     ],
+     "89": [
+      "4088cbb5",
+      "master it... perhaps...",
+      1
+     ]
+    },
+    "5": {
+     "1": [
+      "1b23caff",
+      "Thief",
+      1
+     ],
+     "83": [
+      "3ae66614",
+      "A favorite job of thugs everywhere.",
+      1
+     ],
+     "84": [
+      "46e5209a",
+      "Natural talent lets it disarm traps on chests",
+      1
+     ],
+     "85": [
+      "20a09d55",
+      "and react to attacks from its blind spots.",
+      1
+     ],
+     "86": [
+      "73536fdd",
+      "A favorite job of thugs.",
+      1
+     ],
+     "87": [
+      "90f755e2",
+      "Natural talent lets it",
+      1
+     ],
+     "88": [
+      "a84d15e0",
+      "disarm traps and react",
+      1
+     ],
+     "89": [
+      "50080fcc",
+      "to attacks from behind.",
+      1
+     ]
+    },
+    "6": {
+     "1": [
+      "d5fa8f07",
+      "Akatoki",
+      1
+     ],
+     "83": [
+      "a4afd2e4",
+      "For those with confidence in their fists.",
+      1
+     ],
+     "84": [
+      "37c4b949",
+      "Makes the most of its own strength",
+      1
+     ],
+     "85": [
+      "033a5383",
+      "and smashes foes with raw power.",
+      1
+     ],
+     "86": [
+      "2f0cc65a",
+      "For those with confidence",
+      1
+     ],
+     "87": [
+      "ce0c4952",
+      "in their fists. It makes",
+      1
+     ],
+     "88": [
+      "3cbc33b5",
+      "the most of its strength",
+      1
+     ],
+     "89": [
+      "a09405ab",
+      "and smashes its foes.",
+      1
+     ]
+    },
+    "7": {
+     "1": [
+      "38827e15",
+      "Archer",
+      1
+     ],
+     "83": [
+      "ccdeb263",
+      "Attacks with superb archery.",
+      1
+     ],
+     "84": [
+      "dd0c9937",
+      "Its arrows pierce distant enemies",
+      1
+     ],
+     "85": [
+      "1f1e37dc",
+      "and can beat them before they notice.",
+      1
+     ],
+     "86": [
+      "c5798240",
+      "Attacks with superb",
+      1
+     ],
+     "87": [
+      "4982bf37",
+      "archery. Its arrows can",
+      1
+     ],
+     "88": [
+      "a6a03a2f",
+      "beat distant enemies",
+      1
+     ],
+     "89": [
+      "cee05ba0",
+      "before they notice.",
+      1
+     ]
+    },
+    "8": {
+     "1": [
+      "63b3822a",
+      "Automaton",
+      1
+     ],
+     "83": [
+      "70e2dbc3",
+      "Handles heavy arms of outstanding firepower.",
+      1
+     ],
+     "84": [
+      "d9c7a67c",
+      "Only Robots can take this job.",
+      1
+     ],
+     "85": [
+      "d24efa9c",
+      "Useful from the front line to the rear.",
+      1
+     ],
+     "86": [
+      "ba2ada38",
+      "Handles heavy arms of",
+      1
+     ],
+     "87": [
+      "f05fdabe",
+      "outstanding firepower. For",
+      1
+     ],
+     "88": [
+      "8340b345",
+      "Robots only. Useful from",
+      1
+     ],
+     "89": [
+      "183dbd6f",
+      "front line to rear.",
+      1
+     ]
+    },
+    "9": {
+     "1": [
+      "892f5d72",
+      "Soldier",
+      1
+     ],
+     "83": [
+      "e0f7bf0e",
+      "Weak in attack, but superb in defense.",
+      1
+     ],
+     "84": [
+      "df6275d9",
+      "Many of its skills are defensive, too,",
+      1
+     ],
+     "85": [
+      "10e821f4",
+      "so its toughness wins long battles.",
+      1
+     ],
+     "86": [
+      "9f64befe",
+      "Weak in attack, but superb",
+      1
+     ],
+     "87": [
+      "071ad958",
+      "in defense. With defensive",
+      1
+     ],
+     "88": [
+      "377076ad",
+      "skills and toughness, it",
+      1
+     ],
+     "89": [
+      "f01d7927",
+      "wins long battles.",
+      1
+     ]
+    }
+   }
+  }
+ }
+}

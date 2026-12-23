@@ -1,0 +1,79 @@
+diff --git a/runtime/core/main.c b/runtime/core/main.c
+--- a/runtime/core/main.c
++++ b/runtime/core/main.c
+@@ -923,6 +923,7 @@
+ 		SDL_free(pref);
+ 		if (path[0]) settings_load_shared(path);
+ 	}
++	{ extern void game_settings_ready(void) __attribute__((weak)); if (game_settings_ready) game_settings_ready(); }   /* (VK3 patch 0033) the pack may choose by them, before any file is opened */
+ 	if (argc > 3) budget = strtoull(argv[3], 0, 0);
+ 	for (int i = 4; i < argc; i++) {   /* (RECOMPLAUNCHER-01 L4) the game's own flags, after its three: vitarecomp run <title> -- <flags>, nativ --play <title> --fullscreen */
+ 		extern int window_fullscreen_flag;
+diff --git a/runtime/core/repatch.h b/runtime/core/repatch.h
+--- a/runtime/core/repatch.h
++++ b/runtime/core/repatch.h
+@@ -57,6 +57,7 @@
+ 	struct dirent *de;
+ 	while ((de = readdir(dir)) && s->n < REPATCH_MAX) {
+ 		if (!repatch_name_ok(de->d_name)) continue;
++		{ const char *k = getenv("RECOMP_REPATCH_SKIP"); if (k && !strcmp(k, de->d_name)) continue; }   /* (VK3 patch 0033) one mod left out of this run */
+ 		char p[1200]; struct stat st;   /* (a name is at most 64 characters: repatch_name_ok) */
+ 		snprintf(p, sizeof p, "%.1024s/%.64s", d, de->d_name);
+ 		if (stat(p, &st) || !S_ISDIR(st.st_mode)) continue;
+diff --git a/runtime/gfx/texpack.c b/runtime/gfx/texpack.c
+--- a/runtime/gfx/texpack.c
++++ b/runtime/gfx/texpack.c
+@@ -5,7 +5,8 @@
+  * padding, else only the pixels inside the texture (rows of a strided linear one; the used part of each tile of a
+  * tiled one; the fully-used power-of-two blocks of an arbitrary-swizzled one, in memory order). A pack made by dumping
+  * from Vita3K and editing matches here byte for byte, since the guest memory hashed is the same.
+- * RECOMP_TEXTURE_PACK=<folder>: the pack, searched at any depth (a pack sorted into a folder per character works). */
++ * RECOMP_TEXTURE_PACK=<folder>: the pack, searched at any depth (a pack sorted into a folder per character works).
++ * (VK3 patch 0033) <folder>;<folder>: a picture in both is the first folder's. */
+ #define XXH_INLINE_ALL
+ #include "third_party/xxhash/xxhash.h"
+ #include "texpack.h"
+@@ -111,7 +112,7 @@
+ }
+ 
+ /* the pack's index: hash -> path, sorted for a binary search */
+-typedef struct { uint64_t hash; char *path; int dds; } PackFile;
++typedef struct { uint64_t hash; char *path; int dds, dir; } PackFile;
+ static PackFile *files; static int nfiles, capfiles, state;   /* state: 0 not scanned, 1 on, -1 off */
+ static int hexname(const char *n, uint64_t *h, int *dds) {
+ 	const char *dot = strrchr(n, '.'); if (!dot || dot - n != 16) return 0;
+@@ -119,6 +120,7 @@
+ 	uint64_t v = 0; for (int i = 0; i < 16; i++) { char c = n[i]; int d = c >= '0' && c <= '9' ? c - '0' : (c | 0x20) >= 'a' && (c | 0x20) <= 'f' ? (c | 0x20) - 'a' + 10 : -1; if (d < 0) return 0; v = v << 4 | (uint64_t)d; }
+ 	*h = v; return 1;
+ }
++static int scan_dir;   /* which of the folders is being read */
+ static void scan(const char *dir, int depth) {
+ 	DIR *d = opendir(dir); if (!d) return;
+ 	struct dirent *e;
+@@ -129,13 +131,14 @@
+ 		if (S_ISDIR(sb.st_mode)) { if (depth < 6) scan(p, depth + 1); continue; }
+ 		uint64_t h; int dds; if (!hexname(e->d_name, &h, &dds)) continue;
+ 		if (nfiles == capfiles) { capfiles = capfiles ? 2 * capfiles : 1024; files = realloc(files, (size_t)capfiles * sizeof *files); }
+-		files[nfiles].hash = h; files[nfiles].path = strdup(p); files[nfiles].dds = dds; nfiles++;
++		files[nfiles].hash = h; files[nfiles].path = strdup(p); files[nfiles].dds = dds; files[nfiles].dir = scan_dir; nfiles++;
+ 	}
+ 	closedir(d);
+ }
+ static int cmp(const void *a, const void *b) {
+ 	const PackFile *x = a, *y = b;
+ 	if (x->hash != y->hash) return x->hash < y->hash ? -1 : 1;
++	if (x->dir != y->dir) return x->dir - y->dir;
+ 	return y->dds - x->dds;   /* (the .dds first: Vita3K prefers it) */
+ }
+ int texpack_on(void) {
+@@ -143,7 +146,9 @@
+ 		const char *dir = getenv("RECOMP_TEXTURE_PACK");
+ 		state = -1;
+ 		if (dir && *dir) {
+-			scan(dir, 0);
++			char *l = strdup(dir), *p = l;
++			while (p) { char *e = strchr(p, ';'); if (e) *e = 0; if (*p) scan(p, 0); scan_dir++; p = e ? e + 1 : NULL; }
++			free(l);
+ 			if (nfiles) { qsort(files, (size_t)nfiles, sizeof *files, cmp); state = 1; }
+ 			fprintf(stderr, "    texpack: %d replacement files in %s\n", nfiles, dir);
+ 		}

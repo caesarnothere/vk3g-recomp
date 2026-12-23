@@ -1,0 +1,16 @@
+diff --git a/runtime/ui/window.c b/runtime/ui/window.c
+--- a/runtime/ui/window.c
++++ b/runtime/ui/window.c
+@@ -1192,6 +1192,12 @@
+ 			free(tmp); tmp = fit; w = W; h = H;
+ 		}
+ 	}
++	/* (VK3 patch 0028) RECOMP_OVERLAY_DUMP_BG=rrggbb: the menu over one colour, not over the frame. Two dumps, over black and
++	 * over white, give its own colour and opacity: it can then be laid over a frame of any size (RECOMP_GPU_DUMP_PRESENT) */
++	if (getenv("RECOMP_OVERLAY_DUMP_BG")) {
++		const unsigned bg = (unsigned)strtoul(getenv("RECOMP_OVERLAY_DUMP_BG"), 0, 16);
++		for (size_t i = 0; i < (size_t)w * h; i++) { tmp[4 * i] = (uint8_t)(bg >> 16); tmp[4 * i + 1] = (uint8_t)(bg >> 8); tmp[4 * i + 2] = (uint8_t)bg; tmp[4 * i + 3] = 255; }
++	}
+ 	SDL_GPUTextureCreateInfo ci = { .type = SDL_GPU_TEXTURETYPE_2D, .format = SDL_GPU_TEXTUREFORMAT_R8G8B8A8_UNORM,
+ 		.usage = SDL_GPU_TEXTUREUSAGE_SAMPLER | SDL_GPU_TEXTUREUSAGE_COLOR_TARGET,
+ 		.width = w, .height = h, .layer_count_or_depth = 1, .num_levels = 1, .sample_count = SDL_GPU_SAMPLECOUNT_1 };

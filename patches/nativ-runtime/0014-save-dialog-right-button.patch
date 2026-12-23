@@ -1,0 +1,91 @@
+--- a/runtime/ui/savedlg_ui.cpp
++++ b/runtime/ui/savedlg_ui.cpp
+@@ -15,6 +15,9 @@
+ #include <SDL3/SDL_gamepad.h>
+ #include <cfloat>
+ #include <cmath>
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
+ 
+ static int g_sd_seq = -1, g_sd_sel; static bool g_sd_armed;
+ 
+@@ -22,9 +25,45 @@
+ static const ImGuiKey K_DOWN[] = {ImGuiKey_DownArrow, ImGuiKey_S, ImGuiKey_GamepadDpadDown, ImGuiKey_GamepadLStickDown};
+ static const ImGuiKey K_SIDE[] = {ImGuiKey_LeftArrow, ImGuiKey_RightArrow, ImGuiKey_A, ImGuiKey_D, ImGuiKey_GamepadDpadLeft, ImGuiKey_GamepadDpadRight, ImGuiKey_GamepadLStickLeft, ImGuiKey_GamepadLStickRight};
+ static const ImGuiKey K_OK[] = {ImGuiKey_Enter, ImGuiKey_KeypadEnter, ImGuiKey_Space, ImGuiKey_GamepadFaceDown};
+-static const ImGuiKey K_BACK[] = {ImGuiKey_Escape, ImGuiKey_Backspace, ImGuiKey_GamepadFaceRight};
++static const ImGuiKey K_BACK[] = {ImGuiKey_Escape, ImGuiKey_Backspace, ImGuiKey_GamepadFaceRight, ImGuiKey_MouseRight};   /* (VK3 patch 0014) the right button: back */
+ template <size_t N> static bool keys_pressed(const ImGuiKey (&k)[N]) { for (ImGuiKey x : k) if (ImGui::IsKeyPressed(x, true)) return true; return false; }
+ template <size_t N> static bool keys_down(const ImGuiKey (&k)[N]) { for (ImGuiKey x : k) if (ImGui::IsKeyDown(x)) return true; return false; }
++/* (VK3 patch 0014) RECOMP_SAVEDLG_MOUSE="ms:where:act,...": a test run's mouse in the dialog (a window is needed:
++ * RECOMP_TEST_WINDOW=1). Each entry, ms after the one before and only while the dialog asks: the pointer goes to where --
++ * r<n> the list's row n, back, yes, no, or out (beside the dialog) -- then act: Move, Click, RClick, WheelUp, WheelDown.
++ * The places are the drawn items' own; what is selected goes to the log. */
++static struct { ImVec2 row[64], back, yes, no; } g_sd_at;
++static ImVec2 sd_mid() { const ImVec2 a = ImGui::GetItemRectMin(), b = ImGui::GetItemRectMax(); return ImVec2((a.x + b.x) * 0.5f, (a.y + b.y) * 0.5f); }
++static void sd_mouse_test() {   /* before ImGui::NewFrame, after the backend put the real mouse in */
++	static const char *p; static bool init; static double t0; static int up = -1, phase; static ImVec2 at;
++	if (!init) { init = true; p = getenv("RECOMP_SAVEDLG_MOUSE"); }
++	if (!p) return;
++	ImGuiIO &io = ImGui::GetIO(); const double t = ImGui::GetTime();
++	if (g_sd_seq < 0) {   /* no dialog: an entry whose act closed it is done */
++		if (phase > 4) { fprintf(stderr, "    save dialog: mouse test %.24s ended the step\n", p); const char *c = strchr(p, ','); p = c ? c + 1 : ""; }
++		t0 = t; phase = 0; if (up >= 0) { io.AddMouseButtonEvent(up, false); up = -1; } return; }
++	if (phase) io.AddMousePosEvent(at.x + (float)(phase & 1), at.y);   /* (kept there against the real mouse; a pixel's move, as a hand's) */
++	if (up >= 0) { io.AddMouseButtonEvent(up, false); up = -1; }
++	if (!*p) return;
++	int ms; char where[16], act[16];
++	if (sscanf(p, "%d:%15[^:]:%15[^,]", &ms, where, act) != 3) { p = ""; return; }
++	if ((t - t0) * 1000 < ms) return;
++	if (!phase) phase = 2;
++	if (phase == 2 || phase == 3) {   /* two frames there first, then the act */
++		const int n = where[0] == 'r' ? atoi(where + 1) : -1;
++		at = n >= 0 && n < 64 ? g_sd_at.row[n] : !strcmp(where, "back") ? g_sd_at.back : !strcmp(where, "yes") ? g_sd_at.yes : !strcmp(where, "no") ? g_sd_at.no : ImVec2(8, io.DisplaySize.y * 0.5f);
++		io.AddMousePosEvent(at.x + (float)(phase & 1), at.y); phase++; return;
++	}
++	if (phase < 8) {
++		if (phase == 4) {
++			if (!strcmp(act, "Click") || !strcmp(act, "RClick")) { up = act[0] == 'R'; io.AddMouseButtonEvent(up, true); }
++			else if (!strncmp(act, "Wheel", 5)) io.AddMouseWheelEvent(0, act[5] == 'U' ? 1.0f : -1.0f);
++		}
++		phase++; if (phase < 8) return;
++	}
++	fprintf(stderr, "    save dialog: mouse test %s %s at %.0f,%.0f -> selected %d (step %d)\n", where, act, at.x, at.y, g_sd_sel, g_sd_seq);
++	t0 = t; phase = 2; const char *c = strchr(p, ','); p = c ? c + 1 : "";
++}
+ void savedlg_ui_build(float w, float hgt) {
+ 	SaveDlgView v; const int kind = savedlg_view(&v);
+ 	if (kind == SAVEDLG_NONE) { savedlg_release(); g_sd_seq = -1; return; }
+@@ -61,6 +100,7 @@
+ 				ImGui::PushID(i);
+ 				const ImVec2 p = ImGui::GetCursorScreenPos(); const float rw = ImGui::GetContentRegionAvail().x;
+ 				if (ImGui::Selectable("##row", i == g_sd_sel, 0, ImVec2(0, rowh))) { answer = i; answered = true; }
++				if (i < 64) g_sd_at.row[i] = sd_mid();
+ 				if (ImGui::IsItemHovered() && (ImGui::GetIO().MouseDelta.x || ImGui::GetIO().MouseDelta.y)) g_sd_sel = i;
+ 				if (moved && i == g_sd_sel) ImGui::SetScrollHereY(0.5f);
+ 				ImDrawList *dl = ImGui::GetWindowDrawList();
+@@ -78,6 +118,7 @@
+ 		if (ok && v.nrows) { answer = g_sd_sel; answered = true; }
+ 		ImGui::Separator();
+ 		if (ImGui::Button("Back") || back) { answer = SAVEDLG_CANCEL; answered = true; }
++		g_sd_at.back = sd_mid();
+ 		ImGui::SameLine(); ImGui::TextDisabled("  Cross / Enter: choose    Circle / Esc: back");
+ 	} else if (kind == SAVEDLG_YESNO) {
+ 		ImGui::PushTextWrapPos(0); ImGui::TextUnformatted(v.msg[0] ? v.msg : "Continue?"); ImGui::PopTextWrapPos();
+@@ -90,6 +131,7 @@
+ 			if (sel) ImGui::PushStyleColor(ImGuiCol_Button, ImGui::GetStyleColorVec4(ImGuiCol_ButtonActive));
+ 			if (ImGui::Button(names[b], ImVec2(90 * s, 0))) { answer = b ? SAVEDLG_NO : SAVEDLG_YES; answered = true; }
+ 			if (sel) ImGui::PopStyleColor();
++			(b ? g_sd_at.no : g_sd_at.yes) = sd_mid();
+ 			if (ImGui::IsItemHovered() && (ImGui::GetIO().MouseDelta.x || ImGui::GetIO().MouseDelta.y)) g_sd_sel = b;
+ 		}
+ 		if (ok) { answer = g_sd_sel ? SAVEDLG_NO : SAVEDLG_YES; answered = true; }
+@@ -174,6 +216,7 @@
+ }
+ 
+ void savedlg_ui_gamepad_frame(int pad_connected) {
++	sd_mouse_test();   /* (VK3 patch 0014) */
+ 	if (!ImGui::GetCurrentContext()) return;
+ 	if (pad_connected) sdlg_gamepad_mark();
+ }

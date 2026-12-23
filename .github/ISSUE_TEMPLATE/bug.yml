@@ -1,0 +1,44 @@
+name: Problem report
+description: The installer stopped, the game crashed, or something in it is wrong
+title: "[Problem] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        In the program choose **Create report**, then **Show file**: a .zip named `VK3-report-...`. Add it below.
+        Please do not attach game files, firmware, licences (`work.bin`, `.rif`) or keys.
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did it happen?
+      options:
+        - Installing, repairing or updating
+        - Starting the game
+        - Playing
+        - English text
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected and what you saw. For the game, the place or the menu. A screenshot helps.
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Report file
+      description: Drag the .zip here. If the program could not write the file, choose Copy in it and paste the text here.
+    validations:
+      required: false
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The number at the bottom of the program's window
+      placeholder: "0.2.0"
+    validations:
+      required: false

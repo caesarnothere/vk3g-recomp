@@ -1,0 +1,422 @@
+{
+ "kind": "captions",
+ "note": "Captions the story scenes show as pictures (EV_STORY_008_02_04, 020_01_01, GOLD_09_01, GOLD_18_07, SUBQUEST_76_03, OP_00): drawn by tools/vk3/pictures.py. label: the message that holds the same words; hash: the picture's, as the texture pack names it.",
+ "captions": {
+  "011:7": {
+   "hash": "C507B1E6CD3CBBC3",
+   "size": [
+    1024,
+    128
+   ],
+   "text": "With its Emperor gone, the Beigen Empire fell."
+  },
+  "011:8": {
+   "hash": "34D3477C4696F354",
+   "size": [
+    1024,
+    128
+   ],
+   "text": "Without the mighty Empire, the allied nations\nbegan to fight each other over its vast lands.\nAn age of war had begun."
+  },
+  "011:9": {
+   "hash": "84FE04BCB1D506FF",
+   "size": [
+    1024,
+    128
+   ],
+   "text": "Nobody has seen that spy since."
+  },
+  "011:10": {
+   "hash": "449D0AACD8E7981A",
+   "size": [
+    1024,
+    128
+   ],
+   "text": "But from what I've dug up,\nthat spy is still out there, fighting to protect\nthis prison, Carceron."
+  },
+  "011:11": {
+   "hash": "3378C143789F7795",
+   "size": [
+    1024,
+    128
+   ],
+   "text": "Not out of anger this time, maybe, but to protect something.\nWhat it is, I don't know..."
+  },
+  "011:14": {
+   "hash": "ED65DF2DA0E15027",
+   "size": [
+    1024,
+    128
+   ],
+   "label": "MES_EV_GOLD_09/MSG_GOLD_09_901"
+  },
+  "011:15": {
+   "hash": "DDDCA94AF379B2A3",
+   "size": [
+    1024,
+    128
+   ],
+   "label": "MES_EV_GOLD_09/MSG_GOLD_09_902"
+  },
+  "011:16": {
+   "hash": "FEA4661CE64840F6",
+   "size": [
+    1024,
+    128
+   ],
+   "label": "MES_EV_GOLD_09/MSG_GOLD_09_903"
+  },
+  "011:17": {
+   "hash": "A8F833485AEA0001",
+   "size": [
+    1024,
+    128
+   ],
+   "label": "MES_EV_GOLD_09/MSG_GOLD_09_904"
+  },
+  "011:18": {
+   "hash": "EF5409B2F8C365F4",
+   "size": [
+    1024,
+    128
+   ],
+   "label": "MES_EV_GOLD_09/MSG_GOLD_09_905"
+  },
+  "011:19": {
+   "hash": "D51E78A70BEE08FB",
+   "size": [
+    1024,
+    128
+   ],
+   "label": "MES_EV_GOLD_09/MSG_GOLD_09_906"
+  },
+  "011:20": {
+   "hash": "6DFB90A93A6700A3",
+   "size": [
+    1024,
+    128
+   ],
+   "label": "MES_EV_GOLD_09/MSG_GOLD_09_907"
+  },
+  "011:21": {
+   "hash": "A02E532A462402C0",
+   "size": [
+    1024,
+    128
+   ],
+   "label": "MES_EV_GOLD_09/MSG_GOLD_09_908"
+  },
+  "011:22": {
+   "hash": "1CC6A2B12FE81B1F",
+   "size": [
+    1024,
+    128
+   ],
+   "text": "This is as far as I can tell that one's story.\nPast gods, devils, angels, even the bodies of friends,\nrunning on, only for the ones worth protecting..."
+  },
+  "011:23": {
+   "hash": "8677513160B9D152",
+   "size": [
+    1024,
+    128
+   ],
+   "text": "A small soul, but one that will never break...\nAnd the prison castle, home to us it calls its friends...\nNo, Valhalla Castle..."
+  },
+  "011:24": {
+   "hash": "51D4EEC2BDF956DD",
+   "size": [
+    1024,
+    128
+   ],
+   "label": "MES_EV_GOLD_18/MSG_NEW_DEMO_003"
+  },
+  "011:25": {
+   "hash": "FC49964B2C02DD52",
+   "size": [
+    1024,
+    128
+   ],
+   "label": "MES_EV_GOLD_18/MSG_NEW_DEMO_004"
+  },
+  "011:30": {
+   "hash": "9DF792D23E5F875E",
+   "size": [
+    1024,
+    128
+   ],
+   "label": "MES_EV_STORY_08/MES_SQ_08_091"
+  },
+  "011:31": {
+   "hash": "D4C63A1922848ACB",
+   "size": [
+    1024,
+    128
+   ],
+   "label": "MES_EV_STORY_08/MES_SQ_08_092"
+  },
+  "011:32": {
+   "hash": "408D084C91563524",
+   "size": [
+    1024,
+    128
+   ],
+   "label": "MES_EV_STORY_08/MES_SQ_08_093"
+  },
+  "011:33": {
+   "hash": "A3FE0F24162CB2B7",
+   "size": [
+    1024,
+    128
+   ],
+   "label": "MES_EV_STORY_08/MES_SQ_08_094"
+  },
+  "011:34": {
+   "hash": "85761FF7AE3834BF",
+   "size": [
+    1024,
+    128
+   ],
+   "label": "MES_EV_STORY_08/MES_SQ_08_095"
+  },
+  "011:35": {
+   "hash": "4D9281BF3FEB6D26",
+   "size": [
+    1024,
+    128
+   ],
+   "label": "MES_EV_STORY_08/MES_SQ_08_096"
+  },
+  "011:36": {
+   "hash": "79A4FF25B6F09852",
+   "size": [
+    1024,
+    128
+   ],
+   "label": "MES_EV_STORY_08/MES_SQ_08_097"
+  },
+  "011:40": {
+   "hash": "78D7DAF4CB52269C",
+   "size": [
+    1024,
+    128
+   ],
+   "label": "MES_EV_STORY_20/MSG_SQ_20_000"
+  },
+  "011:41": {
+   "hash": "7BAC387DE655907B",
+   "size": [
+    1024,
+    128
+   ],
+   "label": "MES_EV_STORY_20/MSG_SQ_20_001"
+  },
+  "011:42": {
+   "hash": "901D3E13E08EE092",
+   "size": [
+    1024,
+    128
+   ],
+   "label": "MES_EV_STORY_20/MSG_SQ_20_002"
+  },
+  "011:43": {
+   "hash": "5BC51722F62A2761",
+   "size": [
+    1024,
+    128
+   ],
+   "label": "MES_EV_STORY_20/MSG_SQ_20_003"
+  },
+  "011:44": {
+   "hash": "1B164A3C337D0FCC",
+   "size": [
+    1024,
+    128
+   ],
+   "label": "MES_EV_STORY_20/MSG_SQ_20_004"
+  },
+  "011:45": {
+   "hash": "60F43767873D811A",
+   "size": [
+    1024,
+    128
+   ],
+   "label": "MES_EV_STORY_20/MSG_SQ_20_005"
+  },
+  "011:46": {
+   "hash": "8140777CA6133B7C",
+   "size": [
+    1024,
+    128
+   ],
+   "label": "MES_EV_STORY_20/MSG_SQ_20_006"
+  },
+  "011:122": {
+   "hash": "8FA5664F4C16C5F6",
+   "size": [
+    1024,
+    128
+   ],
+   "label": "MES_EV_STORY_00/MES_OP_DEMO_01"
+  },
+  "011:123": {
+   "hash": "91CFA90793940091",
+   "size": [
+    1024,
+    128
+   ],
+   "label": "MES_EV_STORY_00/MES_OP_DEMO_02"
+  },
+  "011:124": {
+   "hash": "42A0FD6D5D662597",
+   "size": [
+    1024,
+    128
+   ],
+   "label": "MES_EV_STORY_00/MES_OP_DEMO_03"
+  },
+  "011:125": {
+   "hash": "262A4F8F1820F801",
+   "size": [
+    1024,
+    128
+   ],
+   "label": "MES_EV_STORY_00/MES_OP_DEMO_04"
+  },
+  "011:126": {
+   "hash": "B7820F78986B260C",
+   "size": [
+    1024,
+    128
+   ],
+   "label": "MES_EV_STORY_00/MES_OP_DEMO_05"
+  },
+  "011:127": {
+   "hash": "320367BB78110B8F",
+   "size": [
+    1024,
+    128
+   ],
+   "label": "MES_EV_STORY_00/MES_OP_DEMO_06"
+  },
+  "011:128": {
+   "hash": "61272D630DD3F61A",
+   "size": [
+    1024,
+    128
+   ],
+   "label": "MES_EV_STORY_00/MES_OP_DEMO_07"
+  },
+  "011:129": {
+   "hash": "FBA108DADCCF3F49",
+   "size": [
+    1024,
+    128
+   ],
+   "label": "MES_EV_STORY_00/MES_OP_DEMO_08"
+  },
+  "011:130": {
+   "hash": "6CB3CA96AFA99B5A",
+   "size": [
+    1024,
+    128
+   ],
+   "label": "MES_EV_STORY_00/MES_OP_DEMO_09"
+  },
+  "011:131": {
+   "hash": "D6767349C1F14B0B",
+   "size": [
+    1024,
+    128
+   ],
+   "label": "MES_EV_STORY_00/MES_OP_DEMO_10"
+  },
+  "011:132": {
+   "hash": "874BA0E9AC0425FB",
+   "size": [
+    1024,
+    128
+   ],
+   "label": "MES_EV_STORY_00/MES_OP_DEMO_11"
+  },
+  "011:133": {
+   "hash": "2BEA5EFD8E013A9F",
+   "size": [
+    1024,
+    128
+   ],
+   "label": "MES_EV_STORY_00/MES_OP_DEMO_12"
+  },
+  "011:134": {
+   "hash": "CBA4FF2C825916E8",
+   "size": [
+    1024,
+    128
+   ],
+   "label": "MES_EV_STORY_00/MES_OP_DEMO_13"
+  },
+  "011:135": {
+   "hash": "02D52C3B6124DBCB",
+   "size": [
+    1024,
+    128
+   ],
+   "label": "MES_EV_STORY_00/MES_OP_DEMO_14"
+  },
+  "011:136": {
+   "hash": "0EF2B266A438A9E6",
+   "size": [
+    1024,
+    128
+   ],
+   "label": "MES_EV_STORY_00/MES_OP_DEMO_15"
+  },
+  "011:137": {
+   "hash": "6C1827CBB68237D1",
+   "size": [
+    1024,
+    128
+   ],
+   "label": "MES_EV_STORY_00/MES_OP_DEMO_16"
+  },
+  "011:138": {
+   "hash": "EB1E3179B05322DB",
+   "size": [
+    1024,
+    128
+   ],
+   "label": "MES_EV_STORY_00/MES_OP_DEMO_17"
+  },
+  "011:139": {
+   "hash": "8EA65ADAA11C477A",
+   "size": [
+    1024,
+    128
+   ],
+   "label": "MES_EV_STORY_00/MES_OP_DEMO_18"
+  },
+  "011:140": {
+   "hash": "F6EF605BEF8844C1",
+   "size": [
+    1024,
+    128
+   ],
+   "label": "MES_EV_STORY_00/MES_OP_DEMO_19"
+  },
+  "011:141": {
+   "hash": "8112758917C474E4",
+   "size": [
+    1024,
+    128
+   ],
+   "label": "MES_EV_STORY_00/MES_OP_DEMO_20"
+  },
+  "011:142": {
+   "hash": "A86221DEF418E54F",
+   "size": [
+    1024,
+    128
+   ],
+   "label": "MES_EV_STORY_00/MES_OP_DEMO_21"
+  }
+ }
+}
