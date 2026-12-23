@@ -1,0 +1,38 @@
+VK3 patch 0021: above 30 fps the WaitVblankStart right after SetFrameBuf ends at the edge the flip slept to (with a window it took one more: half the chosen rate).
+diff --git a/runtime/gfx/display.c b/runtime/gfx/display.c
+index 07feff2..91a44b6 100644
+--- a/runtime/gfx/display.c
++++ b/runtime/gfx/display.c
+@@ -167,6 +167,7 @@ uint64_t display_frames(void) { return frames; }   /* presented frames so far (m
+ static uint64_t vb_now(void); static uint64_t vb_setbuf;   /* below: the vblank grid */
+ static void vb_sleep_to_edge(uint64_t edge);   /* (below) */
+ static uint32_t swap_seen;      /* the largest swap interval a SetFrameBuf wait asked for since the last SetFrameBuf: how long that frame stays up */
++static __thread uint64_t flip_edge;   /* (VK3 patch 0021) the edge this thread's SetFrameBuf slept to, until its next vblank wait (0: none) */
+ static uint64_t present_edge;   /* the edge the last frame went to the window at (h_set_frame_buf) */
+ /* SceDisplayFrameBuf: size, base, pitch, pixel format, width, height */
+ /* RECOMP_HITCH_LOG=ms: every presented frame that took longer than that (SetFrameBuf to SetFrameBuf, real time)
+@@ -237,7 +238,7 @@ static void h_set_frame_buf(Cpu *c) {
+ 	 * (headless runs and the gate pace as before); RECOMP_PRESENT_AT_VBLANK=0|1 overrides. */
+ 	{ static int at_vb = -1; if (at_vb < 0) { extern int window_active(void); const char *e = getenv("RECOMP_PRESENT_AT_VBLANK"); at_vb = e && *e ? atoi(e) != 0 : window_active(); }
+ 	  uint32_t hold = swap_seen ? swap_seen : 1; swap_seen = 0;
+-	  if (at_vb) { uint64_t edge = vb_setbuf + 1; if (present_edge && present_edge + hold > edge) edge = present_edge + hold; vb_sleep_to_edge(edge); present_edge = edge; }
++	  if (at_vb) { uint64_t edge = vb_setbuf + 1; if (present_edge && present_edge + hold > edge) edge = present_edge + hold; vb_sleep_to_edge(edge); present_edge = edge; flip_edge = !clock_fixed() && frame_rate() >= 60 ? edge : 0; }
+ 	  static int ptrace = -1; if (ptrace < 0) ptrace = getenv("RECOMP_PRESENT_TRACE") != 0;   /* RECOMP_PRESENT_TRACE=1: each present's distance from the one before (the cadence the window gets) */
+ 	  static uint64_t plast; uint64_t pnow = raw_us(); if (ptrace && plast) fprintf(stderr, "    present: +%.1f ms (set +%.1f ms)\n", (pnow - plast) / 1e3, hitch_dur / 1e3); plast = pnow; }
+ 	int b = sched_block_begin();   /* presenting is the display hardware's work: no run slot meanwhile (RECOMP_SCHED) */
+@@ -359,7 +360,14 @@ static void vb_wait_until(uint64_t target, uint32_t count) {
+  * between waits is part of the n) -- counted from "now" instead, Unit 13's 30 fps flip callback
+  * (Multi(2) after SetFrameBuf) took three or four edges a frame: 50-68 ms. sceDisplayWaitSetFrameBuf
+  * / Multi(n): n edges after the one the last SetFrameBuf lands on. */
+-static void h_wait_vblank(Cpu *c) { vb_wait_until(vb_now() + 1, 1); RET(0); }
++/* (VK3 patch 0021) SetFrameBuf, then WaitVblankStart: on the console the first returns at once and the wait ends at the edge the
++ * flip lands on. With a window SetFrameBuf itself sleeps to that edge (h_set_frame_buf), and the wait after it took one more: two
++ * edges a frame, half the chosen rate (60 -> 30, 120 -> 60). Above 30 the wait right after the flip is the flip's own edge. */
++static void vb_wait_setbuf(uint64_t target, uint32_t count);
++static void h_wait_vblank(Cpu *c) {
++	const uint64_t fe = flip_edge; flip_edge = 0;
++	if (fe) vb_wait_setbuf(fe, 1); else vb_wait_until(vb_now() + 1, 1);
++	RET(0); }
+ static uint32_t vblank_multi(uint32_t n);   /* (below, with the swap interval) */
+ static void h_wait_vblank_multi(Cpu *c) {
+ 	uint32_t n = vblank_multi(A0);

@@ -1,0 +1,999 @@
+{
+ "kind": "table",
+ "tables": {
+  "": {
+   "key": null,
+   "records": {
+    "0": {
+     "5": [
+      "961a8829",
+      "How to Move Around",
+      1
+     ],
+     "6": [
+      "2b64c951",
+      "Controls explained, simply put.",
+      1
+     ],
+     "7": [
+      "2d080695",
+      "You surely know this much already,",
+      1
+     ],
+     "8": [
+      "ddc7b243",
+      "but some folks in here need telling.",
+      1
+     ]
+    },
+    "1": {
+     "5": [
+      "e01424df",
+      "Don't Miss the Signs",
+      1
+     ],
+     "6": [
+      "72064778",
+      "Those things over people's heads and doors.",
+      1
+     ],
+     "7": [
+      "35f01dc1",
+      "This explains what they are.",
+      1
+     ],
+     "8": [
+      "24c6bd28",
+      "I call them field signs.",
+      1
+     ]
+    },
+    "10": {
+     "5": [
+      "60257c3c",
+      "The Way of Groping",
+      1
+     ],
+     "6": [
+      "4dabc585",
+      "You like that sort of thing too, huh...",
+      1
+     ]
+    },
+    "11": {
+     "5": [
+      "c5c6ab2f",
+      "Chests Sometimes Bite",
+      1
+     ],
+     "6": [
+      "4db0fffa",
+      "I get it, a chest in front of you is a thrill.",
+      1
+     ],
+     "7": [
+      "bc15c186",
+      "But if you don't know about this,",
+      1
+     ],
+     "8": [
+      "381702e1",
+      "it could cost you your life.",
+      1
+     ]
+    },
+    "12": {
+     "5": [
+      "d895f582",
+      "When a Friend Goes Down!",
+      1
+     ],
+     "6": [
+      "3a5d44d9",
+      "How to save allies who fall in battle.",
+      1
+     ],
+     "7": [
+      "e3b41f52",
+      "I'm in no clan, so I don't need it,",
+      1
+     ],
+     "8": [
+      "ad29c305",
+      "but I bet you do.",
+      1
+     ]
+    },
+    "13": {
+     "5": [
+      "ed93af59",
+      "Learn to Run Away",
+      1
+     ],
+     "6": [
+      "63915c16",
+      "This is my very best info.",
+      1
+     ],
+     "7": [
+      "e9acebca",
+      "It's no stretch to say",
+      1
+     ],
+     "8": [
+      "b77097a7",
+      "it has kept me alive all this time.",
+      1
+     ]
+    },
+    "14": {
+     "5": [
+      "005d85da",
+      "Slots Explained",
+      1
+     ],
+     "6": [
+      "bb72f24c",
+      "A must for those who live to fight.",
+      1
+     ],
+     "7": [
+      "f7cc325d",
+      "Trust me on this one and read it!",
+      1
+     ]
+    },
+    "15": {
+     "5": [
+      "faf81afe",
+      "Guide to the Facilities",
+      1
+     ],
+     "6": [
+      "012b04fe",
+      "No idea who made it,",
+      1
+     ],
+     "7": [
+      "1bf8bdd2",
+      "but it's a brochure of the prison.",
+      1
+     ],
+     "8": [
+      "5de0565d",
+      "With photos of the girls, yeah!",
+      1
+     ]
+    },
+    "16": {
+     "5": [
+      "5499175f",
+      "How to Get Close to Girls",
+      1
+     ],
+     "6": [
+      "f848ad9c",
+      "Once you've found a girl you like,",
+      1
+     ],
+     "7": [
+      "be63da45",
+      "read this!",
+      1
+     ],
+     "8": [
+      "a23111bb",
+      "Muscles alone won't win her over!",
+      1
+     ]
+    },
+    "17": {
+     "5": [
+      "07001e45",
+      "How to Challenge to a Duel",
+      1
+     ],
+     "6": [
+      "850c3e5a",
+      "Seems even duels need paperwork these days.",
+      1
+     ],
+     "7": [
+      "c33c382a",
+      "Thugs with nasty faces, dutifully filling in forms:",
+      1
+     ],
+     "8": [
+      "ee4e6e4c",
+      "I can't be the only one who has to laugh.",
+      1
+     ]
+    },
+    "18": {
+     "5": [
+      "36bf29f4",
+      "Clear, Then Bloody Rain",
+      1
+     ],
+     "6": [
+      "bd522a55",
+      "Off adventuring? Then watch the weather.",
+      1
+     ],
+     "7": [
+      "5a1281c9",
+      "The worse it gets, the nastier the things",
+      1
+     ],
+     "8": [
+      "abf97c25",
+      "that prowl outside, they say.",
+      1
+     ]
+    },
+    "19": {
+     "5": [
+      "25acafe0",
+      "See the Afterlife Without Dying",
+      1
+     ],
+     "6": [
+      "79d6dccb",
+      "Sounds fishy, but they say there's a way",
+      1
+     ],
+     "7": [
+      "9dc0f04c",
+      "to go there and back while still alive.",
+      1
+     ]
+    },
+    "2": {
+     "5": [
+      "429d0eba",
+      "Know Your Gear",
+      1
+     ],
+     "6": [
+      "f6708753",
+      "Once you get a weapon or armor,",
+      1
+     ],
+     "7": [
+      "f47d4e0c",
+      "don't forget to equip it... that sort of thing.",
+      1
+     ]
+    },
+    "20": {
+     "5": [
+      "212c70d2",
+      "If This Move Rings a Bell!",
+      1
+     ],
+     "6": [
+      "81a37fe2",
+      "Carceron is full of shady types,",
+      1
+     ],
+     "7": [
+      "e67ac4ff",
+      "but watch out for anyone who moves like this.",
+      1
+     ],
+     "8": [
+      "c13e692a",
+      "Or no number of lives will be enough.",
+      1
+     ]
+    },
+    "21": {
+     "5": [
+      "5dffb993",
+      "La-la-la, Auto-Run",
+      1
+     ],
+     "6": [
+      "6271754d",
+      "It's huge outside Carceron, isn't it?",
+      1
+     ],
+     "7": [
+      "7d934034",
+      "When you're tired and can't walk another step,",
+      1
+     ],
+     "8": [
+      "756493b5",
+      "remember this. It'll make things easier!",
+      1
+     ]
+    },
+    "22": {
+     "5": [
+      "c58e2944",
+      "A Guide to Prisoners",
+      1
+     ],
+     "6": [
+      "6dd454cd",
+      "If you want to know about Prisoners,",
+      1
+     ],
+     "7": [
+      "66e07d13",
+      "read this one.",
+      1
+     ],
+     "8": [
+      "390adc47",
+      "It may help you when you change jobs.",
+      1
+     ]
+    },
+    "23": {
+     "5": [
+      "8eb45da0",
+      "A Guide to Fighters",
+      1
+     ],
+     "6": [
+      "29c466ea",
+      "If you want to know about Fighters,",
+      1
+     ],
+     "7": [
+      "66e07d13",
+      "read this one.",
+      1
+     ],
+     "8": [
+      "390adc47",
+      "It may help you when you change jobs.",
+      1
+     ]
+    },
+    "24": {
+     "5": [
+      "ace985af",
+      "A Guide to Mages",
+      1
+     ],
+     "6": [
+      "2860bf4f",
+      "If you want to know about Mages,",
+      1
+     ],
+     "7": [
+      "66e07d13",
+      "read this one.",
+      1
+     ],
+     "8": [
+      "390adc47",
+      "It may help you when you change jobs.",
+      1
+     ]
+    },
+    "25": {
+     "5": [
+      "ee4fe9fd",
+      "A Guide to Priests",
+      1
+     ],
+     "6": [
+      "2549f26a",
+      "If you want to know about Priests,",
+      1
+     ],
+     "7": [
+      "66e07d13",
+      "read this one.",
+      1
+     ],
+     "8": [
+      "390adc47",
+      "It may help you when you change jobs.",
+      1
+     ]
+    },
+    "26": {
+     "5": [
+      "3cdf2e9f",
+      "A Guide to Thieves",
+      1
+     ],
+     "6": [
+      "d24cf59c",
+      "If you want to know about Thieves,",
+      1
+     ],
+     "7": [
+      "66e07d13",
+      "read this one.",
+      1
+     ],
+     "8": [
+      "390adc47",
+      "It may help you when you change jobs.",
+      1
+     ]
+    },
+    "27": {
+     "5": [
+      "0a407f81",
+      "A Guide to Akatoki",
+      1
+     ],
+     "6": [
+      "f21e4db4",
+      "If you want to know about Akatoki,",
+      1
+     ],
+     "7": [
+      "66e07d13",
+      "read this one.",
+      1
+     ],
+     "8": [
+      "390adc47",
+      "It may help you when you change jobs.",
+      1
+     ]
+    },
+    "28": {
+     "5": [
+      "8cc9179e",
+      "A Guide to Archers",
+      1
+     ],
+     "6": [
+      "52cc6a37",
+      "If you want to know about Archers,",
+      1
+     ],
+     "7": [
+      "66e07d13",
+      "read this one.",
+      1
+     ],
+     "8": [
+      "390adc47",
+      "It may help you when you change jobs.",
+      1
+     ]
+    },
+    "29": {
+     "5": [
+      "1e9b7ded",
+      "A Guide to Automatons",
+      1
+     ],
+     "6": [
+      "dd719828",
+      "If you want to know about Automatons,",
+      1
+     ],
+     "7": [
+      "66e07d13",
+      "read this one.",
+      1
+     ],
+     "8": [
+      "390adc47",
+      "It may help you when you change jobs.",
+      1
+     ]
+    },
+    "3": {
+     "5": [
+      "e978df92",
+      "All in One Place",
+      1
+     ],
+     "6": [
+      "e05a5001",
+      "The menu screen explained, in short.",
+      1
+     ],
+     "7": [
+      "71c438d9",
+      "Open the menu and things go smoother.",
+      1
+     ]
+    },
+    "30": {
+     "5": [
+      "0d08140d",
+      "A Guide to Bunnies",
+      1
+     ],
+     "6": [
+      "408ff784",
+      "If you want to know about Bunnies,",
+      1
+     ],
+     "7": [
+      "66e07d13",
+      "read this one.",
+      1
+     ],
+     "8": [
+      "390adc47",
+      "It may help you when you change jobs.",
+      1
+     ]
+    },
+    "31": {
+     "5": [
+      "ccc42e70",
+      "A Guide to Soldiers",
+      1
+     ],
+     "6": [
+      "99b44011",
+      "If you want to know about Soldiers,",
+      1
+     ],
+     "7": [
+      "66e07d13",
+      "read this one.",
+      1
+     ],
+     "8": [
+      "390adc47",
+      "It may help you when you change jobs.",
+      1
+     ]
+    },
+    "32": {
+     "5": [
+      "ed84e17d",
+      "A Guide to Samurai",
+      1
+     ],
+     "6": [
+      "541701bf",
+      "If you want to know about Samurai,",
+      1
+     ],
+     "7": [
+      "66e07d13",
+      "read this one.",
+      1
+     ],
+     "8": [
+      "390adc47",
+      "It may help you when you change jobs.",
+      1
+     ]
+    },
+    "33": {
+     "5": [
+      "9fe6f54b",
+      "A Guide to Ninja",
+      1
+     ],
+     "6": [
+      "5dec2479",
+      "If you want to know about Ninja,",
+      1
+     ],
+     "7": [
+      "66e07d13",
+      "read this one.",
+      1
+     ],
+     "8": [
+      "390adc47",
+      "It may help you when you change jobs.",
+      1
+     ]
+    },
+    "34": {
+     "5": [
+      "9ac759b1",
+      "A Guide to Shamans",
+      1
+     ],
+     "6": [
+      "a38d561b",
+      "If you want to know about Shamans,",
+      1
+     ],
+     "7": [
+      "66e07d13",
+      "read this one.",
+      1
+     ],
+     "8": [
+      "390adc47",
+      "It may help you when you change jobs.",
+      1
+     ]
+    },
+    "35": {
+     "5": [
+      "c5af3c84",
+      "A Guide to Merchants",
+      1
+     ],
+     "6": [
+      "239a5d31",
+      "If you want to know about Merchants,",
+      1
+     ],
+     "7": [
+      "66e07d13",
+      "read this one.",
+      1
+     ],
+     "8": [
+      "390adc47",
+      "It may help you when you change jobs.",
+      1
+     ]
+    },
+    "36": {
+     "5": [
+      "36289de3",
+      "A Guide to Amazons",
+      1
+     ],
+     "6": [
+      "ce54f8bb",
+      "If you want to know about Amazons,",
+      1
+     ],
+     "7": [
+      "66e07d13",
+      "read this one.",
+      1
+     ],
+     "8": [
+      "390adc47",
+      "It may help you when you change jobs.",
+      1
+     ]
+    },
+    "37": {
+     "5": [
+      "382e4ae2",
+      "A Guide to Night Fevers",
+      1
+     ],
+     "6": [
+      "4fed74e1",
+      "If you want to know about Night Fevers,",
+      1
+     ],
+     "7": [
+      "66e07d13",
+      "read this one.",
+      1
+     ],
+     "8": [
+      "390adc47",
+      "It may help you when you change jobs.",
+      1
+     ]
+    },
+    "38": {
+     "5": [
+      "bf86ee82",
+      "A Guide to Heroes of Legend",
+      1
+     ],
+     "6": [
+      "a256940b",
+      "If you want to know about Heroes of Legend,",
+      1
+     ],
+     "7": [
+      "66e07d13",
+      "read this one.",
+      1
+     ],
+     "8": [
+      "390adc47",
+      "It may help you when you change jobs.",
+      1
+     ]
+    },
+    "39": {
+     "5": [
+      "f3f9d567",
+      "A Guide to Freemen",
+      1
+     ],
+     "6": [
+      "5df6621a",
+      "If you want to know about Freemen,",
+      1
+     ],
+     "7": [
+      "66e07d13",
+      "read this one.",
+      1
+     ],
+     "8": [
+      "390adc47",
+      "It may help you when you change jobs.",
+      1
+     ]
+    },
+    "4": {
+     "5": [
+      "9aebff6b",
+      "Know Your Mission",
+      1
+     ],
+     "6": [
+      "d97e0908",
+      "When you don't know what to do next,",
+      1
+     ],
+     "7": [
+      "fb4913fa",
+      "read this.",
+      1
+     ],
+     "8": [
+      "805cc9f8",
+      "It'll show you what you should be doing now.",
+      1
+     ]
+    },
+    "40": {
+     "5": [
+      "b4afb156",
+      "A Guide to Alchemists",
+      1
+     ],
+     "6": [
+      "0b9e95f5",
+      "If you want to know about Alchemists,",
+      1
+     ],
+     "7": [
+      "66e07d13",
+      "read this one.",
+      1
+     ],
+     "8": [
+      "390adc47",
+      "It may help you when you change jobs.",
+      1
+     ]
+    },
+    "41": {
+     "5": [
+      "1050c407",
+      "A Guide to Berserkers",
+      1
+     ],
+     "6": [
+      "a1b7bf02",
+      "If you want to know about Berserkers,",
+      1
+     ],
+     "7": [
+      "66e07d13",
+      "read this one.",
+      1
+     ],
+     "8": [
+      "390adc47",
+      "It may help you when you change jobs.",
+      1
+     ]
+    },
+    "42": {
+     "5": [
+      "398f42c9",
+      "A Guide to BugMen",
+      1
+     ],
+     "6": [
+      "553d2cd1",
+      "If you want to know about BugMen,",
+      1
+     ],
+     "7": [
+      "66e07d13",
+      "read this one.",
+      1
+     ],
+     "8": [
+      "390adc47",
+      "It may help you when you change jobs.",
+      1
+     ]
+    },
+    "43": {
+     "5": [
+      "6b625c7d",
+      "A Guide to Hyenas",
+      1
+     ],
+     "6": [
+      "9f87ef1c",
+      "If you want to know about Hyenas,",
+      1
+     ],
+     "7": [
+      "66e07d13",
+      "read this one.",
+      1
+     ],
+     "8": [
+      "390adc47",
+      "It may help you when you change jobs.",
+      1
+     ]
+    },
+    "44": {
+     "5": [
+      "cd48a582",
+      "A Guide to Gunners",
+      1
+     ],
+     "6": [
+      "b641637d",
+      "If you want to know about Gunners,",
+      1
+     ],
+     "7": [
+      "66e07d13",
+      "read this one.",
+      1
+     ],
+     "8": [
+      "390adc47",
+      "It may help you when you change jobs.",
+      1
+     ]
+    },
+    "45": {
+     "5": [
+      "d6de9600",
+      "A Guide to Saints",
+      1
+     ],
+     "6": [
+      "0ff4cedb",
+      "If you want to know about Saints,",
+      1
+     ],
+     "7": [
+      "66e07d13",
+      "read this one.",
+      1
+     ],
+     "8": [
+      "390adc47",
+      "It may help you when you change jobs.",
+      1
+     ]
+    },
+    "46": {
+     "5": [
+      "776558d0",
+      "A Guide to Dark Lords",
+      1
+     ],
+     "6": [
+      "10679757",
+      "If you want to know about Dark Lords,",
+      1
+     ],
+     "7": [
+      "66e07d13",
+      "read this one.",
+      1
+     ],
+     "8": [
+      "390adc47",
+      "It may help you when you change jobs.",
+      1
+     ]
+    },
+    "5": {
+     "5": [
+      "dae94275",
+      "Keep a Wide View",
+      1
+     ],
+     "6": [
+      "dcc5ca79",
+      "Look only at what's under your nose",
+      1
+     ],
+     "7": [
+      "3e3f7129",
+      "and you'll often miss what matters.",
+      1
+     ],
+     "8": [
+      "4a5a02ef",
+      "This is about the minimap.",
+      1
+     ]
+    },
+    "6": {
+     "5": [
+      "3ab5cd5f",
+      "Fighting for Beginners",
+      1
+     ],
+     "6": [
+      "fc641dc4",
+      "The most popular info I have.",
+      1
+     ],
+     "7": [
+      "e0153490",
+      "If you can't fight, you won't survive.",
+      1
+     ]
+    },
+    "7": {
+     "5": [
+      "18c77a52",
+      "The Spoils of Victory",
+      1
+     ],
+     "6": [
+      "a1715cd5",
+      "You beat an enemy. So what do you get?",
+      1
+     ],
+     "7": [
+      "29f3c402",
+      "Read this and you'll have some idea.",
+      1
+     ]
+    },
+    "8": {
+     "5": [
+      "15bc5aa1",
+      "Points Make You Stronger",
+      1
+     ],
+     "6": [
+      "012bf5f1",
+      "Saving up points won't make you strong.",
+      1
+     ],
+     "7": [
+      "5f7fb4e3",
+      "Spending them will.",
+      1
+     ],
+     "8": [
+      "d1224ca3",
+      "This explains bonus points.",
+      1
+     ]
+    },
+    "9": {
+     "5": [
+      "3838d835",
+      "How to Take the Lead",
+      1
+     ],
+     "6": [
+      "bca735d5",
+      "Switching characters, in plain words.",
+      1
+     ],
+     "7": [
+      "fa8bedef",
+      "Good for when you want a change.",
+      1
+     ]
+    }
+   }
+  }
+ }
+}

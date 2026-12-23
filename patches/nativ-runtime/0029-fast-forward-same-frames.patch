@@ -1,0 +1,16 @@
+diff --git a/runtime/gfx/display.c b/runtime/gfx/display.c
+--- a/runtime/gfx/display.c
++++ b/runtime/gfx/display.c
+@@ -278,7 +278,11 @@
+ 	return at;
+ }
+ static void vb_grid_follow(int rate) {   /* once a presented frame: the grid at the rate's period */
+-	const uint64_t p = fr_grid_period_us(rate);
++	/* (VK3 patch 0029) fast-forward at 60 and above: the same frames a second as without it, each k times as much of the game's time;
++	 * k times the frames was more than the GPU gives at 4K, and the picture went in jerks. Never more than 1/30 s a frame (the game's own
++	 * step): above that, more frames, as few as will do (60 x4: 120). At 30 as before. */
++	uint64_t p = fr_grid_period_us(rate);
++	if (rate >= 60 && display_speed() > 1) { const uint64_t k = (uint64_t)display_speed(), b = p; p = b * k; if (p > 33334) p = 33334; if (p < b) p = b; }
+ 	pthread_mutex_lock(&vb_grid_m);
+ 	if (p != vb_period) {
+ 		if (vblank0) { uint64_t t = now_us(), e = vb_e0 + (t - vblank0) / vb_period; vblank0 += (e - vb_e0) * vb_period; vb_e0 = e; }

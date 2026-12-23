@@ -1,0 +1,12 @@
+VK3 patch 0015: the debug frame capture on Ctrl+F12, not F12.
+--- a/runtime/ui/window.c
++++ b/runtime/ui/window.c
+@@ -1615,7 +1615,7 @@
+ 				if (!e.key.repeat) { if (ff_hold()) ff_set(e.type == SDL_EVENT_KEY_DOWN, 0); else if (e.type == SDL_EVENT_KEY_DOWN) ff_set(!ff_on, 1); }
+ 				continue;
+ 			}
+-			if (e.type == SDL_EVENT_KEY_DOWN && !e.key.repeat && e.key.key == SDLK_F12) { extern void gfxcap_request(void); gfxcap_request(); fprintf(stderr, "capture requested (F12)\n"); }
++			if (e.type == SDL_EVENT_KEY_DOWN && !e.key.repeat && e.key.key == SDLK_F12 && (e.key.mod & SDL_KMOD_CTRL)) {   /* (VK3 patch 0015: Ctrl+F12 -- a ~100 MB debug dump that stops the game for a moment, and players press F12 for a screenshot) */ extern void gfxcap_request(void); gfxcap_request(); fprintf(stderr, "capture requested (F12)\n"); }
+ 			if (e.type == SDL_EVENT_KEY_DOWN && !e.key.repeat && e.key.key == SDLK_F5) {   /* a marker in the log: "that just happened" for a bug report (a doubled voice line, a glitch) */
+ 				static int n; n++; extern uint64_t display_frames(void);
+ 				fprintf(stderr, "user mark %d at frame %llu\n", n, (unsigned long long)display_frames());

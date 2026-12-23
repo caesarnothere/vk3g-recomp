@@ -1,0 +1,7181 @@
+{
+ "kind": "table",
+ "tables": {
+  "": {
+   "key": 2,
+   "records": {
+    "NPC_ABSINTHE": {
+     "3": [
+      "0cd14ee5",
+      "Absinthe",
+      1
+     ],
+     "4": [
+      "c6d0a25e",
+      "Amemura",
+      1
+     ],
+     "5": [
+      "0cd14ee5",
+      "Absinthe",
+      1
+     ]
+    },
+    "NPC_ABURIRU": {
+     "3": [
+      "2aa7b8ca",
+      "Abril",
+      1
+     ],
+     "4": [
+      "63472d56",
+      "Chapi",
+      1
+     ],
+     "5": [
+      "2aa7b8ca",
+      "Abril",
+      1
+     ]
+    },
+    "NPC_ADA": {
+     "3": [
+      "5be4dca2",
+      "Ada",
+      1
+     ],
+     "4": [
+      "f357985b",
+      "Jerg",
+      1
+     ],
+     "5": [
+      "5be4dca2",
+      "Ada",
+      1
+     ]
+    },
+    "NPC_ADERAN": {
+     "3": [
+      "ead71808",
+      "Adelan",
+      1
+     ],
+     "4": [
+      "7490c38a",
+      "Painket",
+      1
+     ],
+     "5": [
+      "ead71808",
+      "Adelan",
+      1
+     ]
+    },
+    "NPC_AJEE": {
+     "3": [
+      "190e5728",
+      "Ajee",
+      1
+     ],
+     "4": [
+      "b2460edd",
+      "Rootbeer",
+      1
+     ],
+     "5": [
+      "2f913664",
+      "Rootbeer",
+      1
+     ]
+    },
+    "NPC_AKANE": {
+     "3": [
+      "cd07a756",
+      "Akane",
+      1
+     ],
+     "4": [
+      "0b385f05",
+      "Mintos",
+      1
+     ],
+     "5": [
+      "cd07a756",
+      "Akane",
+      1
+     ]
+    },
+    "NPC_ALAN": {
+     "3": [
+      "9b0f5bc6",
+      "Alain",
+      1
+     ],
+     "4": [
+      "ad8f1ff2",
+      "Carecott",
+      1
+     ],
+     "5": [
+      "9b0f5bc6",
+      "Alain",
+      1
+     ]
+    },
+    "NPC_ALBARN": {
+     "3": [
+      "b26503a0",
+      "Albarn",
+      1
+     ],
+     "4": [
+      "93566b5d",
+      "Tamudo",
+      1
+     ],
+     "5": [
+      "93566b5d",
+      "Tamudo",
+      1
+     ]
+    },
+    "NPC_AMAJA": {
+     "3": [
+      "5c92c678",
+      "Joaquin",
+      1
+     ],
+     "4": [
+      "9b17b7b7",
+      "Amaya",
+      1
+     ],
+     "5": [
+      "9b17b7b7",
+      "Amaya",
+      1
+     ]
+    },
+    "NPC_AMARU": {
+     "3": [
+      "bd06f8d2",
+      "Okhar",
+      1
+     ],
+     "4": [
+      "e59f0388",
+      "Amar",
+      1
+     ],
+     "5": [
+      "e59f0388",
+      "Amar",
+      1
+     ]
+    },
+    "NPC_AMERIA": {
+     "3": [
+      "27a4aaf3",
+      "Amelia",
+      1
+     ],
+     "4": [
+      "a952f47f",
+      "Inglis",
+      1
+     ],
+     "5": [
+      "27a4aaf3",
+      "Amelia",
+      1
+     ]
+    },
+    "NPC_ANGEL_KING": {
+     "1": [
+      "e7960f03",
+      "Angel King Eleos",
+      1
+     ],
+     "3": [
+      "39c84d74",
+      "Angel King",
+      1
+     ],
+     "4": [
+      "53915c22",
+      "Eleos",
+      1
+     ],
+     "5": [
+      "53915c22",
+      "Eleos",
+      1
+     ]
+    },
+    "NPC_ANJYU": {
+     "3": [
+      "97ea3552",
+      "Anjou",
+      1
+     ],
+     "4": [
+      "b24e28f2",
+      "Delice",
+      1
+     ],
+     "5": [
+      "f769cedd",
+      "Anjou the Trainee",
+      1
+     ]
+    },
+    "NPC_ANO1": {
+     "3": [
+      "bc5cf1a5",
+      "Ano",
+      1
+     ],
+     "4": [
+      "32f20d89",
+      "Grace",
+      1
+     ],
+     "5": [
+      "bc5cf1a5",
+      "Ano",
+      1
+     ]
+    },
+    "NPC_ANO2": {
+     "3": [
+      "bc5cf1a5",
+      "Ano",
+      1
+     ],
+     "4": [
+      "32f20d89",
+      "Grace",
+      1
+     ],
+     "5": [
+      "bc5cf1a5",
+      "Ano",
+      1
+     ]
+    },
+    "NPC_ANTNIO": {
+     "3": [
+      "c2a1498c",
+      "Antonio",
+      1
+     ],
+     "4": [
+      "60783cd0",
+      "Salieri",
+      1
+     ],
+     "5": [
+      "c2a1498c",
+      "Antonio",
+      1
+     ]
+    },
+    "NPC_ARAGON": {
+     "3": [
+      "c57c8321",
+      "Jaime",
+      1
+     ],
+     "4": [
+      "ea46fc3b",
+      "Aragon",
+      1
+     ],
+     "5": [
+      "ea46fc3b",
+      "Aragon",
+      1
+     ]
+    },
+    "NPC_ARANZI": {
+     "3": [
+      "d5ff1033",
+      "Cornelio",
+      1
+     ],
+     "4": [
+      "c43805fb",
+      "Arangi",
+      1
+     ],
+     "5": [
+      "c43805fb",
+      "Arangi",
+      1
+     ]
+    },
+    "NPC_ARCHIBALD": {
+     "3": [
+      "33ade00f",
+      "Archibald",
+      1
+     ],
+     "4": [
+      "2c84603d",
+      "McKellan",
+      1
+     ],
+     "5": [
+      "33ade00f",
+      "Archibald",
+      1
+     ]
+    },
+    "NPC_ARIANNU": {
+     "3": [
+      "40f4e110",
+      "Arianne",
+      1
+     ],
+     "4": [
+      "b4a81e8d",
+      "Ducasse",
+      1
+     ],
+     "5": [
+      "40f4e110",
+      "Arianne",
+      1
+     ]
+    },
+    "NPC_ARTURO": {
+     "3": [
+      "c958475e",
+      "Arturo",
+      1
+     ],
+     "4": [
+      "cdfb2ce9",
+      "Llado",
+      1
+     ],
+     "5": [
+      "c958475e",
+      "Arturo",
+      1
+     ]
+    },
+    "NPC_ARUBA": {
+     "3": [
+      "48dd5059",
+      "Alba",
+      1
+     ],
+     "4": [
+      "479be90e",
+      "Giunti",
+      1
+     ],
+     "5": [
+      "48dd5059",
+      "Alba",
+      1
+     ]
+    },
+    "NPC_ARUBERUTO": {
+     "3": [
+      "9f7531fb",
+      "Marc",
+      1
+     ],
+     "4": [
+      "5b38c071",
+      "Albert",
+      1
+     ],
+     "5": [
+      "5b38c071",
+      "Albert",
+      1
+     ]
+    },
+    "NPC_ARUDA": {
+     "3": [
+      "8ed6f25b",
+      "Alda",
+      1
+     ],
+     "4": [
+      "ed661372",
+      "Elton",
+      1
+     ],
+     "5": [
+      "8ed6f25b",
+      "Alda",
+      1
+     ]
+    },
+    "NPC_ARUDWURU": {
+     "3": [
+      "fa0ef4c3",
+      "Salza",
+      1
+     ],
+     "4": [
+      "433e734e",
+      "Ardul",
+      1
+     ],
+     "5": [
+      "433e734e",
+      "Ardul",
+      1
+     ]
+    },
+    "NPC_ASANYA": {
+     "3": [
+      "5f3ec390",
+      "Chiquita",
+      1
+     ],
+     "4": [
+      "32daeeaf",
+      "Asana",
+      1
+     ],
+     "5": [
+      "32daeeaf",
+      "Asana",
+      1
+     ]
+    },
+    "NPC_ASMODEUS": {
+     "3": [
+      "f5f1029b",
+      "Asmodeus",
+      1
+     ],
+     "4": [
+      "05201016",
+      "Angil",
+      1
+     ],
+     "5": [
+      "f5f1029b",
+      "Asmodeus",
+      1
+     ]
+    },
+    "NPC_AUGUST": {
+     "3": [
+      "35c8b542",
+      "August",
+      1
+     ],
+     "4": [
+      "3c5c0ab0",
+      "Cowart",
+      1
+     ],
+     "5": [
+      "35c8b542",
+      "August",
+      1
+     ]
+    },
+    "NPC_AUSTEN_1": {
+     "3": [
+      "0c939f82",
+      "James",
+      1
+     ],
+     "4": [
+      "706549b7",
+      "Austin",
+      1
+     ],
+     "5": [
+      "706549b7",
+      "Austin",
+      1
+     ]
+    },
+    "NPC_AUSTEN_2": {
+     "3": [
+      "0c939f82",
+      "James",
+      1
+     ],
+     "4": [
+      "706549b7",
+      "Austin",
+      1
+     ],
+     "5": [
+      "706549b7",
+      "Austin",
+      1
+     ]
+    },
+    "NPC_BAJESU": {
+     "3": [
+      "00e81f39",
+      "Humbert",
+      1
+     ],
+     "4": [
+      "fe737637",
+      "Burgess",
+      1
+     ],
+     "5": [
+      "fe737637",
+      "Burgess",
+      1
+     ]
+    },
+    "NPC_BARIGOTTSI": {
+     "3": [
+      "bf14549a",
+      "Francesco",
+      1
+     ],
+     "4": [
+      "45653f39",
+      "Barigozzi",
+      1
+     ],
+     "5": [
+      "45653f39",
+      "Barigozzi",
+      1
+     ]
+    },
+    "NPC_BARUDESU": {
+     "3": [
+      "e520cec4",
+      "Valerio",
+      1
+     ],
+     "4": [
+      "f661c677",
+      "Bartess",
+      1
+     ],
+     "5": [
+      "f661c677",
+      "Bartess",
+      1
+     ]
+    },
+    "NPC_BARUKIYA": {
+     "3": [
+      "ce82fb79",
+      "Barkiya",
+      1
+     ],
+     "4": [
+      "aefda07b",
+      "Zero",
+      1
+     ],
+     "5": [
+      "ce82fb79",
+      "Barkiya",
+      1
+     ]
+    },
+    "NPC_BATARU": {
+     "3": [
+      "b645ddc0",
+      "Bataar",
+      1
+     ],
+     "4": [
+      "5d935d8a",
+      "Boyan",
+      1
+     ],
+     "5": [
+      "b645ddc0",
+      "Bataar",
+      1
+     ]
+    },
+    "NPC_BATARU_TOUCH": {
+     "3": [
+      "b645ddc0",
+      "Bataar",
+      1
+     ],
+     "4": [
+      "5d935d8a",
+      "Boyan",
+      1
+     ],
+     "5": [
+      "b645ddc0",
+      "Bataar",
+      1
+     ]
+    },
+    "NPC_BAYAN": {
+     "3": [
+      "e5be8631",
+      "Jun",
+      1
+     ],
+     "4": [
+      "9a3337fe",
+      "Bayan",
+      1
+     ],
+     "5": [
+      "9a3337fe",
+      "Bayan",
+      1
+     ]
+    },
+    "NPC_BEJART": {
+     "3": [
+      "da714e64",
+      "Celestin",
+      1
+     ],
+     "4": [
+      "482a72e8",
+      "Bejart",
+      1
+     ],
+     "5": [
+      "482a72e8",
+      "Bejart",
+      1
+     ]
+    },
+    "NPC_BENEGASU": {
+     "3": [
+      "aeb6c938",
+      "Claudio",
+      1
+     ],
+     "4": [
+      "ec4ae094",
+      "Venegas"
+     ],
+     "5": [
+      "ec4ae094",
+      "Venegas"
+     ]
+    },
+    "NPC_BERONIKA": {
+     "3": [
+      "d0cb1677",
+      "Veronica",
+      1
+     ],
+     "4": [
+      "f661c677",
+      "Bartess",
+      1
+     ],
+     "5": [
+      "d0cb1677",
+      "Veronica",
+      1
+     ]
+    },
+    "NPC_BERURIOSU": {
+     "3": [
+      "c6016c07",
+      "Emilio",
+      1
+     ],
+     "4": [
+      "7215b3ea",
+      "Berlios",
+      1
+     ],
+     "5": [
+      "7215b3ea",
+      "Berlios",
+      1
+     ]
+    },
+    "NPC_BIANKA": {
+     "3": [
+      "c8942687",
+      "Bianca",
+      1
+     ],
+     "4": [
+      "5b8fbbeb",
+      "Bringmann",
+      1
+     ],
+     "5": [
+      "c8942687",
+      "Bianca",
+      1
+     ]
+    },
+    "NPC_BISCUIT1": {
+     "3": [
+      "ab736b0c",
+      "Biscuit",
+      1
+     ],
+     "4": [
+      "793dee71",
+      "Crispy",
+      1
+     ],
+     "5": [
+      "c3dddbfc",
+      "Bisque",
+      1
+     ]
+    },
+    "NPC_BISCUIT2": {
+     "3": [
+      "ab736b0c",
+      "Biscuit",
+      1
+     ],
+     "4": [
+      "793dee71",
+      "Crispy",
+      1
+     ],
+     "5": [
+      "c3dddbfc",
+      "Bisque",
+      1
+     ]
+    },
+    "NPC_BISHOT": {
+     "3": [
+      "7d1ef2d5",
+      "Bishot",
+      1
+     ],
+     "4": [
+      "ff92ec23",
+      "Poison",
+      1
+     ],
+     "5": [
+      "7d1ef2d5",
+      "Bishot",
+      1
+     ]
+    },
+    "NPC_BLAS": {
+     "3": [
+      "f2470246",
+      "Blas",
+      1
+     ],
+     "4": [
+      "094ac762",
+      "Masso",
+      1
+     ],
+     "5": [
+      "f2470246",
+      "Blas",
+      1
+     ]
+    },
+    "NPC_BOB": {
+     "3": [
+      "0f72c69b",
+      "Christopher",
+      1
+     ],
+     "4": [
+      "61be4737",
+      "Bennett",
+      1
+     ],
+     "5": [
+      "0f72c69b",
+      "Christopher",
+      1
+     ]
+    },
+    "NPC_BOGAERDE": {
+     "3": [
+      "288dcac7",
+      "Freddy",
+      1
+     ],
+     "4": [
+      "fdb866a4",
+      "Bogarde",
+      1
+     ],
+     "5": [
+      "fdb866a4",
+      "Bogarde",
+      1
+     ]
+    },
+    "NPC_BOIDO": {
+     "3": [
+      "6201cbf4",
+      "Edmond",
+      1
+     ],
+     "4": [
+      "a6ffad88",
+      "Boyd",
+      1
+     ],
+     "5": [
+      "a6ffad88",
+      "Boyd",
+      1
+     ]
+    },
+    "NPC_BORU": {
+     "3": [
+      "54ea5728",
+      "Chimgu",
+      1
+     ],
+     "4": [
+      "dacc83c0",
+      "Bol",
+      1
+     ],
+     "5": [
+      "dacc83c0",
+      "Bol",
+      1
+     ]
+    },
+    "NPC_BORUTON": {
+     "3": [
+      "f3ea36de",
+      "Russell",
+      1
+     ],
+     "4": [
+      "4df0eef0",
+      "Bolton",
+      1
+     ],
+     "5": [
+      "4df0eef0",
+      "Bolton",
+      1
+     ]
+    },
+    "NPC_BREAK": {
+     "3": [
+      "45eb148f",
+      "Break",
+      1
+     ],
+     "4": [
+      "55973102",
+      "Stardust",
+      1
+     ],
+     "5": [
+      "45eb148f",
+      "Break",
+      1
+     ]
+    },
+    "NPC_BURIZIDA": {
+     "3": [
+      "02a78248",
+      "Brigida",
+      1
+     ],
+     "4": [
+      "7d9e654c",
+      "Fantoni",
+      1
+     ],
+     "5": [
+      "02a78248",
+      "Brigida",
+      1
+     ]
+    },
+    "NPC_BURIZIDA_TOUCH": {
+     "3": [
+      "02a78248",
+      "Brigida",
+      1
+     ],
+     "4": [
+      "7d9e654c",
+      "Fantoni",
+      1
+     ],
+     "5": [
+      "02a78248",
+      "Brigida",
+      1
+     ]
+    },
+    "NPC_BUROTONSU": {
+     "3": [
+      "e139af5c",
+      "Amando",
+      1
+     ],
+     "4": [
+      "10280f88",
+      "Brotons",
+      1
+     ],
+     "5": [
+      "10280f88",
+      "Brotons",
+      1
+     ]
+    },
+    "NPC_BYDOMAN": {
+     "3": [
+      "80b78057",
+      "Bydoman",
+      1
+     ],
+     "4": [
+      "712754c9",
+      "Howbund",
+      1
+     ],
+     "5": [
+      "80b78057",
+      "Bydoman",
+      1
+     ]
+    },
+    "NPC_CAMPBELL": {
+     "3": [
+      "52bb5edd",
+      "Mark",
+      1
+     ],
+     "4": [
+      "fc17723a",
+      "Campbell",
+      1
+     ],
+     "5": [
+      "fc17723a",
+      "Campbell",
+      1
+     ]
+    },
+    "NPC_CARLOS_1": {
+     "3": [
+      "68732f22",
+      "Carlos",
+      1
+     ],
+     "4": [
+      "cd77d435",
+      "Sanchez",
+      1
+     ],
+     "5": [
+      "68732f22",
+      "Carlos",
+      1
+     ]
+    },
+    "NPC_CARLOS_2": {
+     "3": [
+      "68732f22",
+      "Carlos",
+      1
+     ],
+     "4": [
+      "cd77d435",
+      "Sanchez",
+      1
+     ],
+     "5": [
+      "68732f22",
+      "Carlos",
+      1
+     ]
+    },
+    "NPC_CARLOS_3": {
+     "3": [
+      "68732f22",
+      "Carlos",
+      1
+     ],
+     "4": [
+      "cd77d435",
+      "Sanchez",
+      1
+     ],
+     "5": [
+      "68732f22",
+      "Carlos",
+      1
+     ]
+    },
+    "NPC_CARLOS_4": {
+     "3": [
+      "68732f22",
+      "Carlos",
+      1
+     ],
+     "4": [
+      "cd77d435",
+      "Sanchez",
+      1
+     ],
+     "5": [
+      "68732f22",
+      "Carlos",
+      1
+     ]
+    },
+    "NPC_CARLOS_DEVIL": {
+     "3": [
+      "d2d73d79",
+      "Devil",
+      1
+     ],
+     "4": [
+      "68732f22",
+      "Carlos",
+      1
+     ],
+     "5": [
+      "68732f22",
+      "Carlos",
+      1
+     ]
+    },
+    "NPC_CARLOS_DEVIL2": {
+     "3": [
+      "d2d73d79",
+      "Devil",
+      1
+     ],
+     "4": [
+      "68732f22",
+      "Carlos",
+      1
+     ],
+     "5": [
+      "68732f22",
+      "Carlos",
+      1
+     ]
+    },
+    "NPC_CELESTIA": {
+     "3": [
+      "ff8651d1",
+      "Celestia",
+      1
+     ],
+     "4": [
+      "84e673e9",
+      "Field",
+      1
+     ],
+     "5": [
+      "ff8651d1",
+      "Celestia",
+      1
+     ]
+    },
+    "NPC_CHAGAN": {
+     "3": [
+      "103b06b8",
+      "Ongo",
+      1
+     ],
+     "4": [
+      "be7fbb16",
+      "Chagan",
+      1
+     ],
+     "5": [
+      "be7fbb16",
+      "Chagan",
+      1
+     ]
+    },
+    "NPC_CHAN": {
+     "3": [
+      "c64d983d",
+      "Chan",
+      1
+     ],
+     "4": [
+      "432dd8dc",
+      "Arslan",
+      1
+     ],
+     "5": [
+      "c64d983d",
+      "Chan",
+      1
+     ]
+    },
+    "NPC_CHANGSUNG": {
+     "3": [
+      "b1a456e0",
+      "Mah",
+      1
+     ],
+     "4": [
+      "c6e27f9a",
+      "Changsung",
+      1
+     ],
+     "5": [
+      "c6e27f9a",
+      "Changsung",
+      1
+     ]
+    },
+    "NPC_CHRIS_BROWN_1": {
+     "3": [
+      "11a34db7",
+      "Chris",
+      1
+     ],
+     "4": [
+      "b0c09ead",
+      "Brown",
+      1
+     ],
+     "5": [
+      "68cb43c3",
+      "Chris Brown",
+      1
+     ]
+    },
+    "NPC_CHRIS_BROWN_2": {
+     "3": [
+      "11a34db7",
+      "Chris",
+      1
+     ],
+     "4": [
+      "b0c09ead",
+      "Brown",
+      1
+     ],
+     "5": [
+      "68cb43c3",
+      "Chris Brown",
+      1
+     ]
+    },
+    "NPC_CHURCHILL": {
+     "3": [
+      "f2d53318",
+      "Jason",
+      1
+     ],
+     "4": [
+      "2b396edb",
+      "Churchill",
+      1
+     ],
+     "5": [
+      "2b396edb",
+      "Churchill",
+      1
+     ]
+    },
+    "NPC_CLAES1": {
+     "3": [
+      "fcb947f3",
+      "Claes",
+      1
+     ],
+     "4": [
+      "8c74750e",
+      "Cross",
+      1
+     ],
+     "5": [
+      "fcb947f3",
+      "Claes",
+      1
+     ]
+    },
+    "NPC_CLAES2": {
+     "3": [
+      "fcb947f3",
+      "Claes",
+      1
+     ],
+     "4": [
+      "8c74750e",
+      "Cross",
+      1
+     ],
+     "5": [
+      "fcb947f3",
+      "Claes",
+      1
+     ]
+    },
+    "NPC_CLEMENS": {
+     "3": [
+      "66bb16ed",
+      "Mystery Black Knight",
+      1
+     ],
+     "4": [
+      "66bb16ed",
+      "Mystery Black Knight",
+      1
+     ],
+     "5": [
+      "66bb16ed",
+      "Mystery Black Knight",
+      1
+     ]
+    },
+    "NPC_CLIVE1": {
+     "3": [
+      "d1c5b5b7",
+      "Clive",
+      1
+     ],
+     "4": [
+      "f23cdf92",
+      "Lowry",
+      1
+     ],
+     "5": [
+      "d1c5b5b7",
+      "Clive",
+      1
+     ]
+    },
+    "NPC_CLIVE2": {
+     "3": [
+      "d1c5b5b7",
+      "Clive",
+      1
+     ],
+     "4": [
+      "f23cdf92",
+      "Lowry",
+      1
+     ],
+     "5": [
+      "d1c5b5b7",
+      "Clive",
+      1
+     ]
+    },
+    "NPC_CM_ANGEL": {
+     "3": [
+      "1b1685ac",
+      "Azel",
+      1
+     ],
+     "4": [
+      "57751793",
+      "Dibran",
+      1
+     ]
+    },
+    "NPC_CM_DEVIL": {
+     "3": [
+      "2dd3bad0",
+      "Bisco",
+      1
+     ],
+     "4": [
+      "54a4da54",
+      "Basitz",
+      1
+     ]
+    },
+    "NPC_COLETTE1": {
+     "3": [
+      "918539c6",
+      "Colette",
+      1
+     ],
+     "4": [
+      "0399ace9",
+      "Zora",
+      1
+     ],
+     "5": [
+      "918539c6",
+      "Colette",
+      1
+     ]
+    },
+    "NPC_COLETTE2": {
+     "3": [
+      "918539c6",
+      "Colette",
+      1
+     ],
+     "4": [
+      "0399ace9",
+      "Zora",
+      1
+     ],
+     "5": [
+      "a2398ddd",
+      "Luc",
+      1
+     ]
+    },
+    "NPC_CONRAD": {
+     "3": [
+      "4c1c2f5e",
+      "Max",
+      1
+     ],
+     "4": [
+      "bc326c27",
+      "Conrad",
+      1
+     ],
+     "5": [
+      "bc326c27",
+      "Conrad",
+      1
+     ]
+    },
+    "NPC_COOP_BERONIKA": {
+     "3": [
+      "d0cb1677",
+      "Veronica",
+      1
+     ],
+     "4": [
+      "f661c677",
+      "Bartess",
+      1
+     ],
+     "5": [
+      "d0cb1677",
+      "Veronica",
+      1
+     ]
+    },
+    "NPC_COOP_BOB_A": {
+     "3": [
+      "0f72c69b",
+      "Christopher",
+      1
+     ],
+     "4": [
+      "61be4737",
+      "Bennett",
+      1
+     ],
+     "5": [
+      "0f72c69b",
+      "Christopher",
+      1
+     ]
+    },
+    "NPC_COOP_BOB_B": {
+     "3": [
+      "0f72c69b",
+      "Christopher",
+      1
+     ],
+     "4": [
+      "61be4737",
+      "Bennett",
+      1
+     ],
+     "5": [
+      "0f72c69b",
+      "Christopher",
+      1
+     ]
+    },
+    "NPC_COOP_BOB_C": {
+     "3": [
+      "0f72c69b",
+      "Christopher",
+      1
+     ],
+     "4": [
+      "61be4737",
+      "Bennett",
+      1
+     ],
+     "5": [
+      "0f72c69b",
+      "Christopher",
+      1
+     ]
+    },
+    "NPC_COOP_BOB_D": {
+     "3": [
+      "0f72c69b",
+      "Christopher",
+      1
+     ],
+     "4": [
+      "61be4737",
+      "Bennett",
+      1
+     ],
+     "5": [
+      "0f72c69b",
+      "Christopher",
+      1
+     ]
+    },
+    "NPC_COOP_PRINCESS_A": {
+     "3": [
+      "57e995fa",
+      "Monica",
+      1
+     ],
+     "4": [
+      "055805ca",
+      "Garvanni",
+      1
+     ],
+     "5": [
+      "10e127e3",
+      "Princess Monica",
+      1
+     ]
+    },
+    "NPC_COOP_PRINCESS_B": {
+     "3": [
+      "57e995fa",
+      "Monica",
+      1
+     ],
+     "4": [
+      "055805ca",
+      "Garvanni",
+      1
+     ],
+     "5": [
+      "10e127e3",
+      "Princess Monica",
+      1
+     ]
+    },
+    "NPC_COOP_PRINCESS_C": {
+     "3": [
+      "57e995fa",
+      "Monica",
+      1
+     ],
+     "4": [
+      "055805ca",
+      "Garvanni",
+      1
+     ],
+     "5": [
+      "10e127e3",
+      "Princess Monica",
+      1
+     ]
+    },
+    "NPC_CROMWELL": {
+     "3": [
+      "d238a8b3",
+      "Wes",
+      1
+     ],
+     "4": [
+      "e681a81f",
+      "Cromwell",
+      1
+     ],
+     "5": [
+      "e681a81f",
+      "Cromwell",
+      1
+     ]
+    },
+    "NPC_DANDAN": {
+     "3": [
+      "e1e775d0",
+      "Dandan",
+      1
+     ],
+     "4": [
+      "09854021",
+      "Hanand",
+      1
+     ],
+     "5": [
+      "e1e775d0",
+      "Dandan",
+      1
+     ]
+    },
+    "NPC_DARIUS": {
+     "3": [
+      "5256adc0",
+      "Darius",
+      1
+     ],
+     "4": [
+      "034a8759",
+      "Schweiger",
+      1
+     ],
+     "5": [
+      "5256adc0",
+      "Darius",
+      1
+     ]
+    },
+    "NPC_DARUTORI": {
+     "3": [
+      "0041418f",
+      "Chad",
+      1
+     ],
+     "4": [
+      "4db4db13",
+      "Daltrey",
+      1
+     ],
+     "5": [
+      "4db4db13",
+      "Daltrey",
+      1
+     ]
+    },
+    "NPC_DEBUG_01": {
+     "5": [
+      "d52f8b75",
+      "Claude",
+      1
+     ]
+    },
+    "NPC_DEBUG_02": {
+     "5": [
+      "08573c86",
+      "Celia",
+      1
+     ]
+    },
+    "NPC_DEBUG_03": {
+     "5": [
+      "f4730dce",
+      "Ivanov",
+      1
+     ]
+    },
+    "NPC_DEBUG_04": {
+     "5": [
+      "bae4852b",
+      "Bunji",
+      1
+     ]
+    },
+    "NPC_DEBUG_05": {
+     "5": [
+      "2e0df347",
+      "Cole",
+      1
+     ]
+    },
+    "NPC_DEBUG_06": {
+     "5": [
+      "6c1287da",
+      "Yett",
+      1
+     ]
+    },
+    "NPC_DEDEBOBO": {
+     "3": [
+      "1a7288ff",
+      "Dede",
+      1
+     ],
+     "4": [
+      "627126cf",
+      "Bobo",
+      1
+     ],
+     "5": [
+      "d9ecc554",
+      "Dede Bobo",
+      1
+     ]
+    },
+    "NPC_DESHARUMU": {
+     "3": [
+      "d52f8b75",
+      "Claude",
+      1
+     ],
+     "4": [
+      "addc35a1",
+      "Descharmes",
+      1
+     ],
+     "5": [
+      "addc35a1",
+      "Descharmes",
+      1
+     ]
+    },
+    "NPC_DEVIL_KING": {
+     "1": [
+      "9da96170",
+      "Devil King Phorbos",
+      1
+     ],
+     "3": [
+      "a5f9ac9e",
+      "Devil King",
+      1
+     ],
+     "4": [
+      "63838095",
+      "Phorbos",
+      1
+     ],
+     "5": [
+      "63838095",
+      "Phorbos",
+      1
+     ]
+    },
+    "NPC_DHIESU": {
+     "3": [
+      "1e5b0fa1",
+      "Poncio",
+      1
+     ],
+     "4": [
+      "096784c7",
+      "Diez",
+      1
+     ],
+     "5": [
+      "096784c7",
+      "Diez",
+      1
+     ]
+    },
+    "NPC_DHIRUKU": {
+     "3": [
+      "d36ff3b1",
+      "Dan",
+      1
+     ],
+     "4": [
+      "d266b7c8",
+      "Dilke",
+      1
+     ],
+     "5": [
+      "d266b7c8",
+      "Dilke",
+      1
+     ]
+    },
+    "NPC_DHISUBURUKU": {
+     "3": [
+      "cec07fda",
+      "Joachim",
+      1
+     ],
+     "4": [
+      "27e294a4",
+      "Diesburg",
+      1
+     ],
+     "5": [
+      "27e294a4",
+      "Diesburg",
+      1
+     ]
+    },
+    "NPC_DIANA": {
+     "3": [
+      "c01134f4",
+      "Diana",
+      1
+     ],
+     "4": [
+      "5c1ac92e",
+      "Sarabia",
+      1
+     ],
+     "5": [
+      "c01134f4",
+      "Diana",
+      1
+     ]
+    },
+    "NPC_DIEDORITTO": {
+     "3": [
+      "38cb0581",
+      "Diedlit",
+      1
+     ],
+     "4": [
+      "12ce8df9",
+      "Hermelder",
+      1
+     ],
+     "5": [
+      "38cb0581",
+      "Diedlit",
+      1
+     ]
+    },
+    "NPC_DIEDORITTO_HELL": {
+     "3": [
+      "38cb0581",
+      "Diedlit",
+      1
+     ],
+     "4": [
+      "12ce8df9",
+      "Hermelder",
+      1
+     ],
+     "5": [
+      "38cb0581",
+      "Diedlit",
+      1
+     ]
+    },
+    "NPC_DIEGO": {
+     "3": [
+      "77d6f87a",
+      "Diego",
+      1
+     ],
+     "4": [
+      "6d5e69de",
+      "Hernandez",
+      1
+     ],
+     "5": [
+      "77d6f87a",
+      "Diego",
+      1
+     ]
+    },
+    "NPC_DIVA": {
+     "3": [
+      "7469be0a",
+      "Diva",
+      1
+     ],
+     "4": [
+      "de863f5f",
+      "Inshupes",
+      1
+     ],
+     "5": [
+      "7469be0a",
+      "Diva",
+      1
+     ]
+    },
+    "NPC_DIVA_ERO": {
+     "3": [
+      "7469be0a",
+      "Diva",
+      1
+     ],
+     "4": [
+      "de863f5f",
+      "Inshupes",
+      1
+     ],
+     "5": [
+      "7469be0a",
+      "Diva",
+      1
+     ]
+    },
+    "NPC_DLC_BARUDESU": {
+     "3": [
+      "e520cec4",
+      "Valerio",
+      1
+     ],
+     "4": [
+      "f661c677",
+      "Bartess",
+      1
+     ],
+     "5": [
+      "f661c677",
+      "Bartess",
+      1
+     ]
+    },
+    "NPC_DLC_BERONIKA": {
+     "3": [
+      "d0cb1677",
+      "Veronica",
+      1
+     ],
+     "4": [
+      "f661c677",
+      "Bartess",
+      1
+     ],
+     "5": [
+      "d0cb1677",
+      "Veronica",
+      1
+     ]
+    },
+    "NPC_DLC_CARLOS": {
+     "1": [
+      "34addb1f",
+      "DLC　Carlos"
+     ],
+     "3": [
+      "68732f22",
+      "Carlos",
+      1
+     ],
+     "4": [
+      "cd77d435",
+      "Sanchez",
+      1
+     ],
+     "5": [
+      "68732f22",
+      "Carlos",
+      1
+     ]
+    },
+    "NPC_DLC_HURIO": {
+     "3": [
+      "55a4f6eb",
+      "Julio",
+      1
+     ],
+     "4": [
+      "cfe266d6",
+      "De Chirico",
+      1
+     ],
+     "5": [
+      "55a4f6eb",
+      "Julio",
+      1
+     ]
+    },
+    "NPC_DLC_KEVIN": {
+     "3": [
+      "52afc550",
+      "Kevin",
+      1
+     ],
+     "4": [
+      "4d70bd3e",
+      "Thomas",
+      1
+     ],
+     "5": [
+      "52afc550",
+      "Kevin",
+      1
+     ]
+    },
+    "NPC_DLC_KING": {
+     "3": [
+      "09590142",
+      "Alesandro",
+      1
+     ],
+     "4": [
+      "055805ca",
+      "Garvanni",
+      1
+     ],
+     "5": [
+      "055805ca",
+      "Garvanni",
+      1
+     ]
+    },
+    "NPC_DLC_MARY": {
+     "3": [
+      "ba6c2601",
+      "Mary",
+      1
+     ],
+     "4": [
+      "0399ace9",
+      "Zora",
+      1
+     ],
+     "5": [
+      "ba6c2601",
+      "Mary",
+      1
+     ]
+    },
+    "NPC_DLC_PAUL": {
+     "3": [
+      "7d25b118",
+      "Paul",
+      1
+     ],
+     "4": [
+      "5844ad75",
+      "Dedieu",
+      1
+     ],
+     "5": [
+      "7d25b118",
+      "Paul",
+      1
+     ]
+    },
+    "NPC_DLC_ROJE": {
+     "3": [
+      "77e9d7c7",
+      "Roger",
+      1
+     ],
+     "4": [
+      "4878d19e",
+      "Moreau",
+      1
+     ],
+     "5": [
+      "77e9d7c7",
+      "Roger",
+      1
+     ]
+    },
+    "NPC_DLC_SUSAN": {
+     "3": [
+      "aae7fdc6",
+      "Susan",
+      1
+     ],
+     "4": [
+      "2180f52d",
+      "Hasse",
+      1
+     ],
+     "5": [
+      "aae7fdc6",
+      "Susan",
+      1
+     ]
+    },
+    "NPC_DLC_TAKKANO": {
+     "3": [
+      "23623b07",
+      "Tuckerno",
+      1
+     ],
+     "4": [
+      "3377e535",
+      "Marcello",
+      1
+     ],
+     "5": [
+      "23623b07",
+      "Tuckerno",
+      1
+     ]
+    },
+    "NPC_DLC_VLADIMIR": {
+     "3": [
+      "f4730dce",
+      "Ivanov",
+      1
+     ],
+     "5": [
+      "459dcbba",
+      "Vladimir",
+      1
+     ]
+    },
+    "NPC_DLC_YASUTIANO": {
+     "3": [
+      "77e1044f",
+      "Yasciano",
+      1
+     ],
+     "4": [
+      "3377e535",
+      "Marcello",
+      1
+     ],
+     "5": [
+      "77e1044f",
+      "Yasciano",
+      1
+     ]
+    },
+    "NPC_DODOITUSKY": {
+     "3": [
+      "dcf3b02a",
+      "Captain",
+      1
+     ],
+     "4": [
+      "88cc85b1",
+      "Dodoitsky",
+      1
+     ],
+     "5": [
+      "88cc85b1",
+      "Dodoitsky",
+      1
+     ]
+    },
+    "NPC_DOMINIC": {
+     "3": [
+      "cff4e7fd",
+      "Dominique",
+      1
+     ],
+     "4": [
+      "743617c4",
+      "Charriere",
+      1
+     ],
+     "5": [
+      "cff4e7fd",
+      "Dominique",
+      1
+     ]
+    },
+    "NPC_DONCOMOESTA": {
+     "3": [
+      "ae67bc3b",
+      "Don",
+      1
+     ],
+     "4": [
+      "6ad41876",
+      "Comoesta",
+      1
+     ],
+     "5": [
+      "10cf0873",
+      "Don Comoesta",
+      1
+     ]
+    },
+    "NPC_DONGDAGI": {
+     "3": [
+      "ae67bc3b",
+      "Don",
+      1
+     ],
+     "4": [
+      "5da61b78",
+      "Dagi",
+      1
+     ],
+     "5": [
+      "b62a152a",
+      "Dong Dagi",
+      1
+     ]
+    },
+    "NPC_DORANOE": {
+     "3": [
+      "2a240a73",
+      "Macaire",
+      1
+     ],
+     "4": [
+      "adfd1204",
+      "Dranoe",
+      1
+     ],
+     "5": [
+      "adfd1204",
+      "Dranoe",
+      1
+     ]
+    },
+    "NPC_DOREIA": {
+     "3": [
+      "f0d35eb4",
+      "Tristan",
+      1
+     ],
+     "4": [
+      "149e98ab",
+      "Dreyer",
+      1
+     ],
+     "5": [
+      "149e98ab",
+      "Dreyer",
+      1
+     ]
+    },
+    "NPC_DOUBTMAN": {
+     "5": [
+      "314bc14e",
+      "Shady Man",
+      1
+     ]
+    },
+    "NPC_DOUGLAS": {
+     "3": [
+      "a1a7c78f",
+      "Miles",
+      1
+     ],
+     "4": [
+      "38515738",
+      "Douglas",
+      1
+     ],
+     "5": [
+      "38515738",
+      "Douglas",
+      1
+     ]
+    },
+    "NPC_DUCCIO": {
+     "3": [
+      "8d9dc65d",
+      "Duccio",
+      1
+     ],
+     "4": [
+      "70dbb767",
+      "Botta",
+      1
+     ],
+     "5": [
+      "149e830b",
+      "Masked Figure C",
+      1
+     ]
+    },
+    "NPC_DUDLEY": {
+     "3": [
+      "b2c4dd07",
+      "Dudley",
+      1
+     ],
+     "4": [
+      "5bd9be87",
+      "Oldman",
+      1
+     ],
+     "5": [
+      "b2c4dd07",
+      "Dudley",
+      1
+     ]
+    },
+    "NPC_DUKE": {
+     "3": [
+      "b0d2ed4a",
+      "Duke",
+      1
+     ],
+     "4": [
+      "d7166abe",
+      "Cruder",
+      1
+     ],
+     "5": [
+      "b0d2ed4a",
+      "Duke",
+      1
+     ]
+    },
+    "NPC_DUMAS": {
+     "3": [
+      "5ea7fdca",
+      "Dumas",
+      1
+     ],
+     "4": [
+      "290650c5",
+      "Cocain",
+      1
+     ],
+     "5": [
+      "5ea7fdca",
+      "Dumas",
+      1
+     ]
+    },
+    "NPC_DUNBAR": {
+     "3": [
+      "39d5f289",
+      "Dennis",
+      1
+     ],
+     "4": [
+      "21413fde",
+      "Dunbar",
+      1
+     ],
+     "5": [
+      "21413fde",
+      "Dunbar",
+      1
+     ]
+    },
+    "NPC_DUNES": {
+     "3": [
+      "0c91c7df",
+      "Dunes",
+      1
+     ],
+     "4": [
+      "7bf7c5fc",
+      "Eldarga",
+      1
+     ],
+     "5": [
+      "0c91c7df",
+      "Dunes",
+      1
+     ]
+    },
+    "NPC_EARL": {
+     "3": [
+      "5ea50f13",
+      "Jebe",
+      1
+     ],
+     "4": [
+      "3a5447d4",
+      "Kasal",
+      1
+     ],
+     "5": [
+      "18d48714",
+      "Earl",
+      1
+     ]
+    },
+    "NPC_EDHITO": {
+     "3": [
+      "6b20da0a",
+      "Edith",
+      1
+     ],
+     "4": [
+      "44e36c48",
+      "Leiser",
+      1
+     ],
+     "5": [
+      "6b20da0a",
+      "Edith",
+      1
+     ]
+    },
+    "NPC_EDHITO_TOUCH": {
+     "3": [
+      "6b20da0a",
+      "Edith",
+      1
+     ],
+     "4": [
+      "44e36c48",
+      "Leiser",
+      1
+     ],
+     "5": [
+      "6b20da0a",
+      "Edith",
+      1
+     ]
+    },
+    "NPC_EDOUARD": {
+     "3": [
+      "012fb8b0",
+      "Edouard",
+      1
+     ],
+     "4": [
+      "89594af4",
+      "Deschamps",
+      1
+     ],
+     "5": [
+      "012fb8b0",
+      "Edouard",
+      1
+     ]
+    },
+    "NPC_EDWARD": {
+     "3": [
+      "5bb5ba62",
+      "Edward",
+      1
+     ],
+     "4": [
+      "da65e460",
+      "Teach",
+      1
+     ],
+     "5": [
+      "5bb5ba62",
+      "Edward",
+      1
+     ]
+    },
+    "NPC_EDWIN": {
+     "3": [
+      "d7f12903",
+      "Malcolm",
+      1
+     ],
+     "4": [
+      "f19148e4",
+      "Edwin",
+      1
+     ],
+     "5": [
+      "f19148e4",
+      "Edwin",
+      1
+     ]
+    },
+    "NPC_EMA_1": {
+     "3": [
+      "ce5601a5",
+      "Emma",
+      1
+     ],
+     "4": [
+      "16b8e989",
+      "Jones",
+      1
+     ],
+     "5": [
+      "ce5601a5",
+      "Emma",
+      1
+     ]
+    },
+    "NPC_EMA_2": {
+     "3": [
+      "ce5601a5",
+      "Emma",
+      1
+     ],
+     "4": [
+      "16b8e989",
+      "Jones",
+      1
+     ],
+     "5": [
+      "ce5601a5",
+      "Emma",
+      1
+     ]
+    },
+    "NPC_EMA_3": {
+     "3": [
+      "ce5601a5",
+      "Emma",
+      1
+     ],
+     "4": [
+      "16b8e989",
+      "Jones",
+      1
+     ],
+     "5": [
+      "ce5601a5",
+      "Emma",
+      1
+     ]
+    },
+    "NPC_EMA_4": {
+     "3": [
+      "ce5601a5",
+      "Emma",
+      1
+     ],
+     "4": [
+      "16b8e989",
+      "Jones",
+      1
+     ],
+     "5": [
+      "ce5601a5",
+      "Emma",
+      1
+     ]
+    },
+    "NPC_EMA_ANGEL": {
+     "3": [
+      "e6d142df",
+      "Angel",
+      1
+     ],
+     "4": [
+      "ce5601a5",
+      "Emma",
+      1
+     ],
+     "5": [
+      "ce5601a5",
+      "Emma",
+      1
+     ]
+    },
+    "NPC_EMERI": {
+     "3": [
+      "5256adc0",
+      "Darius",
+      1
+     ],
+     "4": [
+      "d3923618",
+      "Emery",
+      1
+     ],
+     "5": [
+      "d3923618",
+      "Emery",
+      1
+     ]
+    },
+    "NPC_ENZEN": {
+     "3": [
+      "fb7e879d",
+      "Enzen",
+      1
+     ],
+     "4": [
+      "03ffc3f4",
+      "Spira",
+      1
+     ],
+     "5": [
+      "fb7e879d",
+      "Enzen",
+      1
+     ]
+    },
+    "NPC_ERA": {
+     "3": [
+      "76eba4aa",
+      "Ella",
+      1
+     ],
+     "4": [
+      "58b43234",
+      "Humphrey",
+      1
+     ],
+     "5": [
+      "76eba4aa",
+      "Ella",
+      1
+     ]
+    },
+    "NPC_ERIDE": {
+     "3": [
+      "0c7e5fd3",
+      "Elide",
+      1
+     ],
+     "4": [
+      "ec614c92",
+      "Bertucchi",
+      1
+     ],
+     "5": [
+      "0c7e5fd3",
+      "Elide",
+      1
+     ]
+    },
+    "NPC_ERIDE_TOUCH": {
+     "3": [
+      "0c7e5fd3",
+      "Elide",
+      1
+     ],
+     "4": [
+      "ec614c92",
+      "Bertucchi",
+      1
+     ],
+     "5": [
+      "0c7e5fd3",
+      "Elide",
+      1
+     ]
+    },
+    "NPC_ERISON": {
+     "3": [
+      "449a17b4",
+      "Raymond",
+      1
+     ],
+     "4": [
+      "b18439e5",
+      "Ellison",
+      1
+     ],
+     "5": [
+      "b18439e5",
+      "Ellison",
+      1
+     ]
+    },
+    "NPC_ERKIN": {
+     "3": [
+      "7a3c21ee",
+      "Carl",
+      1
+     ],
+     "4": [
+      "47ea65ce",
+      "Elkin",
+      1
+     ],
+     "5": [
+      "47ea65ce",
+      "Elkin",
+      1
+     ]
+    },
+    "NPC_ERLICH": {
+     "3": [
+      "60086733",
+      "Erlich",
+      1
+     ],
+     "4": [
+      "6fb06657",
+      "Zippel",
+      1
+     ],
+     "5": [
+      "60086733",
+      "Erlich",
+      1
+     ]
+    },
+    "NPC_ERUMINIA": {
+     "3": [
+      "6025c4c4",
+      "Herminia",
+      1
+     ],
+     "4": [
+      "3813e77b",
+      "Moreno",
+      1
+     ],
+     "5": [
+      "6025c4c4",
+      "Herminia",
+      1
+     ]
+    },
+    "NPC_FERNANDO": {
+     "3": [
+      "c8f01bde",
+      "Fernando",
+      1
+     ],
+     "4": [
+      "aaa65cdf",
+      "Suarez",
+      1
+     ],
+     "5": [
+      "c8f01bde",
+      "Fernando",
+      1
+     ]
+    },
+    "NPC_FERURETTHI": {
+     "3": [
+      "959f6a1b",
+      "Liberato",
+      1
+     ],
+     "4": [
+      "33505897",
+      "Ferretti",
+      1
+     ],
+     "5": [
+      "33505897",
+      "Ferretti",
+      1
+     ]
+    },
+    "NPC_FIRYORINI": {
+     "3": [
+      "ea0d4fb1",
+      "Albano",
+      1
+     ],
+     "4": [
+      "2b0acb53",
+      "Figliolini",
+      1
+     ],
+     "5": [
+      "2b0acb53",
+      "Figliolini",
+      1
+     ]
+    },
+    "NPC_FLORA": {
+     "3": [
+      "501e668c",
+      "Flora",
+      1
+     ],
+     "4": [
+      "c17746a3",
+      "Halford",
+      1
+     ],
+     "5": [
+      "501e668c",
+      "Flora",
+      1
+     ]
+    },
+    "NPC_FLOREY": {
+     "3": [
+      "49135776",
+      "Gary",
+      1
+     ],
+     "4": [
+      "b5ae3fdc",
+      "Florey",
+      1
+     ],
+     "5": [
+      "b5ae3fdc",
+      "Florey",
+      1
+     ]
+    },
+    "NPC_FOAROIFA": {
+     "3": [
+      "e6d2bd5a",
+      "Leopold",
+      1
+     ],
+     "4": [
+      "e4cf2815",
+      "Vorlaufer",
+      1
+     ],
+     "5": [
+      "e4cf2815",
+      "Vorlaufer",
+      1
+     ]
+    },
+    "NPC_FOSAISU": {
+     "3": [
+      "47750e2c",
+      "Isaac",
+      1
+     ],
+     "4": [
+      "aa891fa1",
+      "Forsyth",
+      1
+     ],
+     "5": [
+      "aa891fa1",
+      "Forsyth",
+      1
+     ]
+    },
+    "NPC_FRANZ": {
+     "3": [
+      "77293226",
+      "Gunther",
+      1
+     ],
+     "4": [
+      "b9ed0ebc",
+      "Franz",
+      1
+     ],
+     "5": [
+      "b9ed0ebc",
+      "Franz",
+      1
+     ]
+    },
+    "NPC_FRQNCOISE": {
+     "3": [
+      "8072c633",
+      "Francoise",
+      1
+     ],
+     "4": [
+      "c9653302",
+      "Lecomte",
+      1
+     ],
+     "5": [
+      "8072c633",
+      "Francoise",
+      1
+     ]
+    },
+    "NPC_GADONA": {
+     "3": [
+      "52bb5edd",
+      "Mark",
+      1
+     ],
+     "4": [
+      "3a48f670",
+      "Gardner",
+      1
+     ],
+     "5": [
+      "3a48f670",
+      "Gardner",
+      1
+     ]
+    },
+    "NPC_GAIBU_SOLDIER": {
+     "5": [
+      "bda22716",
+      "Gaib Soldier",
+      1
+     ]
+    },
+    "NPC_GAJEN": {
+     "3": [
+      "7622d43f",
+      "Roque",
+      1
+     ],
+     "4": [
+      "bb20a31d",
+      "Gajen",
+      1
+     ],
+     "5": [
+      "bb20a31d",
+      "Gajen",
+      1
+     ]
+    },
+    "NPC_GARUSIA": {
+     "3": [
+      "7070e2f4",
+      "Rudolfo",
+      1
+     ],
+     "4": [
+      "020e63fc",
+      "Garcia",
+      1
+     ],
+     "5": [
+      "020e63fc",
+      "Garcia",
+      1
+     ]
+    },
+    "NPC_GAUDI": {
+     "3": [
+      "79e86fae",
+      "Simon",
+      1
+     ],
+     "4": [
+      "153fe325",
+      "Gaudi",
+      1
+     ],
+     "5": [
+      "153fe325",
+      "Gaudi",
+      1
+     ]
+    },
+    "NPC_GAWAIN": {
+     "3": [
+      "755096e2",
+      "Gawain",
+      1
+     ],
+     "4": [
+      "46ff0671",
+      "Arthurs",
+      1
+     ],
+     "5": [
+      "755096e2",
+      "Gawain",
+      1
+     ]
+    },
+    "NPC_GLAMS": {
+     "3": [
+      "d2c89cc9",
+      "Glams",
+      1
+     ],
+     "4": [
+      "efbc5ed0",
+      "Topardos",
+      1
+     ],
+     "5": [
+      "d2c89cc9",
+      "Glams",
+      1
+     ]
+    },
+    "NPC_GLORIA": {
+     "3": [
+      "c35f9152",
+      "Gloria",
+      1
+     ],
+     "4": [
+      "1244a040",
+      "Horta",
+      1
+     ],
+     "5": [
+      "c35f9152",
+      "Gloria",
+      1
+     ]
+    },
+    "NPC_GODAN": {
+     "3": [
+      "9b0f5bc6",
+      "Alain",
+      1
+     ],
+     "4": [
+      "423b1286",
+      "Godin",
+      1
+     ],
+     "5": [
+      "423b1286",
+      "Godin",
+      1
+     ]
+    },
+    "NPC_GOMEZ": {
+     "3": [
+      "a37b0282",
+      "Gomez",
+      1
+     ],
+     "4": [
+      "ed1273f2",
+      "Bell",
+      1
+     ],
+     "5": [
+      "a37b0282",
+      "Gomez",
+      1
+     ]
+    },
+    "NPC_GORAU": {
+     "3": [
+      "ebc72798",
+      "Gorau",
+      1
+     ],
+     "4": [
+      "0ba47ae4",
+      "Blensain",
+      1
+     ],
+     "5": [
+      "ebc72798",
+      "Gorau",
+      1
+     ]
+    },
+    "NPC_GORKHA": {
+     "3": [
+      "3f7f93ae",
+      "Gorka",
+      1
+     ],
+     "4": [
+      "b4c4bd85",
+      "Azpe",
+      1
+     ],
+     "5": [
+      "3f7f93ae",
+      "Gorka",
+      1
+     ]
+    },
+    "NPC_GRAHAM": {
+     "3": [
+      "1f6160af",
+      "Phillip",
+      1
+     ],
+     "4": [
+      "1d7cc255",
+      "Graham",
+      1
+     ],
+     "5": [
+      "1d7cc255",
+      "Graham",
+      1
+     ]
+    },
+    "NPC_GRAPPA": {
+     "3": [
+      "90ca7819",
+      "Rakija",
+      1
+     ],
+     "4": [
+      "4ce105a2",
+      "Grappa",
+      1
+     ],
+     "5": [
+      "4ce105a2",
+      "Grappa",
+      1
+     ]
+    },
+    "NPC_GREG": {
+     "3": [
+      "4bab0b1a",
+      "Greg",
+      1
+     ],
+     "4": [
+      "6073087d",
+      "Cameron",
+      1
+     ],
+     "5": [
+      "4bab0b1a",
+      "Greg",
+      1
+     ]
+    },
+    "NPC_GULTOS": {
+     "3": [
+      "20d10a31",
+      "Gultos",
+      1
+     ],
+     "4": [
+      "1f2db4be",
+      "Amide",
+      1
+     ],
+     "5": [
+      "20d10a31",
+      "Gultos",
+      1
+     ]
+    },
+    "NPC_GURETERU": {
+     "3": [
+      "ef0b0385",
+      "Gretel",
+      1
+     ],
+     "4": [
+      "f5e35645",
+      "Grimm",
+      1
+     ],
+     "5": [
+      "ef0b0385",
+      "Gretel",
+      1
+     ]
+    },
+    "NPC_HABARU": {
+     "3": [
+      "e0683ae9",
+      "Bator",
+      1
+     ],
+     "4": [
+      "67802c79",
+      "Habar",
+      1
+     ],
+     "5": [
+      "67802c79",
+      "Habar",
+      1
+     ]
+    },
+    "NPC_HADE": {
+     "3": [
+      "bfbc501c",
+      "Jade",
+      1
+     ],
+     "4": [
+      "f1afc634",
+      "Valles",
+      1
+     ],
+     "5": [
+      "bfbc501c",
+      "Jade",
+      1
+     ]
+    },
+    "NPC_HADE_TOUCH": {
+     "3": [
+      "bfbc501c",
+      "Jade",
+      1
+     ],
+     "4": [
+      "f1afc634",
+      "Valles",
+      1
+     ],
+     "5": [
+      "bfbc501c",
+      "Jade",
+      1
+     ]
+    },
+    "NPC_HANS": {
+     "3": [
+      "3fa56ca0",
+      "Hans",
+      1
+     ],
+     "4": [
+      "d8c6d863",
+      "von Bauer",
+      1
+     ],
+     "5": [
+      "3fa56ca0",
+      "Hans",
+      1
+     ]
+    },
+    "NPC_HARAT": {
+     "3": [
+      "70fcab17",
+      "Harat",
+      1
+     ],
+     "4": [
+      "064e2388",
+      "Wizard",
+      1
+     ],
+     "5": [
+      "70fcab17",
+      "Harat",
+      1
+     ]
+    },
+    "NPC_HAWKINS": {
+     "3": [
+      "631e039a",
+      "Cedric",
+      1
+     ],
+     "4": [
+      "574ec23f",
+      "Hawkins",
+      1
+     ],
+     "5": [
+      "574ec23f",
+      "Hawkins",
+      1
+     ]
+    },
+    "NPC_HECALT": {
+     "3": [
+      "9c0c1df1",
+      "Hecalt",
+      1
+     ],
+     "4": [
+      "4e59ade9",
+      "Loydbell",
+      1
+     ],
+     "5": [
+      "9c0c1df1",
+      "Hecalt",
+      1
+     ]
+    },
+    "NPC_HEIRI": {
+     "3": [
+      "036eea84",
+      "Albert",
+      1
+     ],
+     "4": [
+      "e47d44d9",
+      "Hailey",
+      1
+     ],
+     "5": [
+      "e47d44d9",
+      "Hailey",
+      1
+     ]
+    },
+    "NPC_HENZEL": {
+     "3": [
+      "416f4233",
+      "Hansel",
+      1
+     ],
+     "4": [
+      "f5e35645",
+      "Grimm",
+      1
+     ],
+     "5": [
+      "416f4233",
+      "Hansel",
+      1
+     ]
+    },
+    "NPC_HERMES": {
+     "3": [
+      "60ef7661",
+      "Hermes",
+      1
+     ],
+     "4": [
+      "a70bf692",
+      "Trois",
+      1
+     ],
+     "5": [
+      "60ef7661",
+      "Hermes",
+      1
+     ]
+    },
+    "NPC_HERUTORINGU": {
+     "3": [
+      "65ccae88",
+      "Amadeus",
+      1
+     ],
+     "4": [
+      "ebc6390c",
+      "Hertling",
+      1
+     ],
+     "5": [
+      "ebc6390c",
+      "Hertling",
+      1
+     ]
+    },
+    "NPC_HILBERT": {
+     "3": [
+      "2da642d4",
+      "Ralph",
+      1
+     ],
+     "4": [
+      "9918e6dd",
+      "Hilbert",
+      1
+     ],
+     "5": [
+      "9918e6dd",
+      "Hilbert",
+      1
+     ]
+    },
+    "NPC_HIRAN": {
+     "3": [
+      "d646ad91",
+      "Hilan",
+      1
+     ],
+     "4": [
+      "4f14bc14",
+      "Aladord",
+      1
+     ],
+     "5": [
+      "d646ad91",
+      "Hilan",
+      1
+     ]
+    },
+    "NPC_HOLZEN": {
+     "3": [
+      "01bb7589",
+      "Henchibisi",
+      1
+     ],
+     "4": [
+      "090dd3b5",
+      "Holzing",
+      1
+     ],
+     "5": [
+      "090dd3b5",
+      "Holzing",
+      1
+     ]
+    },
+    "NPC_HOSE": {
+     "3": [
+      "43b79a5c",
+      "Jose",
+      1
+     ],
+     "4": [
+      "aaa65cdf",
+      "Suarez",
+      1
+     ],
+     "5": [
+      "0eb5ec9d",
+      "General Jose",
+      1
+     ]
+    },
+    "NPC_HOUSEMAN": {
+     "3": [
+      "d9bc249f",
+      "Owen",
+      1
+     ],
+     "4": [
+      "73fc8649",
+      "Houseman",
+      1
+     ],
+     "5": [
+      "73fc8649",
+      "Houseman",
+      1
+     ]
+    },
+    "NPC_HUHU": {
+     "3": [
+      "1bad9e6b",
+      "Boh",
+      1
+     ],
+     "4": [
+      "66a5d1e1",
+      "Huhu",
+      1
+     ],
+     "5": [
+      "66a5d1e1",
+      "Huhu",
+      1
+     ]
+    },
+    "NPC_HURIDERU": {
+     "3": [
+      "a73e7f80",
+      "Siegmar",
+      1
+     ],
+     "4": [
+      "86f9d681",
+      "Friedel",
+      1
+     ],
+     "5": [
+      "86f9d681",
+      "Friedel",
+      1
+     ]
+    },
+    "NPC_HURIO_1": {
+     "3": [
+      "55a4f6eb",
+      "Julio",
+      1
+     ],
+     "4": [
+      "cfe266d6",
+      "De Chirico",
+      1
+     ],
+     "5": [
+      "55a4f6eb",
+      "Julio",
+      1
+     ]
+    },
+    "NPC_HURIO_2": {
+     "3": [
+      "55a4f6eb",
+      "Julio",
+      1
+     ],
+     "4": [
+      "cfe266d6",
+      "De Chirico",
+      1
+     ],
+     "5": [
+      "55a4f6eb",
+      "Julio",
+      1
+     ]
+    },
+    "NPC_HURIO_3": {
+     "3": [
+      "55a4f6eb",
+      "Julio",
+      1
+     ],
+     "4": [
+      "cfe266d6",
+      "De Chirico",
+      1
+     ],
+     "5": [
+      "55a4f6eb",
+      "Julio",
+      1
+     ]
+    },
+    "NPC_HURIO_4": {
+     "3": [
+      "55a4f6eb",
+      "Julio",
+      1
+     ],
+     "4": [
+      "cfe266d6",
+      "De Chirico",
+      1
+     ],
+     "5": [
+      "55a4f6eb",
+      "Julio",
+      1
+     ]
+    },
+    "NPC_ICHITA": {
+     "3": [
+      "da879764",
+      "Susie",
+      1
+     ],
+     "4": [
+      "f37387b2",
+      "Ichita",
+      1
+     ],
+     "5": [
+      "f37387b2",
+      "Ichita",
+      1
+     ]
+    },
+    "NPC_IGOR": {
+     "3": [
+      "c643e8e5",
+      "Igor",
+      1
+     ],
+     "4": [
+      "bda46962",
+      "Karimov",
+      1
+     ],
+     "5": [
+      "c643e8e5",
+      "Igor",
+      1
+     ]
+    },
+    "NPC_IGORI": {
+     "3": [
+      "1cd42595",
+      "Kreuzer",
+      1
+     ],
+     "4": [
+      "7d0f5675",
+      "Gamma-0068D",
+      1
+     ],
+     "5": [
+      "b6d597d5",
+      "Igor",
+      1
+     ]
+    },
+    "NPC_INFANTE": {
+     "3": [
+      "34347372",
+      "Fons",
+      1
+     ],
+     "4": [
+      "1e02eb37",
+      "Infante",
+      1
+     ],
+     "5": [
+      "1e02eb37",
+      "Infante",
+      1
+     ]
+    },
+    "NPC_INGLIS": {
+     "3": [
+      "d780ecbc",
+      "Ronald",
+      1
+     ],
+     "4": [
+      "a952f47f",
+      "Inglis",
+      1
+     ],
+     "5": [
+      "a952f47f",
+      "Inglis",
+      1
+     ]
+    },
+    "NPC_IPPORITA": {
+     "3": [
+      "4a028bb0",
+      "Hippolyta",
+      1
+     ],
+     "4": [
+      "dbf8bed1",
+      "Bianco",
+      1
+     ],
+     "5": [
+      "4a028bb0",
+      "Hippolyta",
+      1
+     ]
+    },
+    "NPC_IPPORITA_TOUCH": {
+     "3": [
+      "4a028bb0",
+      "Hippolyta",
+      1
+     ],
+     "4": [
+      "dbf8bed1",
+      "Bianco",
+      1
+     ],
+     "5": [
+      "4a028bb0",
+      "Hippolyta",
+      1
+     ]
+    },
+    "NPC_IRIS": {
+     "3": [
+      "33534c26",
+      "Iris",
+      1
+     ],
+     "4": [
+      "573b0e15",
+      "Sunset",
+      1
+     ],
+     "5": [
+      "33534c26",
+      "Iris",
+      1
+     ]
+    },
+    "NPC_IRUVA": {
+     "3": [
+      "a705f4ec",
+      "Ilva",
+      1
+     ],
+     "4": [
+      "de3126fb",
+      "Giordani",
+      1
+     ],
+     "5": [
+      "a705f4ec",
+      "Ilva",
+      1
+     ]
+    },
+    "NPC_ISABEL": {
+     "3": [
+      "f7d8bc5d",
+      "Isabelle",
+      1
+     ],
+     "4": [
+      "401dd567",
+      "Aronzo",
+      1
+     ],
+     "5": [
+      "f7d8bc5d",
+      "Isabelle",
+      1
+     ]
+    },
+    "NPC_ISABEL_TOUCH": {
+     "3": [
+      "f7d8bc5d",
+      "Isabelle",
+      1
+     ],
+     "4": [
+      "401dd567",
+      "Aronzo",
+      1
+     ],
+     "5": [
+      "f7d8bc5d",
+      "Isabelle",
+      1
+     ]
+    },
+    "NPC_IVAN": {
+     "3": [
+      "8696d6df",
+      "Ivan",
+      1
+     ],
+     "4": [
+      "6e17f5dd",
+      "Stubbs",
+      1
+     ],
+     "5": [
+      "8696d6df",
+      "Ivan",
+      1
+     ]
+    },
+    "NPC_IYAN": {
+     "3": [
+      "4f35e405",
+      "Huang",
+      1
+     ],
+     "4": [
+      "0ab5b621",
+      "Iyang",
+      1
+     ],
+     "5": [
+      "0ab5b621",
+      "Iyang",
+      1
+     ]
+    },
+    "NPC_IZORUDE": {
+     "3": [
+      "9d25b46e",
+      "Isolde",
+      1
+     ],
+     "4": [
+      "906bcea5",
+      "Amend",
+      1
+     ],
+     "5": [
+      "9d25b46e",
+      "Isolde",
+      1
+     ]
+    },
+    "NPC_IZORUDE_TOUCH": {
+     "3": [
+      "9d25b46e",
+      "Isolde",
+      1
+     ],
+     "4": [
+      "906bcea5",
+      "Amend",
+      1
+     ],
+     "5": [
+      "9d25b46e",
+      "Isolde",
+      1
+     ]
+    },
+    "NPC_JAMIE": {
+     "3": [
+      "5531608c",
+      "Jamie",
+      1
+     ],
+     "4": [
+      "68f035f1",
+      "Barbary",
+      1
+     ],
+     "5": [
+      "5531608c",
+      "Jamie",
+      1
+     ]
+    },
+    "NPC_JANET": {
+     "3": [
+      "30a07f75",
+      "Janet",
+      1
+     ],
+     "4": [
+      "1e202279",
+      "Jericho",
+      1
+     ],
+     "5": [
+      "30a07f75",
+      "Janet",
+      1
+     ]
+    },
+    "NPC_JAN_PIERE": {
+     "3": [
+      "7633067a",
+      "Jean-Pierre",
+      1
+     ],
+     "4": [
+      "41b637c4",
+      "Pizarro",
+      1
+     ],
+     "5": [
+      "7633067a",
+      "Jean-Pierre",
+      1
+     ]
+    },
+    "NPC_JAR": {
+     "3": [
+      "a7a365b3",
+      "Jar",
+      1
+     ],
+     "4": [
+      "961536c8",
+      "Arak",
+      1
+     ],
+     "5": [
+      "a7a365b3",
+      "Jar",
+      1
+     ]
+    },
+    "NPC_JAYLUS": {
+     "3": [
+      "e900023f",
+      "Jaylus",
+      1
+     ],
+     "4": [
+      "0bf657f4",
+      "Bergson",
+      1
+     ],
+     "5": [
+      "e900023f",
+      "Jaylus",
+      1
+     ]
+    },
+    "NPC_JEANNE": {
+     "3": [
+      "686b8e60",
+      "Jeanne",
+      1
+     ],
+     "4": [
+      "287f09a8",
+      "Duval",
+      1
+     ],
+     "5": [
+      "686b8e60",
+      "Jeanne",
+      1
+     ]
+    },
+    "NPC_JEANNE_TOUCH": {
+     "3": [
+      "686b8e60",
+      "Jeanne",
+      1
+     ],
+     "4": [
+      "287f09a8",
+      "Duval",
+      1
+     ],
+     "5": [
+      "686b8e60",
+      "Jeanne",
+      1
+     ]
+    },
+    "NPC_JOERU": {
+     "3": [
+      "8356e636",
+      "Joelle",
+      1
+     ],
+     "4": [
+      "e2d628e0",
+      "Jospin",
+      1
+     ],
+     "5": [
+      "8356e636",
+      "Joelle",
+      1
+     ]
+    },
+    "NPC_JOHNSON": {
+     "3": [
+      "452df9af",
+      "Steve",
+      1
+     ],
+     "4": [
+      "5d884e06",
+      "Johnson",
+      1
+     ],
+     "5": [
+      "5d884e06",
+      "Johnson",
+      1
+     ]
+    },
+    "NPC_JUNE": {
+     "3": [
+      "a34100ef",
+      "Julien",
+      1
+     ],
+     "4": [
+      "d3163a55",
+      "Genet",
+      1
+     ],
+     "5": [
+      "d3163a55",
+      "Genet",
+      1
+     ]
+    },
+    "NPC_JUNIUS": {
+     "3": [
+      "3345ea98",
+      "Junius",
+      1
+     ],
+     "4": [
+      "e417361e",
+      "Beeson",
+      1
+     ],
+     "5": [
+      "3345ea98",
+      "Junius",
+      1
+     ]
+    },
+    "NPC_KABAN": {
+     "3": [
+      "4b23c3be",
+      "Tonio",
+      1
+     ],
+     "4": [
+      "83b4a93e",
+      "Caban",
+      1
+     ],
+     "5": [
+      "83b4a93e",
+      "Caban",
+      1
+     ]
+    },
+    "NPC_KARL": {
+     "3": [
+      "7a3c21ee",
+      "Carl",
+      1
+     ],
+     "4": [
+      "ed3d556c",
+      "Cheval",
+      1
+     ],
+     "5": [
+      "7a3c21ee",
+      "Carl",
+      1
+     ]
+    },
+    "NPC_KARORINA": {
+     "3": [
+      "6bf80b1b",
+      "Carolina",
+      1
+     ],
+     "4": [
+      "7fb4a6b9",
+      "Guarini",
+      1
+     ],
+     "5": [
+      "6bf80b1b",
+      "Carolina",
+      1
+     ]
+    },
+    "NPC_KARORINU": {
+     "3": [
+      "829bae2e",
+      "Caroline",
+      1
+     ],
+     "4": [
+      "a6f6b77a",
+      "Delaunay",
+      1
+     ],
+     "5": [
+      "829bae2e",
+      "Caroline",
+      1
+     ]
+    },
+    "NPC_KARURERA": {
+     "3": [
+      "5b21bc3e",
+      "Nacio",
+      1
+     ],
+     "4": [
+      "d4636962",
+      "Carrera",
+      1
+     ],
+     "5": [
+      "d4636962",
+      "Carrera",
+      1
+     ]
+    },
+    "NPC_KARUTU": {
+     "3": [
+      "d90af950",
+      "Johannes",
+      1
+     ],
+     "4": [
+      "1c237391",
+      "Kalz",
+      1
+     ],
+     "5": [
+      "1c237391",
+      "Kalz",
+      1
+     ]
+    },
+    "NPC_KASARESU": {
+     "3": [
+      "6fb0a667",
+      "Manolito",
+      1
+     ],
+     "4": [
+      "2b84af4a",
+      "Casares",
+      1
+     ],
+     "5": [
+      "2b84af4a",
+      "Casares",
+      1
+     ]
+    },
+    "NPC_KASSORA": {
+     "3": [
+      "2207a1d9",
+      "Adamo",
+      1
+     ],
+     "4": [
+      "f6d8ebd4",
+      "Cassola",
+      1
+     ],
+     "5": [
+      "f6d8ebd4",
+      "Cassola",
+      1
+     ]
+    },
+    "NPC_KEPLER_1": {
+     "3": [
+      "5b38c071",
+      "Albert",
+      1
+     ],
+     "4": [
+      "d12fa3bc",
+      "Kepler",
+      1
+     ],
+     "5": [
+      "d12fa3bc",
+      "Kepler",
+      1
+     ]
+    },
+    "NPC_KEPLER_2": {
+     "3": [
+      "5b38c071",
+      "Albert",
+      1
+     ],
+     "4": [
+      "d12fa3bc",
+      "Kepler",
+      1
+     ],
+     "5": [
+      "d12fa3bc",
+      "Kepler",
+      1
+     ]
+    },
+    "NPC_KEVIN_1": {
+     "3": [
+      "52afc550",
+      "Kevin",
+      1
+     ],
+     "4": [
+      "4d70bd3e",
+      "Thomas",
+      1
+     ],
+     "5": [
+      "52afc550",
+      "Kevin",
+      1
+     ]
+    },
+    "NPC_KEVIN_2": {
+     "3": [
+      "52afc550",
+      "Kevin",
+      1
+     ],
+     "4": [
+      "4d70bd3e",
+      "Thomas",
+      1
+     ],
+     "5": [
+      "52afc550",
+      "Kevin",
+      1
+     ]
+    },
+    "NPC_KEVIN_3": {
+     "3": [
+      "52afc550",
+      "Kevin",
+      1
+     ],
+     "4": [
+      "4d70bd3e",
+      "Thomas",
+      1
+     ],
+     "5": [
+      "52afc550",
+      "Kevin",
+      1
+     ]
+    },
+    "NPC_KEVIN_4": {
+     "3": [
+      "52afc550",
+      "Kevin",
+      1
+     ],
+     "4": [
+      "4d70bd3e",
+      "Thomas",
+      1
+     ],
+     "5": [
+      "52afc550",
+      "Kevin",
+      1
+     ]
+    },
+    "NPC_KIDESU": {
+     "3": [
+      "d4642b7d",
+      "Kides",
+      1
+     ],
+     "4": [
+      "096784c7",
+      "Diez",
+      1
+     ],
+     "5": [
+      "d4642b7d",
+      "Kides",
+      1
+     ]
+    },
+    "NPC_KING_1": {
+     "3": [
+      "09590142",
+      "Alesandro",
+      1
+     ],
+     "4": [
+      "055805ca",
+      "Garvanni",
+      1
+     ],
+     "5": [
+      "8c86f05a",
+      "King",
+      1
+     ]
+    },
+    "NPC_KING_2": {
+     "3": [
+      "09590142",
+      "Alesandro",
+      1
+     ],
+     "4": [
+      "055805ca",
+      "Garvanni",
+      1
+     ],
+     "5": [
+      "8c86f05a",
+      "King",
+      1
+     ]
+    },
+    "NPC_KONI": {
+     "3": [
+      "58b43234",
+      "Humphrey",
+      1
+     ],
+     "4": [
+      "c022b698",
+      "Coney",
+      1
+     ],
+     "5": [
+      "c022b698",
+      "Coney",
+      1
+     ]
+    },
+    "NPC_KONRAD": {
+     "3": [
+      "147a84d0",
+      "Conrado",
+      1
+     ],
+     "4": [
+      "bde0e229",
+      "Beitia",
+      1
+     ],
+     "5": [
+      "147a84d0",
+      "Conrado",
+      1
+     ]
+    },
+    "NPC_KRAUS": {
+     "3": [
+      "1c6630c0",
+      "Kraus",
+      1
+     ],
+     "4": [
+      "97990f34",
+      "Ziege",
+      1
+     ],
+     "5": [
+      "1c6630c0",
+      "Kraus",
+      1
+     ]
+    },
+    "NPC_KRAUT": {
+     "3": [
+      "bd4aa156",
+      "Sauer",
+      1
+     ],
+     "4": [
+      "23a4312d",
+      "Kraut",
+      1
+     ],
+     "5": [
+      "23a4312d",
+      "Kraut",
+      1
+     ]
+    },
+    "NPC_KREUZ": {
+     "3": [
+      "0353a108",
+      "Kreuz",
+      1
+     ],
+     "4": [
+      "9b7e1640",
+      "Jubonsch",
+      1
+     ],
+     "5": [
+      "0353a108",
+      "Kreuz",
+      1
+     ]
+    },
+    "NPC_KUDOLU": {
+     "3": [
+      "24fa6228",
+      "Sikiken",
+      1
+     ],
+     "4": [
+      "b7251128",
+      "Kudo",
+      1
+     ],
+     "5": [
+      "b7251128",
+      "Kudo",
+      1
+     ]
+    },
+    "NPC_KYARINTON": {
+     "3": [
+      "cc63464c",
+      "Howard",
+      1
+     ],
+     "4": [
+      "a3f4ac7c",
+      "Carrington",
+      1
+     ],
+     "5": [
+      "a3f4ac7c",
+      "Carrington",
+      1
+     ]
+    },
+    "NPC_KYRIE1": {
+     "3": [
+      "ec8c7c6c",
+      "Kyrie",
+      1
+     ],
+     "4": [
+      "110a71ba",
+      "Lockheart",
+      1
+     ],
+     "5": [
+      "ec8c7c6c",
+      "Kyrie",
+      1
+     ]
+    },
+    "NPC_KYRIE2": {
+     "3": [
+      "ec8c7c6c",
+      "Kyrie",
+      1
+     ],
+     "4": [
+      "110a71ba",
+      "Lockheart",
+      1
+     ],
+     "5": [
+      "ec8c7c6c",
+      "Kyrie",
+      1
+     ]
+    },
+    "NPC_LALK": {
+     "3": [
+      "f2b1aa27",
+      "Larc",
+      1
+     ],
+     "4": [
+      "76863a72",
+      "Friday",
+      1
+     ],
+     "5": [
+      "f2b1aa27",
+      "Larc",
+      1
+     ]
+    },
+    "NPC_LANTERN": {
+     "3": [
+      "c7879c8d",
+      "Lantern",
+      1
+     ],
+     "4": [
+      "4d899ab7",
+      "Okra",
+      1
+     ],
+     "5": [
+      "c7879c8d",
+      "Lantern",
+      1
+     ]
+    },
+    "NPC_LEAH": {
+     "3": [
+      "4a20f284",
+      "Leah",
+      1
+     ],
+     "4": [
+      "b1d2426b",
+      "Perini",
+      1
+     ],
+     "5": [
+      "b1d2426b",
+      "Perini",
+      1
+     ]
+    },
+    "NPC_LEON": {
+     "3": [
+      "284fa65b",
+      "Leon",
+      1
+     ],
+     "4": [
+      "32c236e1",
+      "Lumiere",
+      1
+     ],
+     "5": [
+      "284fa65b",
+      "Leon",
+      1
+     ]
+    },
+    "NPC_LILIA1": {
+     "3": [
+      "0554ab62",
+      "Lilia",
+      1
+     ],
+     "4": [
+      "9e07447c",
+      "Sinclair",
+      1
+     ],
+     "5": [
+      "0554ab62",
+      "Lilia",
+      1
+     ]
+    },
+    "NPC_LILIA2": {
+     "3": [
+      "0554ab62",
+      "Lilia",
+      1
+     ],
+     "4": [
+      "9e07447c",
+      "Sinclair",
+      1
+     ],
+     "5": [
+      "0554ab62",
+      "Lilia",
+      1
+     ]
+    },
+    "NPC_LILLIE": {
+     "3": [
+      "10f77e59",
+      "Reginald",
+      1
+     ],
+     "4": [
+      "e640a740",
+      "Lily",
+      1
+     ],
+     "5": [
+      "e640a740",
+      "Lily",
+      1
+     ]
+    },
+    "NPC_LILYPOPO": {
+     "3": [
+      "e640a740",
+      "Lily",
+      1
+     ],
+     "4": [
+      "adca713c",
+      "Popo",
+      1
+     ],
+     "5": [
+      "fc708008",
+      "Lily Popo",
+      1
+     ]
+    },
+    "NPC_LOUP": {
+     "3": [
+      "34e3c61f",
+      "Loup",
+      1
+     ],
+     "4": [
+      "61615663",
+      "Lassalle",
+      1
+     ],
+     "5": [
+      "6399b39d",
+      "Masked Figure B",
+      1
+     ]
+    },
+    "NPC_MADAME": {
+     "3": [
+      "b671d73e",
+      "Clock",
+      1
+     ],
+     "4": [
+      "61e23514",
+      "Madam",
+      1
+     ],
+     "5": [
+      "61e23514",
+      "Madam",
+      1
+     ]
+    },
+    "NPC_MADERA": {
+     "3": [
+      "7bb9c209",
+      "Ceferino",
+      1
+     ],
+     "4": [
+      "85e9b509",
+      "Madera",
+      1
+     ],
+     "5": [
+      "85e9b509",
+      "Madera",
+      1
+     ]
+    },
+    "NPC_MADOC": {
+     "3": [
+      "cb3cfc77",
+      "Madoc",
+      1
+     ],
+     "4": [
+      "16f2a451",
+      "Montague",
+      1
+     ],
+     "5": [
+      "fa90e227",
+      "Masked Figure A",
+      1
+     ]
+    },
+    "NPC_MAGUWAIA": {
+     "3": [
+      "38163282",
+      "Abraham",
+      1
+     ],
+     "4": [
+      "29248115",
+      "Maguire",
+      1
+     ],
+     "5": [
+      "29248115",
+      "Maguire",
+      1
+     ]
+    },
+    "NPC_MAKARIN": {
+     "3": [
+      "8f9459e6",
+      "Macarin",
+      1
+     ],
+     "4": [
+      "2508ce42",
+      "Biasse",
+      1
+     ],
+     "5": [
+      "ef17a269",
+      "Macarin the Trainee",
+      1
+     ]
+    },
+    "NPC_MARGARET": {
+     "3": [
+      "54f9c844",
+      "Margaret",
+      1
+     ],
+     "4": [
+      "700efe5f",
+      "Domingo",
+      1
+     ],
+     "5": [
+      "54f9c844",
+      "Margaret",
+      1
+     ]
+    },
+    "NPC_MARGHERITA": {
+     "3": [
+      "ced4901e",
+      "Margherita",
+      1
+     ],
+     "4": [
+      "0201264e",
+      "Pizza",
+      1
+     ],
+     "5": [
+      "ced4901e",
+      "Margherita",
+      1
+     ]
+    },
+    "NPC_MARINE": {
+     "3": [
+      "2ad33b90",
+      "Marine",
+      1
+     ],
+     "4": [
+      "68a8cc4f",
+      "Monroe",
+      1
+     ],
+     "5": [
+      "2ad33b90",
+      "Marine",
+      1
+     ]
+    },
+    "NPC_MARIOTTO": {
+     "3": [
+      "ee5df4a8",
+      "Terry",
+      1
+     ],
+     "4": [
+      "8491266d",
+      "Marriott",
+      1
+     ],
+     "5": [
+      "8491266d",
+      "Marriott",
+      1
+     ]
+    },
+    "NPC_MARUGARITA": {
+     "3": [
+      "f7b32145",
+      "Margarita",
+      1
+     ],
+     "4": [
+      "68b065e7",
+      "Grases",
+      1
+     ],
+     "5": [
+      "f7b32145",
+      "Margarita",
+      1
+     ]
+    },
+    "NPC_MARUGARITA_TOUCH": {
+     "3": [
+      "f7b32145",
+      "Margarita",
+      1
+     ],
+     "4": [
+      "68b065e7",
+      "Grases",
+      1
+     ],
+     "5": [
+      "f7b32145",
+      "Margarita",
+      1
+     ]
+    },
+    "NPC_MARUGOTTO": {
+     "3": [
+      "5cb2aac0",
+      "Margot",
+      1
+     ],
+     "4": [
+      "633dea54",
+      "Uhland",
+      1
+     ],
+     "5": [
+      "5cb2aac0",
+      "Margot",
+      1
+     ]
+    },
+    "NPC_MARUSHAN": {
+     "3": [
+      "f2264026",
+      "Nicolas",
+      1
+     ],
+     "4": [
+      "7c63f647",
+      "Marchand",
+      1
+     ],
+     "5": [
+      "7c63f647",
+      "Marchand",
+      1
+     ]
+    },
+    "NPC_MARUTHINA": {
+     "3": [
+      "dcb8f987",
+      "Martina",
+      1
+     ],
+     "4": [
+      "559f9fc8",
+      "Hagmayer",
+      1
+     ],
+     "5": [
+      "dcb8f987",
+      "Martina",
+      1
+     ]
+    },
+    "NPC_MARUTHINA_TOUCH": {
+     "3": [
+      "dcb8f987",
+      "Martina",
+      1
+     ],
+     "4": [
+      "559f9fc8",
+      "Hagmayer",
+      1
+     ],
+     "5": [
+      "dcb8f987",
+      "Martina",
+      1
+     ]
+    },
+    "NPC_MARUTHINU": {
+     "3": [
+      "91bb7886",
+      "Martine",
+      1
+     ],
+     "4": [
+      "c2dba9a8",
+      "Leandre",
+      1
+     ],
+     "5": [
+      "91bb7886",
+      "Martine",
+      1
+     ]
+    },
+    "NPC_MARY": {
+     "3": [
+      "ba6c2601",
+      "Mary",
+      1
+     ],
+     "4": [
+      "0399ace9",
+      "Zora",
+      1
+     ],
+     "5": [
+      "ba6c2601",
+      "Mary",
+      1
+     ]
+    },
+    "NPC_MASINSUKI": {
+     "3": [
+      "60769ad9",
+      "Maxim",
+      1
+     ],
+     "4": [
+      "9c6125cb",
+      "Mashinsky",
+      1
+     ],
+     "5": [
+      "9c6125cb",
+      "Mashinsky",
+      1
+     ]
+    },
+    "NPC_MATHIRUDA": {
+     "3": [
+      "ec98289f",
+      "Lisa",
+      1
+     ],
+     "4": [
+      "c5816b20",
+      "Reed",
+      1
+     ],
+     "5": [
+      "ec98289f",
+      "Lisa",
+      1
+     ]
+    },
+    "NPC_MATHIRUDA_TOUCH": {
+     "3": [
+      "ec98289f",
+      "Lisa",
+      1
+     ],
+     "4": [
+      "c5816b20",
+      "Reed",
+      1
+     ],
+     "5": [
+      "ec98289f",
+      "Lisa",
+      1
+     ]
+    },
+    "NPC_MATTEO": {
+     "3": [
+      "28f8a784",
+      "Matteo",
+      1
+     ],
+     "4": [
+      "79a2db24",
+      "Deodato",
+      1
+     ],
+     "5": [
+      "28f8a784",
+      "Matteo",
+      1
+     ]
+    },
+    "NPC_MATTSONI": {
+     "3": [
+      "fba847d4",
+      "Firmino",
+      1
+     ],
+     "4": [
+      "4627face",
+      "Mazzoni",
+      1
+     ],
+     "5": [
+      "4627face",
+      "Mazzoni",
+      1
+     ]
+    },
+    "NPC_MCTEER": {
+     "3": [
+      "0f392e6e",
+      "Thaddeus",
+      1
+     ],
+     "4": [
+      "38731f86",
+      "McTeer",
+      1
+     ],
+     "5": [
+      "38731f86",
+      "McTeer",
+      1
+     ]
+    },
+    "NPC_MEI": {
+     "3": [
+      "51298f6c",
+      "Mei",
+      1
+     ],
+     "4": [
+      "3d1cb3b4",
+      "Sakazaki",
+      1
+     ],
+     "5": [
+      "51298f6c",
+      "Mei",
+      1
+     ]
+    },
+    "NPC_MEI_ERO": {
+     "3": [
+      "51298f6c",
+      "Mei",
+      1
+     ],
+     "4": [
+      "3d1cb3b4",
+      "Sakazaki",
+      1
+     ],
+     "5": [
+      "51298f6c",
+      "Mei",
+      1
+     ]
+    },
+    "NPC_MEI_SHOP": {
+     "3": [
+      "51298f6c",
+      "Mei",
+      1
+     ],
+     "4": [
+      "3d1cb3b4",
+      "Sakazaki",
+      1
+     ],
+     "5": [
+      "51298f6c",
+      "Mei",
+      1
+     ]
+    },
+    "NPC_MEKIDONA": {
+     "3": [
+      "983e3db1",
+      "Mekidona",
+      1
+     ],
+     "4": [
+      "838f8b83",
+      "Romulus",
+      1
+     ],
+     "5": [
+      "983e3db1",
+      "Mekidona",
+      1
+     ]
+    },
+    "NPC_MELDIPE": {
+     "3": [
+      "5d176cc7",
+      "Meldipe",
+      1
+     ],
+     "4": [
+      "55d7007b",
+      "Karent",
+      1
+     ],
+     "5": [
+      "5d176cc7",
+      "Meldipe",
+      1
+     ]
+    },
+    "NPC_MELODY": {
+     "3": [
+      "efe2e331",
+      "Melody",
+      1
+     ],
+     "4": [
+      "310005a4",
+      "Ampere",
+      1
+     ],
+     "5": [
+      "efe2e331",
+      "Melody",
+      1
+     ]
+    },
+    "NPC_MICHAEL": {
+     "3": [
+      "d0c84877",
+      "Michael",
+      1
+     ],
+     "4": [
+      "48136352",
+      "Collin",
+      1
+     ],
+     "5": [
+      "d0c84877",
+      "Michael",
+      1
+     ]
+    },
+    "NPC_MICHELE": {
+     "3": [
+      "1c4ead59",
+      "Michelle",
+      1
+     ],
+     "4": [
+      "e226459b",
+      "Chamonin",
+      1
+     ],
+     "5": [
+      "1c4ead59",
+      "Michelle",
+      1
+     ]
+    },
+    "NPC_MILE_SHOP": {
+     "3": [
+      "8f624a91",
+      "Johnny",
+      1
+     ],
+     "4": [
+      "baeee19b",
+      "Hayward",
+      1
+     ],
+     "5": [
+      "d93fbad6",
+      "Clerk",
+      1
+     ]
+    },
+    "NPC_MIRENA": {
+     "3": [
+      "432c8c83",
+      "Milena",
+      1
+     ],
+     "4": [
+      "f661c677",
+      "Bartess",
+      1
+     ],
+     "5": [
+      "432c8c83",
+      "Milena",
+      1
+     ]
+    },
+    "NPC_MIRIAM": {
+     "3": [
+      "76e17973",
+      "Miriam",
+      1
+     ],
+     "4": [
+      "d0560bf7",
+      "Chiara",
+      1
+     ],
+     "5": [
+      "76e17973",
+      "Miriam",
+      1
+     ]
+    },
+    "NPC_MIROKU": {
+     "3": [
+      "1c696593",
+      "Miroku",
+      1
+     ],
+     "4": [
+      "30ebe1cf",
+      "Bosatsu",
+      1
+     ],
+     "5": [
+      "1c696593",
+      "Miroku",
+      1
+     ]
+    },
+    "NPC_MIYAMOMO": {
+     "3": [
+      "5598b491",
+      "Travis",
+      1
+     ],
+     "4": [
+      "f5b04ab2",
+      "Miyamomo",
+      1
+     ],
+     "5": [
+      "f5b04ab2",
+      "Miyamomo",
+      1
+     ]
+    },
+    "NPC_MODHUI": {
+     "3": [
+      "bb5c957c",
+      "Dieudonne",
+      1
+     ],
+     "4": [
+      "fb47ccf6",
+      "Mauduit",
+      1
+     ],
+     "5": [
+      "fb47ccf6",
+      "Mauduit",
+      1
+     ]
+    },
+    "NPC_MONHU": {
+     "3": [
+      "ba0c695e",
+      "Monfu",
+      1
+     ],
+     "4": [
+      "f8303c77",
+      "Nars",
+      1
+     ],
+     "5": [
+      "ba0c695e",
+      "Monfu",
+      1
+     ]
+    },
+    "NPC_MONHU_TOUCH": {
+     "3": [
+      "ba0c695e",
+      "Monfu",
+      1
+     ],
+     "4": [
+      "f8303c77",
+      "Nars",
+      1
+     ],
+     "5": [
+      "ba0c695e",
+      "Monfu",
+      1
+     ]
+    },
+    "NPC_MONROE": {
+     "3": [
+      "a58e44dc",
+      "William",
+      1
+     ],
+     "4": [
+      "68a8cc4f",
+      "Monroe",
+      1
+     ],
+     "5": [
+      "68a8cc4f",
+      "Monroe",
+      1
+     ]
+    },
+    "NPC_MONTANA": {
+     "3": [
+      "ba34cedd",
+      "Tim",
+      1
+     ],
+     "4": [
+      "6062ef72",
+      "Montana",
+      1
+     ],
+     "5": [
+      "6062ef72",
+      "Montana",
+      1
+     ]
+    },
+    "NPC_MORISUN": {
+     "3": [
+      "d1b6aa07",
+      "Gerald",
+      1
+     ],
+     "4": [
+      "e84ae1bb",
+      "Morrison",
+      1
+     ],
+     "5": [
+      "e84ae1bb",
+      "Morrison",
+      1
+     ]
+    },
+    "NPC_NADINE": {
+     "3": [
+      "70310b7c",
+      "Nadine",
+      1
+     ],
+     "4": [
+      "f51462a9",
+      "Manzon",
+      1
+     ],
+     "5": [
+      "70310b7c",
+      "Nadine",
+      1
+     ]
+    },
+    "NPC_NANASHI": {
+     "3": [
+      "0706d92b",
+      "Nanashi",
+      1
+     ],
+     "4": [
+      "f4567107",
+      "Nonem",
+      1
+     ],
+     "5": [
+      "0706d92b",
+      "Nanashi",
+      1
+     ]
+    },
+    "NPC_NANASHI_HELL": {
+     "3": [
+      "0706d92b",
+      "Nanashi",
+      1
+     ],
+     "4": [
+      "f4567107",
+      "Nonem",
+      1
+     ],
+     "5": [
+      "0706d92b",
+      "Nanashi",
+      1
+     ]
+    },
+    "NPC_NANASHI_SHOP": {
+     "3": [
+      "0706d92b",
+      "Nanashi",
+      1
+     ],
+     "4": [
+      "f4567107",
+      "Nonem",
+      1
+     ],
+     "5": [
+      "0706d92b",
+      "Nanashi",
+      1
+     ]
+    },
+    "NPC_NAPOLI": {
+     "3": [
+      "b0d5eb95",
+      "Napoli",
+      1
+     ],
+     "4": [
+      "0201264e",
+      "Pizza",
+      1
+     ],
+     "5": [
+      "b0d5eb95",
+      "Napoli",
+      1
+     ]
+    },
+    "NPC_NATASHA": {
+     "3": [
+      "67653342",
+      "Gustav",
+      1
+     ],
+     "4": [
+      "0bea41ee",
+      "Beckman",
+      1
+     ],
+     "5": [
+      "d6176921",
+      "Natasha",
+      1
+     ]
+    },
+    "NPC_NAZONOHUSHINSYA": {
+     "3": [
+      "1a4d786f",
+      "Shady Stranger",
+      1
+     ],
+     "4": [
+      "1a4d786f",
+      "Shady Stranger",
+      1
+     ],
+     "5": [
+      "1a4d786f",
+      "Shady Stranger",
+      1
+     ]
+    },
+    "NPC_NELLY1": {
+     "3": [
+      "ec5aa052",
+      "Nelly",
+      1
+     ],
+     "4": [
+      "b7040329",
+      "Marron",
+      1
+     ],
+     "5": [
+      "ec5aa052",
+      "Nelly",
+      1
+     ]
+    },
+    "NPC_NELLY2": {
+     "3": [
+      "ec5aa052",
+      "Nelly",
+      1
+     ],
+     "4": [
+      "b7040329",
+      "Marron",
+      1
+     ],
+     "5": [
+      "ec5aa052",
+      "Nelly",
+      1
+     ]
+    },
+    "NPC_NETHER_KING": {
+     "3": [
+      "d080030f",
+      "Netherworld King",
+      1
+     ],
+     "4": [
+      "fa938a60",
+      "Nomos",
+      1
+     ],
+     "5": [
+      "fa938a60",
+      "Nomos",
+      1
+     ]
+    },
+    "NPC_NETHER_KING_GIRL": {
+     "3": [
+      "d080030f",
+      "Netherworld King",
+      1
+     ],
+     "4": [
+      "fa938a60",
+      "Nomos",
+      1
+     ],
+     "5": [
+      "fa938a60",
+      "Nomos",
+      1
+     ]
+    },
+    "NPC_NETHER_KING_MAN": {
+     "3": [
+      "d080030f",
+      "Netherworld King",
+      1
+     ],
+     "4": [
+      "fa938a60",
+      "Nomos",
+      1
+     ],
+     "5": [
+      "fa938a60",
+      "Nomos",
+      1
+     ]
+    },
+    "NPC_NINA": {
+     "3": [
+      "354208b2",
+      "Nina",
+      1
+     ],
+     "4": [
+      "116d72dc",
+      "Martin",
+      1
+     ],
+     "5": [
+      "354208b2",
+      "Nina",
+      1
+     ]
+    },
+    "NPC_NITA": {
+     "3": [
+      "da879764",
+      "Susie",
+      1
+     ],
+     "4": [
+      "7aeafdd0",
+      "Nita",
+      1
+     ],
+     "5": [
+      "7aeafdd0",
+      "Nita",
+      1
+     ]
+    },
+    "NPC_NOIMAIYA": {
+     "3": [
+      "6b311c9b",
+      "Marius",
+      1
+     ],
+     "4": [
+      "8f49c215",
+      "Neumeier",
+      1
+     ],
+     "5": [
+      "8f49c215",
+      "Neumeier",
+      1
+     ]
+    },
+    "NPC_NORAN": {
+     "3": [
+      "4bab0b1a",
+      "Greg",
+      1
+     ],
+     "4": [
+      "d45cd53e",
+      "Nolan",
+      1
+     ],
+     "5": [
+      "d45cd53e",
+      "Nolan",
+      1
+     ]
+    },
+    "NPC_ORIANU": {
+     "3": [
+      "4294222b",
+      "Oriane",
+      1
+     ],
+     "4": [
+      "b18c63f6",
+      "Baudelaire",
+      1
+     ],
+     "5": [
+      "4294222b",
+      "Oriane",
+      1
+     ]
+    },
+    "NPC_OSAN": {
+     "3": [
+      "8f4fd436",
+      "Osan",
+      1
+     ],
+     "4": [
+      "51dcac83",
+      "Urfun",
+      1
+     ],
+     "5": [
+      "8f4fd436",
+      "Osan",
+      1
+     ]
+    },
+    "NPC_OSTWALD": {
+     "3": [
+      "2cf3760c",
+      "Heinrich",
+      1
+     ],
+     "4": [
+      "af7101da",
+      "Ostwald",
+      1
+     ],
+     "5": [
+      "af7101da",
+      "Ostwald",
+      1
+     ]
+    },
+    "NPC_PAUL_1": {
+     "3": [
+      "7d25b118",
+      "Paul",
+      1
+     ],
+     "4": [
+      "5844ad75",
+      "Dedieu",
+      1
+     ],
+     "5": [
+      "7d25b118",
+      "Paul",
+      1
+     ]
+    },
+    "NPC_PAUL_2": {
+     "3": [
+      "7d25b118",
+      "Paul",
+      1
+     ],
+     "4": [
+      "5844ad75",
+      "Dedieu",
+      1
+     ],
+     "5": [
+      "7d25b118",
+      "Paul",
+      1
+     ]
+    },
+    "NPC_PAUL_3": {
+     "3": [
+      "7d25b118",
+      "Paul",
+      1
+     ],
+     "4": [
+      "5844ad75",
+      "Dedieu",
+      1
+     ],
+     "5": [
+      "7d25b118",
+      "Paul",
+      1
+     ]
+    },
+    "NPC_PAUL_ANGEL": {
+     "3": [
+      "e6d142df",
+      "Angel",
+      1
+     ],
+     "4": [
+      "7d25b118",
+      "Paul",
+      1
+     ],
+     "5": [
+      "7d25b118",
+      "Paul",
+      1
+     ]
+    },
+    "NPC_PENYA": {
+     "3": [
+      "44fb7ab6",
+      "Leo",
+      1
+     ],
+     "4": [
+      "ed95837d",
+      "Pena",
+      1
+     ],
+     "5": [
+      "ed95837d",
+      "Pena",
+      1
+     ]
+    },
+    "NPC_PHIL1": {
+     "3": [
+      "7bd09106",
+      "Phil",
+      1
+     ],
+     "4": [
+      "706549b7",
+      "Austin",
+      1
+     ],
+     "5": [
+      "7bd09106",
+      "Phil",
+      1
+     ]
+    },
+    "NPC_PHIL2": {
+     "3": [
+      "7bd09106",
+      "Phil",
+      1
+     ],
+     "4": [
+      "706549b7",
+      "Austin",
+      1
+     ],
+     "5": [
+      "7bd09106",
+      "Phil",
+      1
+     ]
+    },
+    "NPC_PIERA": {
+     "3": [
+      "e4a87c9f",
+      "Piera",
+      1
+     ],
+     "4": [
+      "19eb5cab",
+      "Fini",
+      1
+     ],
+     "5": [
+      "e4a87c9f",
+      "Piera",
+      1
+     ]
+    },
+    "NPC_PRINCESS": {
+     "3": [
+      "57e995fa",
+      "Monica",
+      1
+     ],
+     "4": [
+      "055805ca",
+      "Garvanni",
+      1
+     ],
+     "5": [
+      "7f8a837b",
+      "Princess",
+      1
+     ]
+    },
+    "NPC_PUROHHO": {
+     "3": [
+      "4b4d3848",
+      "Siegmund",
+      1
+     ],
+     "4": [
+      "34740fc6",
+      "Proch",
+      1
+     ],
+     "5": [
+      "34740fc6",
+      "Proch",
+      1
+     ]
+    },
+    "NPC_RANA": {
+     "3": [
+      "6d602007",
+      "Rana",
+      1
+     ],
+     "4": [
+      "e3944f8c",
+      "Phaizax",
+      1
+     ],
+     "5": [
+      "6d602007",
+      "Rana",
+      1
+     ]
+    },
+    "NPC_RANA_HELL": {
+     "3": [
+      "6d602007",
+      "Rana",
+      1
+     ],
+     "4": [
+      "e3944f8c",
+      "Phaizax",
+      1
+     ],
+     "5": [
+      "6d602007",
+      "Rana",
+      1
+     ]
+    },
+    "NPC_RANJURE": {
+     "3": [
+      "653dc625",
+      "Rene",
+      1
+     ],
+     "4": [
+      "6c3bfeec",
+      "Lengelle",
+      1
+     ],
+     "5": [
+      "6c3bfeec",
+      "Lengelle",
+      1
+     ]
+    },
+    "NPC_READ": {
+     "3": [
+      "e30b16b0",
+      "Alf",
+      1
+     ],
+     "4": [
+      "c5816b20",
+      "Reed",
+      1
+     ],
+     "5": [
+      "c5816b20",
+      "Reed",
+      1
+     ]
+    },
+    "NPC_REBECCA": {
+     "3": [
+      "c789f6a5",
+      "Rebecca",
+      1
+     ],
+     "4": [
+      "ba447ff6",
+      "Darsiac",
+      1
+     ],
+     "5": [
+      "c789f6a5",
+      "Rebecca",
+      1
+     ]
+    },
+    "NPC_REIKO": {
+     "3": [
+      "d18be029",
+      "Reiko",
+      1
+     ],
+     "4": [
+      "9c1da0d3",
+      "Oichi",
+      1
+     ],
+     "5": [
+      "d18be029",
+      "Reiko",
+      1
+     ]
+    },
+    "NPC_RENA": {
+     "3": [
+      "3f580fa0",
+      "Lena",
+      1
+     ],
+     "4": [
+      "00f00c4d",
+      "Lupi",
+      1
+     ],
+     "5": [
+      "3f580fa0",
+      "Lena",
+      1
+     ]
+    },
+    "NPC_REZINA": {
+     "3": [
+      "9fd30dfb",
+      "Regina",
+      1
+     ],
+     "4": [
+      "e319a10c",
+      "Brock",
+      1
+     ],
+     "5": [
+      "9fd30dfb",
+      "Regina",
+      1
+     ]
+    },
+    "NPC_RICARDO": {
+     "3": [
+      "903cc573",
+      "Ricardo",
+      1
+     ],
+     "4": [
+      "4b328e78",
+      "Samaikois",
+      1
+     ],
+     "5": [
+      "903cc573",
+      "Ricardo",
+      1
+     ]
+    },
+    "NPC_RIDHIANU": {
+     "3": [
+      "53db9f0c",
+      "Lydianne",
+      1
+     ],
+     "4": [
+      "71c5ae39",
+      "Daubigny",
+      1
+     ],
+     "5": [
+      "53db9f0c",
+      "Lydianne",
+      1
+     ]
+    },
+    "NPC_RIKURU": {
+     "3": [
+      "bf6f3ec6",
+      "Clement",
+      1
+     ],
+     "4": [
+      "7cddcfa2",
+      "Ricoeur",
+      1
+     ],
+     "5": [
+      "7cddcfa2",
+      "Ricoeur",
+      1
+     ]
+    },
+    "NPC_RITCHIE": {
+     "3": [
+      "0e5e4455",
+      "Daryl",
+      1
+     ],
+     "4": [
+      "39f8396f",
+      "Ritchie",
+      1
+     ],
+     "5": [
+      "39f8396f",
+      "Ritchie",
+      1
+     ]
+    },
+    "NPC_ROBERUTO": {
+     "3": [
+      "f6b15a79",
+      "Robert",
+      1
+     ],
+     "4": [
+      "a9129e67",
+      "Tennstedt",
+      1
+     ],
+     "5": [
+      "f6b15a79",
+      "Robert",
+      1
+     ]
+    },
+    "NPC_ROGER": {
+     "3": [
+      "910af2c9",
+      "Eric",
+      1
+     ],
+     "4": [
+      "b7d1b495",
+      "Roger",
+      1
+     ],
+     "5": [
+      "b7d1b495",
+      "Roger",
+      1
+     ]
+    },
+    "NPC_ROJE_MOREAU_1": {
+     "3": [
+      "77e9d7c7",
+      "Roger",
+      1
+     ],
+     "4": [
+      "4878d19e",
+      "Moreau",
+      1
+     ],
+     "5": [
+      "2fd7b517",
+      "Roger Moreau",
+      1
+     ]
+    },
+    "NPC_ROJE_MOREAU_2": {
+     "3": [
+      "77e9d7c7",
+      "Roger",
+      1
+     ],
+     "4": [
+      "4878d19e",
+      "Moreau",
+      1
+     ],
+     "5": [
+      "2fd7b517",
+      "Roger Moreau",
+      1
+     ]
+    },
+    "NPC_ROKUSANNU": {
+     "3": [
+      "7f556397",
+      "Roxanne",
+      1
+     ],
+     "4": [
+      "5b9ae6c1",
+      "Chretien",
+      1
+     ],
+     "5": [
+      "7f556397",
+      "Roxanne",
+      1
+     ]
+    },
+    "NPC_RORANSU": {
+     "3": [
+      "83bab120",
+      "Laurence",
+      1
+     ],
+     "4": [
+      "de8aa463",
+      "Flaubert",
+      1
+     ],
+     "5": [
+      "83bab120",
+      "Laurence",
+      1
+     ]
+    },
+    "NPC_ROZANNA": {
+     "3": [
+      "784d0dce",
+      "Rosanna",
+      1
+     ],
+     "4": [
+      "826aedd2",
+      "Conti",
+      1
+     ],
+     "5": [
+      "784d0dce",
+      "Rosanna",
+      1
+     ]
+    },
+    "NPC_RUERU": {
+     "3": [
+      "eb98cb29",
+      "Ruel",
+      1
+     ],
+     "4": [
+      "ab674f54",
+      "Fade",
+      1
+     ],
+     "5": [
+      "eb98cb29",
+      "Ruel",
+      1
+     ]
+    },
+    "NPC_RUTIANO": {
+     "3": [
+      "5bbe83d3",
+      "Luciano",
+      1
+     ],
+     "4": [
+      "705feca8",
+      "Schillaci",
+      1
+     ],
+     "5": [
+      "5bbe83d3",
+      "Luciano",
+      1
+     ]
+    },
+    "NPC_SABINA": {
+     "3": [
+      "84f615e1",
+      "Sabina",
+      1
+     ],
+     "4": [
+      "116d72dc",
+      "Martin",
+      1
+     ],
+     "5": [
+      "84f615e1",
+      "Sabina",
+      1
+     ]
+    },
+    "NPC_SALVATORE": {
+     "3": [
+      "4b375f9a",
+      "Salvatore",
+      1
+     ],
+     "4": [
+      "a7801152",
+      "Castellar",
+      1
+     ],
+     "5": [
+      "4b375f9a",
+      "Salvatore",
+      1
+     ]
+    },
+    "NPC_SANTA": {
+     "3": [
+      "da879764",
+      "Susie",
+      1
+     ],
+     "4": [
+      "167f3317",
+      "Santa",
+      1
+     ],
+     "5": [
+      "167f3317",
+      "Santa",
+      1
+     ]
+    },
+    "NPC_SARAH": {
+     "3": [
+      "145fa390",
+      "Khoit",
+      1
+     ],
+     "4": [
+      "d4982be8",
+      "Sara",
+      1
+     ],
+     "5": [
+      "d4982be8",
+      "Sara",
+      1
+     ]
+    },
+    "NPC_SARUNA": {
+     "3": [
+      "0580cc30",
+      "Sarnar",
+      1
+     ],
+     "4": [
+      "65f39404",
+      "Bordeaux",
+      1
+     ],
+     "5": [
+      "0580cc30",
+      "Sarnar",
+      1
+     ]
+    },
+    "NPC_SASCHA": {
+     "3": [
+      "4bfbbff2",
+      "Sascha",
+      1
+     ],
+     "4": [
+      "ac585993",
+      "Lafarge",
+      1
+     ],
+     "5": [
+      "ac585993",
+      "Lafarge",
+      1
+     ]
+    },
+    "NPC_SCHMIDT": {
+     "3": [
+      "1aebc865",
+      "Albrecht",
+      1
+     ],
+     "4": [
+      "ea8f57e0",
+      "Schmidt",
+      1
+     ],
+     "5": [
+      "ea8f57e0",
+      "Schmidt",
+      1
+     ]
+    },
+    "NPC_SCOTT": {
+     "3": [
+      "db9b45b6",
+      "Scott",
+      1
+     ],
+     "4": [
+      "5b0ae9ae",
+      "Farrington",
+      1
+     ],
+     "5": [
+      "db9b45b6",
+      "Scott",
+      1
+     ]
+    },
+    "NPC_SEJNA1": {
+     "3": [
+      "b84812c3",
+      "Shayna",
+      1
+     ],
+     "4": [
+      "5a8fd8b0",
+      "Julius",
+      1
+     ],
+     "5": [
+      "b84812c3",
+      "Shayna",
+      1
+     ]
+    },
+    "NPC_SEJNA2": {
+     "3": [
+      "b84812c3",
+      "Shayna",
+      1
+     ],
+     "4": [
+      "5a8fd8b0",
+      "Julius",
+      1
+     ],
+     "5": [
+      "b84812c3",
+      "Shayna",
+      1
+     ]
+    },
+    "NPC_SELESTIN": {
+     "3": [
+      "da714e64",
+      "Celestin",
+      1
+     ],
+     "4": [
+      "b3a120ee",
+      "Guibert",
+      1
+     ],
+     "5": [
+      "da714e64",
+      "Celestin",
+      1
+     ]
+    },
+    "NPC_SERGEY": {
+     "3": [
+      "19c1ac6a",
+      "Sergey",
+      1
+     ],
+     "4": [
+      "54d416bb",
+      "Zurabov",
+      1
+     ],
+     "5": [
+      "19c1ac6a",
+      "Sergey",
+      1
+     ]
+    },
+    "NPC_SERIA": {
+     "3": [
+      "08573c86",
+      "Celia",
+      1
+     ],
+     "4": [
+      "ce281dde",
+      "Lodiod",
+      1
+     ],
+     "5": [
+      "08573c86",
+      "Celia",
+      1
+     ]
+    },
+    "NPC_SERIA_TOUCH": {
+     "3": [
+      "08573c86",
+      "Celia",
+      1
+     ],
+     "4": [
+      "ce281dde",
+      "Lodiod",
+      1
+     ],
+     "5": [
+      "08573c86",
+      "Celia",
+      1
+     ]
+    },
+    "NPC_SERSHA": {
+     "3": [
+      "15d06a49",
+      "Sasha",
+      1
+     ],
+     "4": [
+      "f18268ce",
+      "Visette",
+      1
+     ],
+     "5": [
+      "15d06a49",
+      "Sasha",
+      1
+     ]
+    },
+    "NPC_SERSHA_ERO": {
+     "3": [
+      "15d06a49",
+      "Sasha",
+      1
+     ],
+     "4": [
+      "f18268ce",
+      "Visette",
+      1
+     ],
+     "5": [
+      "15d06a49",
+      "Sasha",
+      1
+     ]
+    },
+    "NPC_SESHIRIA": {
+     "3": [
+      "34bba9bb",
+      "Cecilia",
+      1
+     ],
+     "4": [
+      "0870be44",
+      "Carmine",
+      1
+     ],
+     "5": [
+      "34bba9bb",
+      "Cecilia",
+      1
+     ]
+    },
+    "NPC_SESHIRIA_ERO": {
+     "3": [
+      "34bba9bb",
+      "Cecilia",
+      1
+     ],
+     "4": [
+      "0870be44",
+      "Carmine",
+      1
+     ],
+     "5": [
+      "34bba9bb",
+      "Cecilia",
+      1
+     ]
+    },
+    "NPC_SHARUROTTO": {
+     "3": [
+      "0f49ca46",
+      "Charlotte",
+      1
+     ],
+     "4": [
+      "74895396",
+      "Pomponnac",
+      1
+     ],
+     "5": [
+      "0f49ca46",
+      "Charlotte",
+      1
+     ]
+    },
+    "NPC_SHAUMUBURUKU": {
+     "3": [
+      "e4154d23",
+      "Dieter",
+      1
+     ],
+     "4": [
+      "f9877dd7",
+      "Schaumburg",
+      1
+     ],
+     "5": [
+      "f9877dd7",
+      "Schaumburg",
+      1
+     ]
+    },
+    "NPC_SHELLY": {
+     "3": [
+      "aa4dd9d9",
+      "Shelly",
+      1
+     ],
+     "4": [
+      "73d4fcd8",
+      "Andalusia",
+      1
+     ],
+     "5": [
+      "aa4dd9d9",
+      "Shelly",
+      1
+     ]
+    },
+    "NPC_SHITA": {
+     "3": [
+      "da879764",
+      "Susie",
+      1
+     ],
+     "4": [
+      "d9833268",
+      "Shita",
+      1
+     ],
+     "5": [
+      "d9833268",
+      "Shita",
+      1
+     ]
+    },
+    "NPC_SHUTERUNHAIMU": {
+     "3": [
+      "413dcb23",
+      "Friedrich",
+      1
+     ],
+     "4": [
+      "5c1dbb6b",
+      "Sternheim",
+      1
+     ],
+     "5": [
+      "5c1dbb6b",
+      "Sternheim",
+      1
+     ]
+    },
+    "NPC_SIEVER": {
+     "3": [
+      "ea612a14",
+      "Siever",
+      1
+     ],
+     "4": [
+      "a1255011",
+      "Bloom",
+      1
+     ],
+     "5": [
+      "ea612a14",
+      "Siever",
+      1
+     ]
+    },
+    "NPC_SIGUI": {
+     "3": [
+      "c31252f2",
+      "Hemjer",
+      1
+     ],
+     "4": [
+      "ba34f82f",
+      "Sigui",
+      1
+     ],
+     "5": [
+      "ba34f82f",
+      "Sigui",
+      1
+     ]
+    },
+    "NPC_SIMONE": {
+     "3": [
+      "6774ce0f",
+      "Simone",
+      1
+     ],
+     "4": [
+      "0c8dc40a",
+      "Chablan",
+      1
+     ],
+     "5": [
+      "6774ce0f",
+      "Simone",
+      1
+     ]
+    },
+    "NPC_SINDHI": {
+     "3": [
+      "28e806dd",
+      "Cindy",
+      1
+     ],
+     "4": [
+      "32de7a1a",
+      "Ferrar",
+      1
+     ],
+     "5": [
+      "28e806dd",
+      "Cindy",
+      1
+     ]
+    },
+    "NPC_SINDHI_TOUCH": {
+     "3": [
+      "28e806dd",
+      "Cindy",
+      1
+     ],
+     "4": [
+      "32de7a1a",
+      "Ferrar",
+      1
+     ],
+     "5": [
+      "28e806dd",
+      "Cindy",
+      1
+     ]
+    },
+    "NPC_SIRI": {
+     "3": [
+      "7291c4df",
+      "Richard",
+      1
+     ],
+     "4": [
+      "033e1173",
+      "Seeley",
+      1
+     ],
+     "5": [
+      "033e1173",
+      "Seeley",
+      1
+     ]
+    },
+    "NPC_SOPHIE": {
+     "3": [
+      "0e519bcf",
+      "Sophie",
+      1
+     ],
+     "4": [
+      "5c346179",
+      "Ruth",
+      1
+     ],
+     "5": [
+      "0e519bcf",
+      "Sophie",
+      1
+     ]
+    },
+    "NPC_SORESU": {
+     "3": [
+      "3586a82e",
+      "Ernesto",
+      1
+     ],
+     "4": [
+      "c4899f8c",
+      "Soles",
+      1
+     ],
+     "5": [
+      "c4899f8c",
+      "Soles",
+      1
+     ]
+    },
+    "NPC_STELLA": {
+     "3": [
+      "fbe5d5e0",
+      "Stella",
+      1
+     ],
+     "4": [
+      "029cde26",
+      "Oakwood",
+      1
+     ],
+     "5": [
+      "fbe5d5e0",
+      "Stella",
+      1
+     ]
+    },
+    "NPC_SUKOTTONI": {
+     "3": [
+      "6ae9cbd4",
+      "Graham",
+      1
+     ],
+     "4": [
+      "23ccf204",
+      "Scotney",
+      1
+     ],
+     "5": [
+      "23ccf204",
+      "Scotney",
+      1
+     ]
+    },
+    "NPC_SUMITERU": {
+     "3": [
+      "8a959780",
+      "Sumiteru",
+      1
+     ],
+     "4": [
+      "2e4d1519",
+      "Sevail",
+      1
+     ],
+     "5": [
+      "8a959780",
+      "Sumiteru",
+      1
+     ]
+    },
+    "NPC_SURUDWU": {
+     "3": [
+      "8547e9b8",
+      "Gova",
+      1
+     ],
+     "4": [
+      "70791ad1",
+      "Suldu",
+      1
+     ],
+     "5": [
+      "70791ad1",
+      "Suldu",
+      1
+     ]
+    },
+    "NPC_SUSAN_1": {
+     "3": [
+      "aae7fdc6",
+      "Susan",
+      1
+     ],
+     "4": [
+      "2180f52d",
+      "Hasse",
+      1
+     ],
+     "5": [
+      "aae7fdc6",
+      "Susan",
+      1
+     ]
+    },
+    "NPC_SUSAN_2": {
+     "3": [
+      "aae7fdc6",
+      "Susan",
+      1
+     ],
+     "4": [
+      "2180f52d",
+      "Hasse",
+      1
+     ],
+     "5": [
+      "aae7fdc6",
+      "Susan",
+      1
+     ]
+    },
+    "NPC_SUSAN_3": {
+     "3": [
+      "aae7fdc6",
+      "Susan",
+      1
+     ],
+     "4": [
+      "2180f52d",
+      "Hasse",
+      1
+     ],
+     "5": [
+      "aae7fdc6",
+      "Susan",
+      1
+     ]
+    },
+    "NPC_SUSAN_4": {
+     "3": [
+      "aae7fdc6",
+      "Susan",
+      1
+     ],
+     "4": [
+      "2180f52d",
+      "Hasse",
+      1
+     ],
+     "5": [
+      "aae7fdc6",
+      "Susan",
+      1
+     ]
+    },
+    "NPC_SYURA": {
+     "3": [
+      "195dae6d",
+      "Shura",
+      1
+     ],
+     "4": [
+      "6f9d3373",
+      "Insector",
+      1
+     ],
+     "5": [
+      "195dae6d",
+      "Shura",
+      1
+     ]
+    },
+    "NPC_TAKKANO": {
+     "3": [
+      "23623b07",
+      "Tuckerno",
+      1
+     ],
+     "4": [
+      "3377e535",
+      "Marcello",
+      1
+     ],
+     "5": [
+      "23623b07",
+      "Tuckerno",
+      1
+     ]
+    },
+    "NPC_TANA": {
+     "3": [
+      "aa63d5a4",
+      "Mikhail",
+      1
+     ],
+     "4": [
+      "1942bafe",
+      "Tana",
+      1
+     ],
+     "5": [
+      "1942bafe",
+      "Tana",
+      1
+     ]
+    },
+    "NPC_TEODRICH": {
+     "3": [
+      "710e1627",
+      "Theodrich",
+      1
+     ],
+     "4": [
+      "c47e8b5c",
+      "Breitkrotz",
+      1
+     ],
+     "5": [
+      "710e1627",
+      "Theodrich",
+      1
+     ]
+    },
+    "NPC_THERON": {
+     "3": [
+      "e62b158c",
+      "Theron",
+      1
+     ],
+     "4": [
+      "4b660c57",
+      "Sharp",
+      1
+     ],
+     "5": [
+      "e62b158c",
+      "Theron",
+      1
+     ]
+    },
+    "NPC_THINA": {
+     "3": [
+      "618f070b",
+      "Tina",
+      1
+     ],
+     "4": [
+      "565e16b5",
+      "Guyler",
+      1
+     ],
+     "5": [
+      "618f070b",
+      "Tina",
+      1
+     ]
+    },
+    "NPC_THINA_TOUCH": {
+     "3": [
+      "618f070b",
+      "Tina",
+      1
+     ],
+     "4": [
+      "565e16b5",
+      "Guyler",
+      1
+     ],
+     "5": [
+      "618f070b",
+      "Tina",
+      1
+     ]
+    },
+    "NPC_THOMAS": {
+     "3": [
+      "9c5730f4",
+      "Dietrich",
+      1
+     ],
+     "4": [
+      "0005d833",
+      "Gretel",
+      1
+     ],
+     "5": [
+      "9c5730f4",
+      "Dietrich",
+      1
+     ]
+    },
+    "NPC_TINGURU": {
+     "3": [
+      "d00257a9",
+      "Tinguru",
+      1
+     ],
+     "4": [
+      "8db41c68",
+      "Badma",
+      1
+     ],
+     "5": [
+      "d00257a9",
+      "Tinguru",
+      1
+     ]
+    },
+    "NPC_TOBIS": {
+     "3": [
+      "5a30fd10",
+      "Tobis",
+      1
+     ],
+     "4": [
+      "9a3ef38a",
+      "Athenes",
+      1
+     ],
+     "5": [
+      "5a30fd10",
+      "Tobis",
+      1
+     ]
+    },
+    "NPC_TOGUSU": {
+     "3": [
+      "d5d7d470",
+      "Togus",
+      1
+     ],
+     "4": [
+      "d22b86fc",
+      "Gululu",
+      1
+     ],
+     "5": [
+      "d5d7d470",
+      "Togus",
+      1
+     ]
+    },
+    "NPC_TOGUSU_TOUCH": {
+     "3": [
+      "d5d7d470",
+      "Togus",
+      1
+     ],
+     "4": [
+      "d22b86fc",
+      "Gululu",
+      1
+     ],
+     "5": [
+      "d5d7d470",
+      "Togus",
+      1
+     ]
+    },
+    "NPC_TOMU": {
+     "3": [
+      "92659a80",
+      "Tom",
+      1
+     ],
+     "4": [
+      "180b9662",
+      "Bahrain",
+      1
+     ],
+     "5": [
+      "55ebe5f6",
+      "Tom the Architect",
+      1
+     ]
+    },
+    "NPC_TULUI": {
+     "3": [
+      "d76f00f7",
+      "Tului",
+      1
+     ],
+     "4": [
+      "66abc7e1",
+      "Erdenesukh",
+      1
+     ],
+     "5": [
+      "d76f00f7",
+      "Tului",
+      1
+     ]
+    },
+    "NPC_VELUCHE": {
+     "3": [
+      "7bd0b845",
+      "Veluche",
+      1
+     ],
+     "4": [
+      "59fe4cdb",
+      "Laffaferos",
+      1
+     ],
+     "5": [
+      "7bd0b845",
+      "Veluche",
+      1
+     ]
+    },
+    "NPC_VLADIMIR": {
+     "3": [
+      "f4730dce",
+      "Ivanov",
+      1
+     ],
+     "5": [
+      "459dcbba",
+      "Vladimir",
+      1
+     ]
+    },
+    "NPC_VOSUTOMAN": {
+     "3": [
+      "e7150e4d",
+      "Sieghart",
+      1
+     ],
+     "4": [
+      "6a5fccef",
+      "Wostmann",
+      1
+     ],
+     "5": [
+      "6a5fccef",
+      "Wostmann",
+      1
+     ]
+    },
+    "NPC_WALTER": {
+     "3": [
+      "f82abebf",
+      "Walter",
+      1
+     ],
+     "4": [
+      "979d1319",
+      "Chrome",
+      1
+     ],
+     "5": [
+      "f82abebf",
+      "Walter",
+      1
+     ]
+    },
+    "NPC_WHISKER": {
+     "3": [
+      "736a725b",
+      "Whisker",
+      1
+     ],
+     "4": [
+      "6059f41b",
+      "Penezd",
+      1
+     ],
+     "5": [
+      "736a725b",
+      "Whisker",
+      1
+     ]
+    },
+    "NPC_WISEMAN": {
+     "3": [
+      "5c852cbb",
+      "Chai",
+      1
+     ],
+     "4": [
+      "f59f071c",
+      "Wiseman",
+      1
+     ],
+     "5": [
+      "f59f071c",
+      "Wiseman",
+      1
+     ]
+    },
+    "NPC_XOPXOR": {
+     "3": [
+      "471bbb79",
+      "Khor",
+      1
+     ],
+     "4": [
+      "d46543d4",
+      "Khog",
+      1
+     ],
+     "5": [
+      "6d926d03",
+      "Khorkhog",
+      1
+     ]
+    },
+    "NPC_YASS": {
+     "3": [
+      "0234f967",
+      "Yass",
+      1
+     ],
+     "4": [
+      "9db84625",
+      "Penette",
+      1
+     ],
+     "5": [
+      "0234f967",
+      "Yass",
+      1
+     ]
+    },
+    "NPC_YASUTIANO": {
+     "3": [
+      "77e1044f",
+      "Yasciano",
+      1
+     ],
+     "4": [
+      "3377e535",
+      "Marcello",
+      1
+     ],
+     "5": [
+      "77e1044f",
+      "Yasciano",
+      1
+     ]
+    },
+    "NPC_YODAN": {
+     "3": [
+      "2eefe4a2",
+      "Yodan",
+      1
+     ],
+     "4": [
+      "3541db5c",
+      "Sayakite",
+      1
+     ],
+     "5": [
+      "2eefe4a2",
+      "Yodan",
+      1
+     ]
+    },
+    "NPC_ZERUDO": {
+     "3": [
+      "9e29e02c",
+      "Agi",
+      1
+     ],
+     "4": [
+      "15d149c2",
+      "Zeld",
+      1
+     ],
+     "5": [
+      "15d149c2",
+      "Zeld",
+      1
+     ]
+    },
+    "NPC_ZET": {
+     "3": [
+      "d26a1a2b",
+      "Zet",
+      1
+     ],
+     "4": [
+      "48296475",
+      "Highland",
+      1
+     ],
+     "5": [
+      "d26a1a2b",
+      "Zet",
+      1
+     ]
+    },
+    "NPC_ZIRIORA": {
+     "3": [
+      "ee24ab9a",
+      "Gigliola",
+      1
+     ],
+     "4": [
+      "0345c1cc",
+      "Berardino",
+      1
+     ],
+     "5": [
+      "ee24ab9a",
+      "Gigliola",
+      1
+     ]
+    },
+    "NPC_ZIRUBERUTO": {
+     "3": [
+      "d560008d",
+      "Gilberte",
+      1
+     ],
+     "4": [
+      "ac8c03ca",
+      "Vachon",
+      1
+     ],
+     "5": [
+      "d560008d",
+      "Gilberte",
+      1
+     ]
+    },
+    "NPC_ZIRUBERUTO_TOUCH": {
+     "3": [
+      "d560008d",
+      "Gilberte",
+      1
+     ],
+     "4": [
+      "ac8c03ca",
+      "Vachon",
+      1
+     ],
+     "5": [
+      "d560008d",
+      "Gilberte",
+      1
+     ]
+    },
+    "NPC_ZITA": {
+     "3": [
+      "2fcb4281",
+      "Zita",
+      1
+     ],
+     "4": [
+      "ecdfd8be",
+      "Marzano",
+      1
+     ],
+     "5": [
+      "2fcb4281",
+      "Zita",
+      1
+     ]
+    }
+   }
+  }
+ }
+}

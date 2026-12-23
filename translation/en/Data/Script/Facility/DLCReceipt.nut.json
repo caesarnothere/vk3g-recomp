@@ -1,0 +1,10 @@
+{
+ "kind": "script",
+ "why": "Nina hands out the DLC gifts, then says goodbye: the PSN shop behind her (paid goods, the premium lottery) no longer exists",
+ "edits": [
+  [
+   "\tif( Initialize(npc) ){",
+   "\tlocal msg = MsgWindow.Get()\n\tmsg.SetPosChara(npc.GetID())\n\tmsg.Start(\"MES_ITEM_SHOP_DLC\", \"MES_IT_001\")\n\twhile(!msg.Wait());\n\tif( false ){"
+  ]
+ ]
+}

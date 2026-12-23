@@ -1,0 +1,693 @@
+diff --git a/runtime/ui/game_art.h b/runtime/ui/game_art.h
+new file mode 100644
+index 0000000..c2d3fd3
+--- /dev/null
++++ b/runtime/ui/game_art.h
+@@ -0,0 +1,187 @@
++/* (VK3 patch 0007) A game's own art in the overlay, for its hooks' radial menus.
++ *
++ * Its hooks read pictures and a font from the player's own dump (never shipped) and hand them over here:
++ *  - overlay_image_add: an RGBA picture -> an id (1..) at once; the texture is made at the next frame;
++ *  - overlay_font_add: a bitmap font (pages of 8-bit coverage, a glyph table) -> an id; ImGui then bakes its glyphs
++ *    at any size the text asks for (box-filtered down from the source cells: the game's 1-bit glyphs are ~34 px);
++ * both copy what they get and can be called from any thread (the game's). game_art_pump takes them in, on the
++ * overlay's thread, before each frame (render_frame).
++ * The drawing API (ovd_*) draws on the foreground list, only inside game_wheel_draw: a weak callback in a game's
++ * hooks that draws its own wheel (window_wheel_open's items stay the input side). It returns 1 when it drew; 0 lets
++ * the generic wheel draw. Colours are IM_COL32 (0xAABBGGRR). Font 0 is the overlay's own. */
++#pragma once
++#include "imgui.h"
++#include "imgui_internal.h"
++#include <mutex>
++#include <vector>
++#include <algorithm>
++#include <cstring>
++#include <cmath>
++#include <cfloat>
++#include <cstdio>
++
++extern "C" {
++typedef struct { unsigned code; int page, x, y, w, h; float lsb, top, adv; } OverlayGlyph;   /* code: the codepoint; top: the box's top above the baseline */
++int overlay_image_add(const unsigned char *rgba, int w, int h);
++int overlay_font_add(const OverlayGlyph *g, int n, const unsigned char *pages, int npages, int pw, int ph, float cell, float ascent);
++void ovd_rect(float x0, float y0, float x1, float y1, unsigned col, float round, float thick);
++void ovd_rect_v(float x0, float y0, float x1, float y1, unsigned top, unsigned bottom);
++void ovd_rect_h(float x0, float y0, float x1, float y1, unsigned left, unsigned right);
++void ovd_circle(float x, float y, float r, unsigned col, float thick);
++void ovd_arc(float x, float y, float r0, float r1, float a0, float a1, unsigned col);
++void ovd_line(float x0, float y0, float x1, float y1, unsigned col, float thick);
++void ovd_glow(float x0, float y0, float x1, float y1, float round, float spread, unsigned col);
++void ovd_image(int img, float x0, float y0, float x1, float y1, float u0, float v0, float u1, float v1, unsigned tint);
++void ovd_image_round(int img, float x0, float y0, float x1, float y1, float u0, float v0, float u1, float v1, unsigned tint, float round);
++void ovd_text_size(int font, float size, const char *s, float wrap, float *w, float *h);
++void ovd_text(int font, float size, float x, float y, unsigned col, const char *s, float wrap, unsigned outline);
++void ovd_clip(float x0, float y0, float x1, float y1);
++void ovd_unclip(void);
++int game_wheel_draw(const char *title, int n, int sel, float w, float h, float u, float alpha, double t) __attribute__((weak));
++}
++
++namespace game_art {
++struct BmpFont { std::vector<OverlayGlyph> g; std::vector<unsigned char> px; int pw, ph, np; float cell, ascent; };
++struct PendingImg { std::vector<unsigned char> px; int w, h; };
++static std::mutex mx;
++static std::vector<PendingImg> pend_img; static std::vector<ImTextureData *> imgs;   /* id i+1: imgs[i] (null until made) */
++static std::vector<BmpFont *> pend_font; static std::vector<ImFont *> fonts;          /* id i+1: fonts[i] */
++static int n_img, n_font;
++
++static const OverlayGlyph *find(const BmpFont *f, unsigned c) {
++	auto it = std::lower_bound(f->g.begin(), f->g.end(), c, [](const OverlayGlyph &a, unsigned v) { return a.code < v; });
++	return it != f->g.end() && it->code == c ? &*it : nullptr;
++}
++static bool src_init(ImFontAtlas *, ImFontConfig *src) { src->FontLoaderData = src->FontData; return true; }
++static void src_destroy(ImFontAtlas *, ImFontConfig *src) { src->FontLoaderData = nullptr; }
++static bool src_has(ImFontAtlas *, ImFontConfig *src, ImWchar c) { return find((BmpFont *)src->FontLoaderData, c) != nullptr; }
++static bool baked_init(ImFontAtlas *, ImFontConfig *src, ImFontBaked *baked, void *) {
++	const BmpFont *f = (BmpFont *)src->FontLoaderData; const float s = baked->Size / f->cell;
++	if (!src->MergeMode) { baked->Ascent = ImCeil(f->ascent * s); baked->Descent = ImFloor((f->ascent - f->cell) * s); }
++	return true;
++}
++/* a glyph at a size: its source box cut to the rows it inks, area-averaged down (or bilinear up) to the size */
++static bool load_glyph(ImFontAtlas *atlas, ImFontConfig *src, ImFontBaked *baked, void *, ImWchar c, ImFontGlyph *out, float *out_adv) {
++	const BmpFont *f = (BmpFont *)src->FontLoaderData; const OverlayGlyph *g = find(f, c);
++	if (!g) return false;
++	const float sl = baked->Size / f->cell, dens = src->RasterizerDensity * baked->RasterizerDensity, s = sl * dens;
++	if (out_adv) { *out_adv = g->adv * sl; return true; }
++	out->Codepoint = c; out->AdvanceX = g->adv * sl;
++	const unsigned char *pg = &f->px[(size_t)g->page * f->pw * f->ph];
++	int y0 = g->h, y1 = -1;
++	for (int y = 0; y < g->h; y++) for (int x = 0; x < g->w; x++) if (pg[(g->y + y) * f->pw + g->x + x]) { if (y < y0) y0 = y; y1 = y; break; }
++	if (y1 < 0 || g->w <= 0) return true;   /* (a space) */
++	const int sh = y1 - y0 + 1, sw = g->w;
++	const int ow = (int)ImCeil(sw * s) + 1, oh = (int)ImCeil(sh * s) + 1;
++	ImFontAtlasRectId id = ImFontAtlasPackAddRect(atlas, ow, oh);
++	if (id == ImFontAtlasRectId_Invalid) return false;
++	ImTextureRect *r = ImFontAtlasPackGetRect(atlas, id);
++	std::vector<unsigned char> bm((size_t)ow * oh, 0);
++	auto at = [&](int x, int y) -> float { return x < 0 || y < 0 || x >= sw || y >= sh ? 0.0f : pg[(g->y + y0 + y) * f->pw + g->x + x] / 255.0f; };
++	for (int oy = 0; oy < oh; oy++) for (int ox = 0; ox < ow; ox++) {
++		float v = 0;
++		if (s <= 1.0f) {   /* the source area under this pixel, with fractional edges */
++			const float fx0 = ox / s, fx1 = (ox + 1) / s, fy0 = oy / s, fy1 = (oy + 1) / s; float a = 0;
++			for (int y = (int)fy0; y < (int)ImCeil(fy1); y++) { const float wy = ImMin(fy1, (float)y + 1) - ImMax(fy0, (float)y); if (wy <= 0) continue;
++				for (int x = (int)fx0; x < (int)ImCeil(fx1); x++) { const float wx = ImMin(fx1, (float)x + 1) - ImMax(fx0, (float)x); if (wx > 0) v += at(x, y) * wx * wy; } }
++			a = (fx1 - fx0) * (fy1 - fy0); v /= a;
++		} else {
++			const float fx = (ox + 0.5f) / s - 0.5f, fy = (oy + 0.5f) / s - 0.5f; const int ix = (int)floorf(fx), iy = (int)floorf(fy); const float tx = fx - ix, ty = fy - iy;
++			v = (at(ix, iy) * (1 - tx) + at(ix + 1, iy) * tx) * (1 - ty) + (at(ix, iy + 1) * (1 - tx) + at(ix + 1, iy + 1) * tx) * ty;
++		}
++		bm[(size_t)oy * ow + ox] = (unsigned char)ImClamp((int)(v * 255.0f + 0.5f), 0, 255);
++	}
++	out->X0 = g->lsb * sl; out->Y0 = IM_ROUND(baked->Ascent) + (y0 - g->top) * sl;
++	out->X1 = out->X0 + ow / dens; out->Y1 = out->Y0 + oh / dens;
++	out->Visible = true; out->PackId = id;
++	ImFontAtlasBakedSetFontGlyphBitmap(atlas, baked, src, out, r, bm.data(), ImTextureFormat_Alpha8, ow);
++	return true;
++}
++static const ImFontLoader *loader() {
++	static ImFontLoader l; static bool init;
++	if (!init) { l.Name = "bitmap"; l.FontSrcInit = src_init; l.FontSrcDestroy = src_destroy; l.FontSrcContainsGlyph = src_has; l.FontBakedInit = baked_init; l.FontBakedLoadGlyph = load_glyph; init = true; }
++	return &l;
++}
++/* (overlay's thread, its context current, outside a frame) */
++static void pump(void) {
++	std::vector<PendingImg> pi; std::vector<BmpFont *> pf;
++	{ std::lock_guard<std::mutex> l(mx); if (pend_img.empty() && pend_font.empty()) return; pi.swap(pend_img); pf.swap(pend_font); }
++	for (PendingImg &p : pi) {
++		ImTextureData *t = IM_NEW(ImTextureData)();
++		t->Create(ImTextureFormat_RGBA32, p.w, p.h); memcpy(t->Pixels, p.px.data(), p.px.size()); t->UseColors = true;
++		ImGui::RegisterUserTexture(t); imgs.push_back(t);
++	}
++	for (BmpFont *f : pf) {
++		ImFontConfig cfg; cfg.FontData = f; cfg.FontDataSize = 1; cfg.FontDataOwnedByAtlas = false; cfg.FontLoader = loader();
++		cfg.SizePixels = f->cell; snprintf(cfg.Name, sizeof cfg.Name, "game font %d", (int)fonts.size() + 1);
++		fonts.push_back(ImGui::GetIO().Fonts->AddFont(&cfg));
++	}
++}
++static ImFont *font(int id) { return id > 0 && id <= (int)fonts.size() && fonts[id - 1] ? fonts[id - 1] : ImGui::GetFont(); }
++static ImDrawList *dl(void) { return ImGui::GetForegroundDrawList(); }
++}
++
++extern "C" int overlay_image_add(const unsigned char *rgba, int w, int h) {
++	if (!rgba || w <= 0 || h <= 0) return 0;
++	std::lock_guard<std::mutex> l(game_art::mx);
++	game_art::pend_img.push_back({std::vector<unsigned char>(rgba, rgba + (size_t)w * h * 4), w, h});
++	return ++game_art::n_img;
++}
++extern "C" int overlay_font_add(const OverlayGlyph *g, int n, const unsigned char *pages, int npages, int pw, int ph, float cell, float ascent) {
++	if (!g || n <= 0 || !pages || npages <= 0) return 0;
++	game_art::BmpFont *f = new game_art::BmpFont;
++	f->g.assign(g, g + n); std::sort(f->g.begin(), f->g.end(), [](const OverlayGlyph &a, const OverlayGlyph &b) { return a.code < b.code; });
++	f->px.assign(pages, pages + (size_t)npages * pw * ph); f->pw = pw; f->ph = ph; f->np = npages; f->cell = cell; f->ascent = ascent;
++	for (auto &x : f->g) if (x.page < 0 || x.page >= npages || x.x < 0 || x.y < 0 || x.x + x.w > pw || x.y + x.h > ph) x.w = 0;   /* (a box off its page: drawn as a space) */
++	std::lock_guard<std::mutex> l(game_art::mx);
++	game_art::pend_font.push_back(f);
++	return ++game_art::n_font;
++}
++extern "C" void ovd_rect(float x0, float y0, float x1, float y1, unsigned col, float round, float thick) {
++	if (thick > 0) game_art::dl()->AddRect(ImVec2(x0, y0), ImVec2(x1, y1), col, round, 0, thick);
++	else game_art::dl()->AddRectFilled(ImVec2(x0, y0), ImVec2(x1, y1), col, round);
++}
++extern "C" void ovd_rect_v(float x0, float y0, float x1, float y1, unsigned top, unsigned bottom) { game_art::dl()->AddRectFilledMultiColor(ImVec2(x0, y0), ImVec2(x1, y1), top, top, bottom, bottom); }
++extern "C" void ovd_rect_h(float x0, float y0, float x1, float y1, unsigned left, unsigned right) { game_art::dl()->AddRectFilledMultiColor(ImVec2(x0, y0), ImVec2(x1, y1), left, right, right, left); }
++extern "C" void ovd_circle(float x, float y, float r, unsigned col, float thick) {
++	if (thick > 0) game_art::dl()->AddCircle(ImVec2(x, y), r, col, 0, thick); else game_art::dl()->AddCircleFilled(ImVec2(x, y), r, col, 0);
++}
++extern "C" void ovd_arc(float x, float y, float r0, float r1, float a0, float a1, unsigned col) {   /* angles in radians, 0 to the right, clockwise on screen */
++	ImDrawList *d = game_art::dl(); const int seg = ImMax(8, (int)(fabsf(a1 - a0) * r1 / 6.0f));
++	d->PathArcTo(ImVec2(x, y), r1, a0, a1, seg);
++	if (r0 > 0.5f) d->PathArcTo(ImVec2(x, y), r0, a1, a0, ImMax(4, seg / 2)); else d->PathLineTo(ImVec2(x, y));
++	d->PathFillConcave(col);
++}
++extern "C" void ovd_line(float x0, float y0, float x1, float y1, unsigned col, float thick) { game_art::dl()->AddLine(ImVec2(x0, y0), ImVec2(x1, y1), col, thick); }
++extern "C" void ovd_glow(float x0, float y0, float x1, float y1, float round, float spread, unsigned col) {   /* a soft halo: rings fading out */
++	const int steps = 8; const unsigned a = (col >> 24) & 255;
++	for (int i = steps; i >= 1; i--) {
++		const float e = spread * i / steps, k = 1.0f - (float)i / (steps + 1);
++		const unsigned c = (col & 0x00ffffffu) | ((unsigned)(a * k * k / steps * 2.2f) << 24);
++		game_art::dl()->AddRectFilled(ImVec2(x0 - e, y0 - e), ImVec2(x1 + e, y1 + e), c, round + e);
++	}
++}
++extern "C" void ovd_image(int img, float x0, float y0, float x1, float y1, float u0, float v0, float u1, float v1, unsigned tint) {
++	if (img <= 0 || img > (int)game_art::imgs.size()) return;
++	game_art::dl()->AddImage(game_art::imgs[img - 1]->GetTexRef(), ImVec2(x0, y0), ImVec2(x1, y1), ImVec2(u0, v0), ImVec2(u1, v1), tint);
++}
++extern "C" void ovd_image_round(int img, float x0, float y0, float x1, float y1, float u0, float v0, float u1, float v1, unsigned tint, float round) {
++	if (img <= 0 || img > (int)game_art::imgs.size()) return;
++	game_art::dl()->AddImageRounded(game_art::imgs[img - 1]->GetTexRef(), ImVec2(x0, y0), ImVec2(x1, y1), ImVec2(u0, v0), ImVec2(u1, v1), tint, round);
++}
++extern "C" void ovd_text_size(int font, float size, const char *s, float wrap, float *w, float *h) {
++	const ImVec2 v = game_art::font(font)->CalcTextSizeA(size, FLT_MAX, wrap > 0 ? wrap : 0.0f, s ? s : "");
++	if (w) *w = v.x; if (h) *h = v.y;
++}
++extern "C" void ovd_text(int font, float size, float x, float y, unsigned col, const char *s, float wrap, unsigned outline) {
++	if (!s || !*s) return;
++	ImFont *f = game_art::font(font); ImDrawList *d = game_art::dl(); const float w = wrap > 0 ? wrap : 0.0f;
++	if (outline >> 24) {   /* the game's own text: a dark rim all round */
++		const float o = ImMax(1.0f, size / 18.0f);
++		static const float dx[8] = {-1, 1, 0, 0, -0.7f, 0.7f, -0.7f, 0.7f}, dy[8] = {0, 0, -1, 1, -0.7f, -0.7f, 0.7f, 0.7f};
++		for (int i = 0; i < 8; i++) d->AddText(f, size, ImVec2(x + dx[i] * o, y + dy[i] * o), outline, s, nullptr, w);
++	}
++	d->AddText(f, size, ImVec2(x, y), col, s, nullptr, w);
++}
++extern "C" void ovd_clip(float x0, float y0, float x1, float y1) { game_art::dl()->PushClipRect(ImVec2(x0, y0), ImVec2(x1, y1), true); }
++extern "C" void ovd_unclip(void) { game_art::dl()->PopClipRect(); }
+diff --git a/runtime/ui/overlay.cpp b/runtime/ui/overlay.cpp
+index 8219266..3fe73a9 100644
+--- a/runtime/ui/overlay.cpp
++++ b/runtime/ui/overlay.cpp
+@@ -114,6 +114,7 @@ int metrics_osd_lines(char (*out)[40], int max);   /* the F1 overlay's text, dra
+ int metrics_frame_times(float *ms, int max);       /* the full level's frame-time graph: recent game-frame durations, oldest first */
+ }
+ #include "metrics.h"   /* (MetricsSnapshot: the full level's HUD) */
++#include "game_art.h"   /* (VK3 patch 0007) a game's own pictures and font, and the drawing its hooks' wheels use */
+ #include "game_lang.h"   /* (GAME-LANG) the Game page's language row */
+ extern "C" {
+ const char *window_present_mode(void);   /* window.c: vsync, mailbox or immediate */
+@@ -208,7 +209,7 @@ static float g_ui_scale = 1.0f; /* the scale in effect (ui_scale.h) */
+ /* written by the window thread, read by the game thread (display.c's pause, window.c's audio): atomic,
+  * like every other flag that crosses those threads (rscale_req, osd_level_v). g_paused: Game > Pause
+  * in the menu bar -- the game held (display.c, as for the menu) with nothing but a banner on screen */
+-static std::atomic<bool> g_open, g_want_quit, g_want_capture, g_paused;
++static std::atomic<bool> g_open, g_want_quit, g_want_capture, g_paused, g_wheel;   /* (g_wheel: a game's radial menu, VK3 patch 0007) */
+ static std::atomic<bool> g_intro;                 /* the touch card is up (the game paused under it) */
+ static void intro_end(void); static void build_intro(void);
+ static std::atomic<bool> g_prep_card;             /* the shader prep card is up (in the menu's open state: the game paused, input to the card) */
+@@ -266,7 +267,7 @@ int overlay_is_open(void) { return g_ctx && g_open; }
+ /* every pause goes through here: display.c freezes the game's clock for exactly the time the menu is up
+  * or Game > Pause is on, whichever lasts longer (overlay_game_paused is what display.c and window.c's
+  * audio actually poll) */
+-static void apply_pause(void) { display_set_paused(g_open || g_paused); }
++static void apply_pause(void) { display_set_paused(g_open || g_paused || g_wheel); }
+ void overlay_open(void) { if (g_ctx) { intro_end(); g_open = true; apply_pause(); } }   /* (F10 over the touch card: it's skipped) */
+ static void intro_end(void) {   /* the touch card, done or skipped: never again */
+ 	if (!g_intro) return;
+@@ -284,7 +285,22 @@ void overlay_close(void) {   /* closing the menu resumes: a Game > Pause doesn't
+ }
+ void overlay_toggle(void) { if (g_open) overlay_close(); else overlay_open(); }
+ void overlay_set_paused(int on) { if (g_ctx) { g_paused = on != 0; apply_pause(); } }
+-int overlay_game_paused(void) { return g_ctx && (g_open || g_paused); }
++int overlay_game_paused(void) { return g_ctx && (g_open || g_paused || g_wheel); }
++/* (VK3 patch 0007) a game's radial menu: the items under a lock (set from the game's thread or the window's, drawn on the
++ * render thread); the pause while it is up */
++static std::mutex g_wheel_mx; static OverlayWheelItem g_wheel_it[12]; static int g_wheel_n; static char g_wheel_title[64];
++static std::atomic<int> g_wheel_s{-1}; static double g_wheel_t0;
++void overlay_wheel_set(const char *title, const OverlayWheelItem *items, int n) {
++	if (n < 0) n = 0; if (n > 12) n = 12;
++	{	std::lock_guard<std::mutex> l(g_wheel_mx);
++		for (int i = 0; i < n; i++) g_wheel_it[i] = items[i];
++		snprintf(g_wheel_title, sizeof g_wheel_title, "%s", title ? title : "");
++		g_wheel_n = n; g_wheel_t0 = 0;
++	}
++	g_wheel_s = -1; g_wheel = n > 0;
++	if (g_ctx) apply_pause();
++}
++void overlay_wheel_sel(int sel) { g_wheel_s = sel; }
+ int overlay_wants_quit(void) { return g_want_quit.exchange(false); }
+ int overlay_quit_confirm(void) {   /* (window.c, on a request to close the window) 1: the card is up now; 0: it already was, or can't be: quit */
+ 	if (!g_ctx || !g_has_window || g_quit_card) return 0;
+@@ -304,10 +320,42 @@ static int g_rebind = -1;   /* the Controls page's Rebind: the next key pressed
+ static bool g_speed_rebind;   /* (VK3 patch 0005) the Game page's fast-forward key: the next key pressed becomes it (Escape cancels) */
+ extern "C" { void window_speed_apply(void); int window_speed_on(void); }
+ static int g_pad_rebind = -1;   /* (U11) the Controller buttons' Change: the next pad button goes to this action */
++/* (VK3 patch 0007) a game's own keyboard+mouse actions (its hooks.c: what game_kbm_input presses), when it has them: the
++ * Controls page lists them ("Game keys"), Change takes the next key, mouse button or wheel notch into the action's setting
++ * (a key by its scancode name, "Mouse Left" / "Mouse Right" / "Mouse Middle", "Wheel Up" / "Wheel Down"; Delete: "none";
++ * Escape cancels), then game_kbm_reload re-reads them; on/off options beside them */
++extern "C" { int game_kbm_action_count(void) __attribute__((weak)); const char *game_kbm_action_label(int) __attribute__((weak));
++             const char *game_kbm_action_group(int) __attribute__((weak)); const char *game_kbm_action_setting(int) __attribute__((weak));
++             const char *game_kbm_action_default(int) __attribute__((weak)); void game_kbm_reload(void) __attribute__((weak));
++             int game_kbm_option_count(void) __attribute__((weak)); const char *game_kbm_option_label(int) __attribute__((weak));
++             const char *game_kbm_option_setting(int) __attribute__((weak)); }
++static int g_game_rebind = -1;   /* the action being captured */
++static bool g_game_rebind_armed;   /* (a mouse button binds only once the click on Change is let go) */
++static void game_bind_set(const char *name) {
++	if (g_game_rebind < 0) return;
++	settings_set_str(game_kbm_action_setting(g_game_rebind), name); settings_save(); g_game_rebind = -1;
++	if (game_kbm_reload) game_kbm_reload();
++}
+ int overlay_pad_capturing(void) { return g_pad_rebind >= 0; }   /* (PAD-MAP: window.c leaves the PS button's press to the capture) */
+ void overlay_process_event(const SDL_Event *event) {
+ 	if (!g_ctx || !g_has_window) return;
+ 	if (g_rebind >= 0 && event->type == SDL_EVENT_KEY_DOWN && !event->key.repeat) { window_kb_bind(g_rebind, event->key.key); g_rebind = -1; return; }
++	if (g_game_rebind >= 0) {   /* (VK3 patch 0007) a game action's capture */
++		if (event->type == SDL_EVENT_KEY_DOWN && !event->key.repeat) {
++			if (event->key.key == SDLK_ESCAPE || event->key.key == SDLK_F10) g_game_rebind = -1;
++			else if (event->key.key == SDLK_DELETE) game_bind_set("none");
++			else game_bind_set(SDL_GetScancodeName(event->key.scancode));
++			return;
++		}
++		if (event->type == SDL_EVENT_MOUSE_BUTTON_UP) { g_game_rebind_armed = true; return; }
++		if (event->type == SDL_EVENT_MOUSE_BUTTON_DOWN && g_game_rebind_armed) {
++			const int b = event->button.button;
++			const char *n = b == SDL_BUTTON_LEFT ? "Mouse Left" : b == SDL_BUTTON_RIGHT ? "Mouse Right" : b == SDL_BUTTON_MIDDLE ? "Mouse Middle" : nullptr;
++			if (n) game_bind_set(n);
++			return;
++		}
++		if (event->type == SDL_EVENT_MOUSE_WHEEL && event->wheel.y != 0) { game_bind_set(event->wheel.y > 0 ? "Wheel Up" : "Wheel Down"); return; }
++	}
+ 	if (g_speed_rebind && event->type == SDL_EVENT_KEY_DOWN && !event->key.repeat) {
+ 		g_speed_rebind = false;
+ 		if (event->key.key != SDLK_ESCAPE && event->key.key != SDLK_F10) { settings_set_str("speed_key", SDL_GetKeyName(event->key.key)); settings_save(); }
+@@ -774,6 +822,41 @@ static void page_controls(void) {
+ 		}
+ 		ui::rows_end();
+ 	}
++	if (game_kbm_action_count && game_kbm_action_count() > 0) {   /* (VK3 patch 0007) the game's own keyboard+mouse actions */
++		section_label("Game keys (keyboard and mouse)");
++		ImGui::PushStyleColor(ImGuiCol_Text, ui::muted);
++		ImGui::TextWrapped("%s", "What the keys and the mouse do in this game. Change, then press a key, click a mouse button or turn the wheel; Delete clears it, Escape cancels. The same key may do one thing in play and another in menus.");
++		ImGui::PopStyleColor();
++		if (ImGui::BeginTable("gamebinds", 3, ImGuiTableFlags_BordersInnerH | ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingStretchProp)) {
++			ImGui::TableSetupColumn("Action"); ImGui::TableSetupColumn(ui_tr("ctrl.key")); ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed);
++			ImGui::PushStyleColor(ImGuiCol_Text, ui::muted); ImGui::TableHeadersRow(); ImGui::PopStyleColor();
++			for (int i = 0, n = game_kbm_action_count(); i < n; i++) {
++				if (!i || strcmp(game_kbm_action_group(i), game_kbm_action_group(i - 1))) {
++					ImGui::TableNextRow(); ImGui::TableNextColumn(); ImGui::TextColored(ui::accent, "%s", game_kbm_action_group(i));
++				}
++				ImGui::TableNextRow();
++				ImGui::TableNextColumn(); ImGui::AlignTextToFramePadding(); ImGui::TextUnformatted(game_kbm_action_label(i));
++				ImGui::TableNextColumn(); ImGui::AlignTextToFramePadding();
++				char kn[48]; settings_str(game_kbm_action_setting(i), game_kbm_action_default(i), kn, sizeof kn);
++				if (g_game_rebind == i) ImGui::TextColored(ui::accent, "%s", "Press a key, click or turn the wheel...");
++				else ui::chip(*kn && strcmp(kn, "none") ? kn : ui_tr("ctrl.none"), ui::text);
++				ImGui::TableNextColumn(); ImGui::PushID(2000 + i);
++				if (ImGui::Button(ui_tr("ctrl.change"))) { g_game_rebind = i; g_game_rebind_armed = !ImGui::IsAnyMouseDown(); g_rebind = -1; g_speed_rebind = false; }
++				ImGui::PopID();
++			}
++			ImGui::EndTable();
++		}
++		if (game_kbm_option_count) for (int i = 0, n = game_kbm_option_count(); i < n; i++) {
++			bool on = settings_int(game_kbm_option_setting(i), 0) != 0;
++			ImGui::PushID(3000 + i);
++			if (ui::toggle("opt", &on)) { settings_set_int(game_kbm_option_setting(i), on ? 1 : 0); settings_save(); }
++			ImGui::PopID(); ImGui::SameLine(); ImGui::AlignTextToFramePadding(); ImGui::TextUnformatted(game_kbm_option_label(i));
++		}
++		if (ImGui::Button("Reset game keys")) {
++			for (int i = 0, n = game_kbm_action_count(); i < n; i++) settings_set_str(game_kbm_action_setting(i), game_kbm_action_default(i));
++			settings_save(); g_game_rebind = -1; if (game_kbm_reload) game_kbm_reload();
++		}
++	}
+ 	section_label(ui_tr("ctrl.keys"));
+ 	if (ImGui::BeginTable("kbbinds", 3, ImGuiTableFlags_BordersInnerH | ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingStretchProp)) {
+ 		ImGui::TableSetupColumn(ui_tr("ctrl.vita_button")); ImGui::TableSetupColumn(ui_tr("ctrl.key")); ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed);
+@@ -1028,7 +1111,7 @@ static void build_ui(void) {
+ 	}
+ 	ui::nav_keep_visible();   /* (UI-03) */
+ 	ImGui::EndChild();
+-	if (!busy_before && !g_modal_open && g_rebind < 0 && !g_speed_rebind && g_pad_rebind < 0 && menu_back(page_win, menu_win, tab_now)) overlay_close();   /* (UI-03) */
++	if (!busy_before && !g_modal_open && g_rebind < 0 && !g_speed_rebind && g_pad_rebind < 0 && g_game_rebind < 0 && menu_back(page_win, menu_win, tab_now)) overlay_close();   /* (UI-03) */
+ 	tabs_had_focus = menu_tab_focused(tab_ids, TAB_N);
+ 	/* the foot */
+ 	ImGui::Dummy(ImVec2(0, em * 0.15f));
+@@ -1061,7 +1144,7 @@ static void build_ui(void) {
+ 	ImGui::PushStyleColor(ImGuiCol_Text, ui::error);
+ 	if (ImGui::Button(quit)) g_want_quit = true;
+ 	ImGui::PopStyleColor();
+-	busy_before = ImGui::IsAnyItemActive() || ImGui::IsPopupOpen(nullptr, ImGuiPopupFlags_AnyPopupId) || g_modal_open || g_rebind >= 0 || g_speed_rebind || g_pad_rebind >= 0;
++	busy_before = ImGui::IsAnyItemActive() || ImGui::IsPopupOpen(nullptr, ImGuiPopupFlags_AnyPopupId) || g_modal_open || g_rebind >= 0 || g_speed_rebind || g_pad_rebind >= 0 || g_game_rebind >= 0;
+ 	g_value_edit = ui::editing();
+ 	ImGui::End();
+ }
+@@ -1326,6 +1409,54 @@ static void build_toasts(float w, float hgt, double t) {
+ 	}
+ }
+ /* Game > Pause (not the menu): the picture stays, with this over it */
++/* (VK3 patch 0007) the radial menu: a ring of n sectors around the centre, the pointed one lit, each with its key, its
++ * name, a line and up to two bars; the title in the middle; the picture dimmed behind. Sized from the window's height */
++static void build_wheel(float w, float hgt, double t) {
++	OverlayWheelItem it[12]; int n; char title[64];
++	{ std::lock_guard<std::mutex> l(g_wheel_mx); n = g_wheel_n; for (int i = 0; i < n; i++) it[i] = g_wheel_it[i]; memcpy(title, g_wheel_title, sizeof title); if (n && !g_wheel_t0) g_wheel_t0 = t; }
++	if (n <= 0) return;
++	const int sel = g_wheel_s;
++	const float a = fminf(1.0f, (float)(t - g_wheel_t0) / 0.08f);   /* a quick fade in */
++	ImDrawList *dl = ImGui::GetForegroundDrawList(); ImFont *font = ImGui::GetFont();
++	if (game_wheel_draw && game_wheel_draw(title, n, sel, w, hgt, hgt / 544.0f, a, t - g_wheel_t0)) return;   /* the game draws its own (game_art.h) */
++	const float u = hgt / 544.0f, R = 205 * u, r0 = 78 * u, fs = 15 * u, fk = 13 * u;
++	const ImVec2 c(w * 0.5f, hgt * 0.5f);
++	auto A = [&](int al) { return (int)(al * a); };
++	dl->AddRectFilled(ImVec2(0, 0), ImVec2(w, hgt), IM_COL32(4, 6, 10, A(120)));
++	const float step = 2 * (float)3.14159265358979 / n, gap = 0.012f * 2 * (float)3.14159265358979;
++	for (int i = 0; i < n; i++) {
++		const float mid = -(float)3.14159265358979 / 2 + i * step, a0 = mid - step / 2 + gap / 2, a1 = mid + step / 2 - gap / 2;
++		const bool on = i == sel;
++		const ImU32 col = on ? IM_COL32(232, 168, 64, A(235)) : it[i].dim ? IM_COL32(28, 30, 36, A(200)) : IM_COL32(22, 26, 34, A(225));
++		const float ro = on ? R + 8 * u : R;   /* the sector as one shape (quads side by side showed their anti-aliased seams) */
++		dl->PathArcTo(c, ro, a0, a1, 32); dl->PathArcTo(c, r0, a1, a0, 16); dl->PathFillConcave(col);
++		const float rm = (r0 + ro) * 0.5f; ImVec2 p(c.x + cosf(mid) * rm, c.y + sinf(mid) * rm);
++		const ImU32 tc = on ? IM_COL32(20, 16, 8, A(255)) : it[i].dim ? IM_COL32(120, 124, 132, A(255)) : IM_COL32(236, 238, 244, A(255));
++		const ImU32 sc = on ? IM_COL32(52, 40, 20, A(255)) : IM_COL32(160, 168, 182, A(255));
++		const float wl = R - r0 - 14 * u;   /* the room a label has, across */
++		float y = p.y - (it[i].key[0] ? fk * 0.5f : 0) - fs * 0.5f - (it[i].sub[0] ? fk * 0.5f : 0) - (it[i].bar[0] >= 0 ? 4 * u : 0);
++		if (it[i].key[0]) {   /* the key: a small cap */
++			const ImVec2 ks = font->CalcTextSizeA(fk, FLT_MAX, 0.0f, it[i].key); const float px = 4 * u;
++			const ImVec2 k0(p.x - ks.x * 0.5f - px, y), k1(p.x + ks.x * 0.5f + px, y + ks.y);
++			dl->AddRectFilled(k0, k1, on ? IM_COL32(20, 16, 8, A(90)) : IM_COL32(255, 255, 255, A(30)), 3 * u);
++			dl->AddText(font, fk, ImVec2(p.x - ks.x * 0.5f, y), tc, it[i].key); y += ks.y + 2 * u;
++		}
++		{	const ImVec2 ls = font->CalcTextSizeA(fs, wl, wl, it[i].label);
++			dl->AddText(font, fs, ImVec2(p.x - fminf(ls.x, wl) * 0.5f, y), tc, it[i].label, nullptr, wl); y += ls.y; }
++		if (it[i].sub[0]) { const ImVec2 ss = font->CalcTextSizeA(fk, FLT_MAX, 0.0f, it[i].sub); dl->AddText(font, fk, ImVec2(p.x - ss.x * 0.5f, y), sc, it[i].sub); y += ss.y; }
++		for (int b = 0; b < 2; b++) if (it[i].bar[b] >= 0) {   /* HP green, SP blue */
++			const float bw = 70 * u, bh = 4 * u, f = fminf(1.0f, it[i].bar[b]); y += 2 * u;
++			dl->AddRectFilled(ImVec2(p.x - bw / 2, y), ImVec2(p.x + bw / 2, y + bh), IM_COL32(0, 0, 0, A(160)), 2 * u);
++			dl->AddRectFilled(ImVec2(p.x - bw / 2, y), ImVec2(p.x - bw / 2 + bw * f, y + bh), b ? IM_COL32(80, 150, 245, A(255)) : IM_COL32(90, 210, 110, A(255)), 2 * u);
++			y += bh;
++		}
++	}
++	dl->AddCircleFilled(c, r0 - 6 * u, IM_COL32(10, 12, 18, A(230)), 48);
++	const char *mid_t = sel >= 0 && sel < n ? it[sel].label : title;
++	const ImVec2 ts = font->CalcTextSizeA(fs, 2 * r0 - 24 * u, 2 * r0 - 24 * u, mid_t);
++	dl->AddText(font, fs, ImVec2(c.x - ts.x * 0.5f, c.y - ts.y * 0.5f), IM_COL32(236, 238, 244, A(255)), mid_t, nullptr, 2 * r0 - 24 * u);
++	if (sel >= 0) { const ImVec2 hs = font->CalcTextSizeA(fk, FLT_MAX, 0.0f, title); dl->AddText(font, fk, ImVec2(c.x - hs.x * 0.5f, c.y - ts.y * 0.5f - hs.y - 2 * u), IM_COL32(160, 168, 182, A(255)), title); }
++}
+ static void build_pause_banner(float w, float hgt) {
+ 	ImFont *font = ImGui::GetFont(); const float fs = ImGui::GetFontSize() * 2.0f;
+ 	const char *const l1 = ui_tr("bar.paused"), *const l2 = ui_tr("bar.paused_hint");
+@@ -1676,6 +1807,7 @@ static void build_closed(void) {
+ 	if (g_has_window) savedlg_ui_build(w, hgt);
+ 	if (g_has_window) imedlg_ui_build(w, hgt);   /* (HLE-LIB-05) */
+ 	if (g_paused && !g_intro) build_pause_banner(w, hgt);
++	if (g_wheel && !g_open) build_wheel(w, hgt, t);   /* (VK3 patch 0007) */
+ 	toasts_take(t);
+ 	if (g_ntoasts) build_toasts(w, hgt, t);
+ }
+@@ -1694,6 +1826,7 @@ static void render_frame(SDL_GPUCommandBuffer *cmd, SDL_GPUTexture *target, uint
+ 	 * it's closed a game's keys and pad are the game's (window.c forwards only mouse events then) */
+ 	io.ConfigFlags &= ~(ImGuiConfigFlags_NavEnableKeyboard | ImGuiConfigFlags_NavEnableGamepad);
+ 	if (g_open) io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard | ImGuiConfigFlags_NavEnableGamepad;
++	game_art::pump();   /* (VK3 patch 0007) pictures and fonts a game's hooks handed over since the last frame */
+ 	ImGui_ImplSDLGPU3_NewFrame();
+ 	if (have_window) {
+ 		ImGui_ImplSDL3_NewFrame();
+@@ -2127,6 +2260,12 @@ void overlay_render_forced(SDL_GPUDevice *device, SDL_GPUTexture *target, uint32
+ 		g_force_osb = false; savedlg_demo(SAVEDLG_NONE); return;
+ 	}
+ 	if (!strcmp(ui, "quit")) { for (int i = 0; i < 3; i++) forced_frame(device, target, w, h, i == 2, build_quit); return; }   /* (the quit card) */
++	if (!strncmp(ui, "wheel", 5)) {   /* (VK3 patch 0007) a game's radial menu as it is up now; "wheel:<n>": item n pointed at */
++		if (ui[5] == ':') g_wheel_s = atoi(ui + 6);
++		g_wheel_t0 = -1e9;   /* (no fade in) */
++		for (int i = 0; i < 3; i++) forced_frame(device, target, w, h, i == 2, [] { ImGuiIO &io = ImGui::GetIO(); build_wheel(io.DisplaySize.x, io.DisplaySize.y, ImGui::GetTime()); });
++		return;
++	}
+ 	if (!strcmp(ui, "layout")) { for (int i = 0; i < 3; i++) forced_frame(device, target, w, h, i == 2, build_layout); return; }   /* (the layout card: RECOMP_GAME_NAME names the game) */
+ 	if (!strcmp(ui, "prep")) { g_prep_demo[0] = 1240; g_prep_demo[1] = 5837; g_prep_demo[2] = 372; for (int i = 0; i < 3; i++) forced_frame(device, target, w, h, i == 2, build_prep); g_prep_demo[0] = -1; return; }   /* (the shader prep card, example numbers) */
+ 	if (!strncmp(ui, "intro", 5)) {   /* "intro", "intro:pad", "intro:touch": the touch card with that device highlighted; "@<seconds>" after it, that moment of its loop */
+diff --git a/runtime/ui/overlay.h b/runtime/ui/overlay.h
+index 0cfbb98..a906471 100644
+--- a/runtime/ui/overlay.h
++++ b/runtime/ui/overlay.h
+@@ -64,6 +64,12 @@ void overlay_toggle(void);
+  * full menu (Resume, Escape, F10) clears this pause too. */
+ void overlay_set_paused(int on);
+ int overlay_game_paused(void);
++/* (VK3 patch 0007) a game's radial menu (its hooks' keyboard+mouse layer, through window.c's window_wheel_open): n items
++ * clockwise from the top, drawn over the paused game; n 0 hides it and resumes. Any thread. sel: the item the mouse or
++ * the keys point at (-1: none). An item: its name, a line under it, its key, two bars (0..1; < 0: none), dimmed */
++typedef struct { char label[64]; char sub[48]; char key[16]; float bar[2]; int dim; int hotkey; } OverlayWheelItem;
++void overlay_wheel_set(const char *title, const OverlayWheelItem *items, int n);
++void overlay_wheel_sel(int sel);
+ 
+ /* the menu bar (overlay.cpp's own header comment): drawn by overlay_marks while the full menu is closed,
+  * from the mouse events window.c forwards to overlay_process_event at all times. overlay_mouse_captured:
+diff --git a/runtime/ui/window.c b/runtime/ui/window.c
+index bc9ccef..5a41f60 100644
+--- a/runtime/ui/window.c
++++ b/runtime/ui/window.c
+@@ -143,6 +143,158 @@ static int mouse_dx_q8, mouse_dy_q8;       /* motion since a raw-look hook last
+ static int look_dx_q8, look_dy_q8;         /* the same motion, for the right-stick stand-in (this thread) */
+ static volatile uint64_t raw_taken_us;     /* when a raw-look hook last took the motion */
+ static int kbm_lmb, kbm_rmb;               /* captured mouse buttons held (R, L) */
++/* (VK3 patch 0007) a game's own keyboard+mouse layer: game_kbm_input in its hooks.c. With keyboard+mouse in use it
++ * decides what the keys, the mouse buttons and the wheel press, by the game's own state (in play, in a menu...), on
++ * the game thread as the game reads its controls (window_input); the bound keys' buttons and the captured mouse
++ * buttons then press nothing themselves. The left stick's keys (W A S D) and the look stay the runtime's. */
++static int kbm_mmb;                        /* the captured middle button held */
++static int kbm_wheel;                      /* captured wheel notches since the layer last took them (+ away from the player; atomics) */
++typedef struct { const bool *keys; int nkeys; uint32_t mouse; int wheel; int captured; int blocked; } WindowKbmRaw;   /* mouse: 1 left, 2 right, 4 middle (captured only) */
++extern int game_kbm_input(const WindowKbmRaw *raw, uint32_t *b, uint8_t s[4]) __attribute__((weak));
++static int kbm_force(void) { static int f = -1; if (f < 0) { const char *e = getenv("RECOMP_KBM_FORCE"); f = e && *e == '1'; } return f; }   /* test runs: the layer on with no keyboard */
++static int kbm_layer(void) { return game_kbm_input && (kbm_on || kbm_force()); }
++int window_scancode(const char *name) { return (int)SDL_GetScancodeFromName(name); }   /* for a layer's settings: a key name -> its SDL scancode (0: none) */
++/* (VK3 patch 0007) a game's radial menu: its layer opens it (window_wheel_open, on the game's thread, the game then
++ * paused under it); here, on the window's, the mouse's motion or the direction keys point at an item, and letting the
++ * held key go (or a left click, Enter, Space, the item's own key) picks it, Escape or a right click backs out. The
++ * layer takes the answer when the game runs again (window_wheel_take). RECOMP_WHEEL_TEST="ms:item": a test run picks
++ * that item by itself after that long */
++static volatile int wheel_on;
++static int wheel_n, wheel_hold, wheel_sel, wheel_hot[12], wheel_layout; static float wheel_vx, wheel_vy, wheel_ang[12]; static uint64_t wheel_t0;
++/* the layouts: 0 a ring from the top, clockwise; 1 two rows -- the first half across the top half of the ring, left to
++ * right, the second across the bottom half, left to right (the way the keys 1 2 3 4 / 5 6 7 8 read); the arrows and W A S D
++ * then step: left / right along a row, up / down to the other row. The mouse points either way, its wheel steps through. */
++static volatile int wheel_result = -3;   /* -2 up, -1 backed out, n the item, -3 nothing to take */
++static uint64_t now_us(void);
++static void wheel_point(float x, float y) {
++	const float l = sqrtf(x * x + y * y); if (l < 1e-3f) return;
++	float a = atan2f(x, -y); if (a < 0) a += 2 * (float)M_PI;   /* 0 at the top, clockwise */
++	int s = 0; float best = 1e9f;
++	for (int i = 0; i < wheel_n; i++) { float d = fabsf(a - wheel_ang[i]); if (d > (float)M_PI) d = 2 * (float)M_PI - d; if (d < best) { best = d; s = i; } }
++	if (s != wheel_sel) { wheel_sel = s; overlay_wheel_sel(s); }
++}
++static void wheel_finish(int r) {
++	if (!wheel_on) return;
++	wheel_on = 0; overlay_wheel_set(NULL, NULL, 0);
++	__atomic_store_n(&wheel_result, r, __ATOMIC_RELEASE);
++	fprintf(stderr, "    wheel: %s %d\n", r >= 0 ? "picked" : "backed out", r);
++}
++int window_wheel_open2(const char *title, const OverlayWheelItem *items, int n, int hold_scancode, int layout) {
++	if (wheel_on || n <= 0 || n > 12) return 0;
++	wheel_layout = layout == 1 && n % 2 == 0 ? 1 : 0;
++	for (int i = 0; i < n; i++) {   /* each item's direction, 0 at the top, clockwise */
++		const float k = (float)(n / 2), pi = (float)M_PI;
++		wheel_ang[i] = !wheel_layout ? i * 2 * pi / n : i < n / 2 ? -pi / 2 + pi * (i + 0.5f) / k : 3 * pi / 2 - pi * (i - n / 2 + 0.5f) / k;
++		if (wheel_ang[i] < 0) wheel_ang[i] += 2 * pi;
++	}
++	wheel_n = n; wheel_hold = hold_scancode; wheel_sel = -1; wheel_vx = wheel_vy = 0; wheel_t0 = now_us();
++	for (int i = 0; i < n; i++) wheel_hot[i] = items[i].hotkey;
++	__atomic_store_n(&wheel_result, -2, __ATOMIC_RELEASE);
++	overlay_wheel_set(title, items, n);
++	__atomic_store_n(&wheel_on, 1, __ATOMIC_RELEASE);
++	fprintf(stderr, "    wheel: up, %d items (%s)%s\n", n, title, wheel_layout ? ", two rows" : "");
++	return 1;
++}
++int window_wheel_open(const char *title, const OverlayWheelItem *items, int n, int hold_scancode) { return window_wheel_open2(title, items, n, hold_scancode, 0); }
++static void wheel_tick(void);
++int window_wheel_take(void) {   /* -2: still up; -3: nothing; else the answer, once */
++	if (!win) wheel_tick();   /* (headless: no window loop -- a test run's RECOMP_WHEEL_TEST answers from here) */
++	const int r = __atomic_load_n(&wheel_result, __ATOMIC_ACQUIRE);
++	if (r >= -1) __atomic_store_n(&wheel_result, -3, __ATOMIC_RELEASE);
++	return r;
++}
++static int wheel_event(const SDL_Event *e) {   /* 1: the wheel's, the game never sees it */
++	switch (e->type) {
++	case SDL_EVENT_MOUSE_MOTION: {
++		wheel_vx += e->motion.xrel; wheel_vy += e->motion.yrel;
++		const float l = sqrtf(wheel_vx * wheel_vx + wheel_vy * wheel_vy), cap = 120;
++		if (l > cap) { wheel_vx *= cap / l; wheel_vy *= cap / l; }
++		if (l > 18) wheel_point(wheel_vx, wheel_vy);
++		return 1;
++	}
++	case SDL_EVENT_MOUSE_BUTTON_DOWN:
++		if (e->button.button == SDL_BUTTON_LEFT) wheel_finish(wheel_sel);
++		else if (e->button.button == SDL_BUTTON_RIGHT) wheel_finish(-1);
++		return 1;
++	case SDL_EVENT_MOUSE_WHEEL: {   /* steps around the ring: down clockwise, up back (two rows: ... 3, 4, 8, 7 ..., not 4 -> 5 across) */
++		const float y = e->wheel.y * (e->wheel.direction == SDL_MOUSEWHEEL_FLIPPED ? -1.0f : 1.0f), pi2 = 2 * (float)M_PI;
++		if (y != 0) {
++			int s = 0;
++			if (wheel_sel >= 0) {
++				float best = 1e9f;
++				for (int i = 0; i < wheel_n; i++) {
++					if (i == wheel_sel) continue;
++					float d = y < 0 ? wheel_ang[i] - wheel_ang[wheel_sel] : wheel_ang[wheel_sel] - wheel_ang[i];
++					while (d <= 0) d += pi2;
++					if (d < best) { best = d; s = i; }
++				}
++			}
++			wheel_sel = s; overlay_wheel_sel(s);
++		}
++		return 1;
++	}
++	case SDL_EVENT_KEY_DOWN: {
++		const int sc = e->key.scancode;
++		if (sc == SDL_SCANCODE_F10) { wheel_finish(-1); return 0; }
++		if (e->key.repeat) return 1;
++		if (sc == SDL_SCANCODE_ESCAPE) { wheel_finish(-1); return 1; }
++		if (sc == SDL_SCANCODE_RETURN || sc == SDL_SCANCODE_SPACE) { wheel_finish(wheel_sel); return 1; }
++		for (int i = 0; i < wheel_n; i++) if (wheel_hot[i] && wheel_hot[i] == sc) { wheel_sel = i; overlay_wheel_sel(i); wheel_finish(i); return 1; }
++		if (wheel_layout == 1) {   /* two rows: step */
++			const int h = wheel_n / 2, row = wheel_sel < 0 ? 0 : wheel_sel / h, col = wheel_sel < 0 ? 0 : wheel_sel % h; int s = -1;
++			if (sc == SDL_SCANCODE_A || sc == SDL_SCANCODE_LEFT) s = wheel_sel < 0 ? 0 : row * h + (col > 0 ? col - 1 : 0);
++			else if (sc == SDL_SCANCODE_D || sc == SDL_SCANCODE_RIGHT) s = wheel_sel < 0 ? 0 : row * h + (col < h - 1 ? col + 1 : h - 1);
++			else if (sc == SDL_SCANCODE_W || sc == SDL_SCANCODE_UP) s = col;
++			else if (sc == SDL_SCANCODE_S || sc == SDL_SCANCODE_DOWN) s = h + col;
++			if (s >= 0 && s != wheel_sel) { wheel_sel = s; overlay_wheel_sel(s); }
++		}
++		return 1;
++	}
++	case SDL_EVENT_KEY_UP:
++		if (e->key.scancode == wheel_hold) wheel_finish(wheel_sel);
++		return 0;   /* (a release goes on: what it held lets go) */
++	default: return 0;
++	}
++}
++static void wheel_tick(void) {   /* each pass of the window's loop while it is up */
++	if (!wheel_on) return;
++	if (overlay_is_open() || (win && !(SDL_GetWindowFlags(win) & SDL_WINDOW_INPUT_FOCUS) && !kbm_force())) { wheel_finish(-1); return; }
++	static int test_ms = -2, test_item; if (test_ms == -2) { const char *e = getenv("RECOMP_WHEEL_TEST"); test_ms = -1; if (e && *e) { test_ms = atoi(e); const char *c = strchr(e, ':'); test_item = c ? atoi(c + 1) : 0; } }
++	if (test_ms >= 0) { if (now_us() - wheel_t0 > (uint64_t)test_ms * 1000u) { wheel_sel = test_item < wheel_n ? test_item : -1; overlay_wheel_sel(wheel_sel); wheel_finish(wheel_sel); } return; }
++	{	/* RECOMP_WHEEL_KEYS="ms:key,...": a test run's input, through wheel_event as the window's would come -- a key's
++		 * SDL name (D, S, Return, Escape...), WheelUp / WheelDown (the mouse wheel), Click (left button), Release (the
++		 * hold key let go); ms after the wheel came up. Each step and the pick go to the log. */
++		static const char *keys; static int kinit, kdone; static uint64_t kt0;
++		if (!kinit) { kinit = 1; keys = getenv("RECOMP_WHEEL_KEYS"); }
++		if (keys && *keys) {
++			if (kt0 != wheel_t0) { kt0 = wheel_t0; kdone = 0; }
++			const char *p = keys; int i = 0;
++			while (*p) {
++				const int ms = atoi(p); const char *c = strchr(p, ':'), *end = strchr(p, ','); if (!end) end = p + strlen(p);
++				if (c && c < end && i >= kdone && now_us() - wheel_t0 > (uint64_t)ms * 1000u) {
++					char name[32]; const size_t n = (size_t)(end - c - 1) < sizeof name - 1 ? (size_t)(end - c - 1) : sizeof name - 1;
++					memcpy(name, c + 1, n); name[n] = 0; kdone = i + 1;
++					SDL_Event ev; memset(&ev, 0, sizeof ev);
++					if (!strcmp(name, "WheelUp") || !strcmp(name, "WheelDown")) { ev.type = SDL_EVENT_MOUSE_WHEEL; ev.wheel.y = name[5] == 'U' ? 1.0f : -1.0f; }
++					else if (!strcmp(name, "Click")) { ev.type = SDL_EVENT_MOUSE_BUTTON_DOWN; ev.button.button = SDL_BUTTON_LEFT; }
++					else if (!strcmp(name, "Release")) { ev.type = SDL_EVENT_KEY_UP; ev.key.scancode = (SDL_Scancode)wheel_hold; }
++					else { ev.type = SDL_EVENT_KEY_DOWN; ev.key.scancode = SDL_GetScancodeFromName(name); }
++					wheel_event(&ev);
++					fprintf(stderr, "    wheel: test %s -> item %d\n", name, wheel_sel);
++					if (!wheel_on) return;
++				}
++				i++; p = *end ? end + 1 : end;
++			}
++			return;
++		}
++	}
++	if (!win) return;   /* (headless with no test answer: it stays up -- RECOMP_OVERLAY_DUMP_UI=wheel draws it) */
++	int nk = 0; const bool *ks = SDL_GetKeyboardState(&nk);
++	if (wheel_hold > 0 && wheel_hold < nk && !ks[wheel_hold]) { wheel_finish(wheel_sel); return; }   /* (let go before the wheel came up, or the release missed) */
++	const float x = (float)((ks[SDL_SCANCODE_D] || ks[SDL_SCANCODE_RIGHT]) - (ks[SDL_SCANCODE_A] || ks[SDL_SCANCODE_LEFT]));
++	const float y = (float)((ks[SDL_SCANCODE_S] || ks[SDL_SCANCODE_DOWN]) - (ks[SDL_SCANCODE_W] || ks[SDL_SCANCODE_UP]));
++	if ((x || y) && !wheel_layout) { wheel_vx = x * 120; wheel_vy = y * 120; wheel_point(x, y); }   /* (two rows: the keys step, wheel_event) */
++}
+ /* Tilt (motion.c's virtual pad): Uncharted's balance beams and river slide are steered by tilting the Vita, and
+  * keyboard and mouse have no gyro. In a tilt section (window_tilt_tick: the section's per-frame update, hooked in
+  * hooks.c) movement is restricted, so the move-left/right keys (A / D) tilt -- easing to a full tilt while held,
+@@ -1071,6 +1223,15 @@ void window_input(uint32_t *b, uint8_t s[4]) {
+ 	if (tilt_section && (kbm_on || !pad_gyro)) s[0] = 128;   /* a tilt section: left/right is the tilt (A / D, a gyro-less pad's stick), not a step or a steer */
+ 	*b |= osb_buttons;   /* (UI-01n) the on-screen buttons: pressed with whatever else is */
+ 	for (int k = 0; k < 2; k++) if (osb_stick_on[k]) { s[2 * k] = osb_sv[2 * k]; s[2 * k + 1] = osb_sv[2 * k + 1]; }
++	if (kbm_layer()) {   /* (VK3 patch 0007) the game's keyboard+mouse layer: what the keys and the mouse press */
++		WindowKbmRaw r; int n = 0;
++		r.keys = SDL_GetKeyboardState(&n); r.nkeys = n;
++		r.captured = rel_on;
++		r.mouse = rel_on ? (kbm_lmb ? 1u : 0u) | (kbm_rmb ? 2u : 0u) | (kbm_mmb ? 4u : 0u) : 0u;
++		r.wheel = __atomic_exchange_n(&kbm_wheel, 0, __ATOMIC_RELAXED);
++		r.blocked = overlay_is_open() || overlay_dialog_active() || (!kbm_force() && (!win || !(SDL_GetWindowFlags(win) & SDL_WINDOW_INPUT_FOCUS)));
++		game_kbm_input(&r, b, s);
++	}
+ }
+ /* a PS TV's pad (display.c: the "2" reads of port 1): the handheld's L and R are its L1 and R1, as a PS TV gives them to a
+  * game that never asks; the other shoulder pair is its L2 and R2, and the stick clicks are there */
+@@ -1190,6 +1351,7 @@ static int ensure_src_texture(uint32_t w, uint32_t h) {
+ /* run fn(arg) as the game; with a window, on its own thread while this one shows frames */
+ void window_run(void *(*fn)(void *), void *arg) {
+ 	const char *hl = getenv("RECOMP_HEADLESS");
++	{ const char *w = getenv("RECOMP_TEST_WINDOW"); if (w && *w == '1') hl = 0; }   /* (VK3 patch 0007) a test run in a window: what the player sees, the overlay's wheels too */
+ 	if ((hl && *hl && *hl != '0') || !SDL_Init(SDL_INIT_VIDEO | SDL_INIT_GAMEPAD)) {
+ 		if (!(hl && *hl && *hl != '0')) fprintf(stderr, "no window (%s): running headless\n", SDL_GetError());
+ 		/* RECOMP_GFX=gpu needs an SDL_GPUDevice even here: gfx_gpu.c never presents to a window
+@@ -1281,6 +1443,7 @@ void window_run(void *(*fn)(void *), void *arg) {
+ 		SDL_Event e;
+ 		finger_script();
+ 		ff_poll();   /* (VK3 patch 0005) */
++		wheel_tick();   /* (VK3 patch 0007) */
+ 		while (SDL_PollEvent(&e)) {
+ 			/* _exit, not SDL_Quit()+exit(): the game thread is still running and may be mid-call
+ 			 * into SDL (audio_output, window_present) or guest code; tearing down SDL subsystems
+@@ -1295,6 +1458,7 @@ void window_run(void *(*fn)(void *), void *arg) {
+ 			else if ((e.type == SDL_EVENT_WINDOW_ENTER_FULLSCREEN || e.type == SDL_EVENT_WINDOW_LEAVE_FULLSCREEN) && settings_int("fullscreen", 0) != (e.type == SDL_EVENT_WINDOW_ENTER_FULLSCREEN)) {
+ 				settings_set_int("fullscreen", e.type == SDL_EVENT_WINDOW_ENTER_FULLSCREEN); settings_save();
+ 			}
++			if (wheel_on && wheel_event(&e)) continue;   /* (VK3 patch 0007) a game's radial menu */
+ 			/* the overlay itself: always live, open or not, so it can always be reached and always
+ 			 * closed. Opening (or re-opening by the same gamepad combo) clears whatever buttons/touch
+ 			 * were down so the game never sees them as still held on resume. */
+@@ -1391,7 +1555,7 @@ void window_run(void *(*fn)(void *), void *arg) {
+ 				int i = kb_find(e.key.key), dn = e.type == SDL_EVENT_KEY_DOWN;
+ 				if (i >= 0) {
+ 					kb_binds[i].held = dn;
+-					if (kb_binds[i].bit) { if (dn) buttons |= kb_binds[i].bit; else buttons &= ~kb_binds[i].bit; }   /* (a PS TV layout too: its L2 / R2 / L3 / R3 keys -- KB-MAP) */
++					if (kb_binds[i].bit && !(kbm_layer() && dn)) { if (dn) buttons |= kb_binds[i].bit; else buttons &= ~kb_binds[i].bit; }   /* (a PS TV layout too: its L2 / R2 / L3 / R3 keys -- KB-MAP; the game's layer: none, a release still lets go) */
+ 					if (i == KB_PS && dn) { overlay_toggle(); if (overlay_is_open()) { buttons = 0; touch_down = 0; gamepad_touch_release(); } }   /* the PS button: the menu, as a pad's Guide */
+ 					if (dn) { kbm_used(); kbm_auto = 1; snprintf(kbm_why, sizeof kbm_why, "the key %s", SDL_GetKeyName(e.key.key)); }
+ 				}
+@@ -1436,6 +1600,7 @@ void window_run(void *(*fn)(void *), void *arg) {
+ 			 * the window's edges after any touch of the pad (Alt still frees it; a nudge under a few points doesn't count) */
+ 			if (!rel_on && e.type == SDL_EVENT_MOUSE_MOTION && !overlay_mouse_captured() && settings_int("mouse_look", 1) &&
+ 			    fabsf(e.motion.xrel) + fabsf(e.motion.yrel) > 3.0f && !(SDL_GetModState() & SDL_KMOD_ALT)) { kbm_auto = 1; snprintf(kbm_why, sizeof kbm_why, "the mouse, not captured"); }
++			if (rel_on && e.type == SDL_EVENT_MOUSE_WHEEL) { if (kbm_layer()) __atomic_fetch_add(&kbm_wheel, (int)lroundf(e.wheel.y * (e.wheel.direction == SDL_MOUSEWHEEL_FLIPPED ? -1.0f : 1.0f)), __ATOMIC_RELAXED); continue; }   /* captured: the game's layer's */
+ 			if (rel_on && (e.type == SDL_EVENT_MOUSE_MOTION || e.type == SDL_EVENT_MOUSE_BUTTON_DOWN || e.type == SDL_EVENT_MOUSE_BUTTON_UP)) {   /* captured: the look, and R / L */
+ 				if (e.type == SDL_EVENT_MOUSE_MOTION && now_us() - rel_since_us < 60000) continue;
+ 				if (e.type == SDL_EVENT_MOUSE_BUTTON_DOWN && e.button.button == SDL_BUTTON_LEFT && gesture_wanted()) {   /* a swipe: see window_touch_gesture_hint */
+@@ -1468,8 +1633,10 @@ void window_run(void *(*fn)(void *), void *arg) {
+ 					look_dx_q8 += qx; look_dy_q8 += qy;
+ 				} else {
+ 					int dn = e.type == SDL_EVENT_MOUSE_BUTTON_DOWN;
+-					if (e.button.button == SDL_BUTTON_LEFT) { kbm_lmb = dn; if (dn) buttons |= RTRIG; else buttons &= ~RTRIG; }
+-					if (e.button.button == SDL_BUTTON_RIGHT) { kbm_rmb = dn; if (dn) buttons |= LTRIG; else buttons &= ~LTRIG; }
++					const int layer = kbm_layer();   /* (the game's layer: the buttons are its; a release still lets go of R / L) */
++					if (e.button.button == SDL_BUTTON_LEFT) { kbm_lmb = dn; if (dn && !layer) buttons |= RTRIG; else if (!dn) buttons &= ~RTRIG; }
++					if (e.button.button == SDL_BUTTON_RIGHT) { kbm_rmb = dn; if (dn && !layer) buttons |= LTRIG; else if (!dn) buttons &= ~LTRIG; }
++					if (e.button.button == SDL_BUTTON_MIDDLE) kbm_mmb = dn;
+ 				}
+ 				continue;
+ 			}
+@@ -1523,7 +1690,7 @@ void window_run(void *(*fn)(void *), void *arg) {
+ 			if (want != rel_on && win) {
+ 				if (!SDL_SetWindowRelativeMouseMode(win, want) && want) fprintf(stderr, "mouse: capture refused: %s\n", SDL_GetError());
+ 				if (want) rel_since_us = now_us();   /* (the capture's first motion can carry the pointer's jump to the centre: dropped) */
+-				if (!want) { if (gesture_drag) { gesture_drag = 0; touch_down = 0; } if (twist_drag) { twist_drag = 0; twist_down = twist_pad; } if (kbm_lmb) buttons &= ~RTRIG; if (kbm_rmb) buttons &= ~LTRIG; kbm_lmb = kbm_rmb = 0; __atomic_store_n(&mouse_dx_q8, 0, __ATOMIC_RELAXED); __atomic_store_n(&mouse_dy_q8, 0, __ATOMIC_RELAXED); }
++				if (!want) { if (gesture_drag) { gesture_drag = 0; touch_down = 0; } if (twist_drag) { twist_drag = 0; twist_down = twist_pad; } if (kbm_lmb) buttons &= ~RTRIG; if (kbm_rmb) buttons &= ~LTRIG; kbm_lmb = kbm_rmb = kbm_mmb = 0; __atomic_store_n(&kbm_wheel, 0, __ATOMIC_RELAXED); __atomic_store_n(&mouse_dx_q8, 0, __ATOMIC_RELAXED); __atomic_store_n(&mouse_dy_q8, 0, __ATOMIC_RELAXED); }
+ 				rel_on = want;
+ 			}
+ 			tilt_section_update();

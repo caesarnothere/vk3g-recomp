@@ -1,0 +1,28 @@
+VK3 patch 0016: a game's hooks can give the F10 Controls page a slider (game_kbm_slider: VK3's camera distance).
+--- a/runtime/ui/overlay.cpp
++++ b/runtime/ui/overlay.cpp
+@@ -328,7 +328,8 @@
+              const char *game_kbm_action_group(int) __attribute__((weak)); const char *game_kbm_action_setting(int) __attribute__((weak));
+              const char *game_kbm_action_default(int) __attribute__((weak)); void game_kbm_reload(void) __attribute__((weak));
+              int game_kbm_option_count(void) __attribute__((weak)); const char *game_kbm_option_label(int) __attribute__((weak));
+-             const char *game_kbm_option_setting(int) __attribute__((weak)); }
++             const char *game_kbm_option_setting(int) __attribute__((weak));
++             int game_kbm_slider_count(void) __attribute__((weak)); const char *game_kbm_slider(int, const char **, float *, float *, float *) __attribute__((weak)); }   /* (VK3 patch 0016) */
+ static int g_game_rebind = -1;   /* the action being captured */
+ static bool g_game_rebind_armed;   /* (a mouse button binds only once the click on Change is let go) */
+ static void game_bind_set(const char *name) {
+@@ -851,6 +852,14 @@
+ 			ImGui::PushID(3000 + i);
+ 			if (ui::toggle("opt", &on)) { settings_set_int(game_kbm_option_setting(i), on ? 1 : 0); settings_save(); }
+ 			ImGui::PopID(); ImGui::SameLine(); ImGui::AlignTextToFramePadding(); ImGui::TextUnformatted(game_kbm_option_label(i));
++		}
++		if (game_kbm_slider_count) for (int i = 0, n = game_kbm_slider_count(); i < n; i++) {   /* (VK3 patch 0016) a game's own number: the slider, and back to its default */
++			const char *key = ""; float lo = 0, hi = 1, def = 0; const char *label = game_kbm_slider(i, &key, &lo, &hi, &def);
++			float v = (float)settings_float(key, def);
++			ImGui::PushID(3100 + i); ImGui::SetNextItemWidth(ImGui::GetFontSize() * 14);
++			if (ui::slider_float("##gs", &v, lo, hi, "%.2f\xC3\x97", 0)) { settings_set_float(key, v); settings_save(); }
++			ImGui::SameLine(); if (ImGui::Button("Default")) { settings_set_float(key, def); settings_save(); }
++			ImGui::PopID(); ImGui::SameLine(); ImGui::AlignTextToFramePadding(); ImGui::TextUnformatted(label);
+ 		}
+ 		if (ImGui::Button("Reset game keys")) {
+ 			for (int i = 0, n = game_kbm_action_count(); i < n; i++) settings_set_str(game_kbm_action_setting(i), game_kbm_action_default(i));

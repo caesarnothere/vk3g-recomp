@@ -1,0 +1,332 @@
+diff --git a/runtime/core/hle.h b/runtime/core/hle.h
+index 50edf1d..9857df5 100644
+--- a/runtime/core/hle.h
++++ b/runtime/core/hle.h
+@@ -7,6 +7,8 @@ typedef void (*HleFn)(Cpu *c);
+ typedef struct { const char *name; HleFn fn; } HleEntry;   /* a subsystem's table, {0, 0}-terminated */
+ uint64_t guest_time_us(void);   /* display.c: the time the game sees (RECOMP_CLOCK=fixed: deterministic) */
+ int guest_clock_fixed(void);
++int display_speed(void);                 /* display.c: the game speed (1: normal; the player's fast-forward x2..x4) */
++void display_set_speed(int k);
+ void guest_clock_add_vblanks(uint32_t n);   /* display.c: a hook's own frame wait, on the fixed clock (nothing otherwise) */
+ void guest_time_slept(uint32_t us);   /* display.c: a thread slept this long (the fixed clock advances by it) */
+ extern const HleEntry hle_kernel[], hle_display[], hle_ngs[], hle_libc[], hle_io[], hle_sysmem[], hle_apputil[], hle_fios[], hle_gpu[], hle_video[], hle_gesture[], hle_jpeg[], hle_camera[], hle_smart[], hle_audiodec[], hle_net[], hle_np[], hle_http[], hle_ssl_local[], hle_np_offline[], hle_net_offline[], hle_trophy[], hle_modload[], hle_netinfo[];
+diff --git a/runtime/core/kernel.c b/runtime/core/kernel.c
+index 66a7db8..8e73875 100644
+--- a/runtime/core/kernel.c
++++ b/runtime/core/kernel.c
+@@ -666,7 +666,7 @@ static int cb_pending(Thread *t) { return __atomic_load_n(&t->cb_pending, __ATOM
+  * kernel writes the time left back into *timeout (0 after a timeout), as the PSP's did */
+ static int deadline(uint32_t timeout_p, struct timespec *ts) {
+ 	if (!timeout_p) return 0;
+-	uint32_t us = RD32(timeout_p);
++	uint32_t us = RD32(timeout_p) / (uint32_t)display_speed();   /* (the game speed: display.c; timeout_left scales back) */
+ 	clock_gettime(CLOCK_REALTIME, ts);
+ 	ts->tv_sec += us / 1000000; ts->tv_nsec += (us % 1000000) * 1000;
+ 	if (ts->tv_nsec >= 1000000000) { ts->tv_sec++; ts->tv_nsec -= 1000000000; }
+@@ -676,7 +676,7 @@ static void timeout_left(uint32_t timeout_p, int timed, const struct timespec *t
+ 	if (!timeout_p || !timed) return;
+ 	struct timespec now; clock_gettime(CLOCK_REALTIME, &now);
+ 	int64_t left = (int64_t)(ts->tv_sec - now.tv_sec) * 1000000 + (ts->tv_nsec - now.tv_nsec) / 1000;
+-	WR32(timeout_p, left > 0 ? (uint32_t)left : 0);
++	WR32(timeout_p, left > 0 ? (uint32_t)(left * display_speed()) : 0);
+ }
+ static void h_wait_thread_end(Cpu *c) {   /* (uid, *status, *timeout) -> 0, the status through the pointer */
+ 	Thread *t = thread_of(A0);
+@@ -754,7 +754,8 @@ static void h_thread_exit_status(Cpu *c) {
+ }
+ static void h_delay(Cpu *c) {
+ 	uint32_t us = A0 ? A0 : 1;
+-	struct timespec ts = { us / 1000000, (us % 1000000) * 1000 };
++	const uint32_t rus = display_speed() > 1 ? (us / (uint32_t)display_speed() ? us / (uint32_t)display_speed() : 1) : us;   /* (the game speed: display.c) */
++	struct timespec ts = { rus / 1000000, (rus % 1000000) * 1000 };
+ 	thread_waits(2, 0);
+ 	int b = sched_block_begin();
+ 	const uint64_t ws_t0 = waitstats_on() ? waitstats_now() : 0;
+@@ -1622,7 +1623,7 @@ static void h_delay_cb(Cpu *c) {
+ 	uint32_t us = A0 ? A0 : 1;
+ 	run_callbacks(c);
+ 	thread_waits(2, 0);
+-	kernel_cb_sleep(c, mono_us() + us);
++	kernel_cb_sleep(c, mono_us() + us / (uint32_t)display_speed());   /* (the game speed: display.c) */
+ 	thread_waits(0, 0);
+ 	guest_time_slept(us);
+ 	RET(0);
+diff --git a/runtime/gfx/display.c b/runtime/gfx/display.c
+index 31acda4..e5dd9ef 100644
+--- a/runtime/gfx/display.c
++++ b/runtime/gfx/display.c
+@@ -37,7 +37,33 @@ void display_set_paused(int on) {
+ 	if (on && !at) __atomic_store_n(&pause_at, raw - __atomic_load_n(&pause_off, __ATOMIC_RELAXED), __ATOMIC_RELEASE);
+ 	else if (!on && at) { __atomic_store_n(&pause_off, raw - at, __ATOMIC_RELEASE); __atomic_store_n(&pause_at, 0, __ATOMIC_RELEASE); }
+ }
+-static uint64_t now_us(void) { uint64_t at = __atomic_load_n(&pause_at, __ATOMIC_ACQUIRE); return at ? at : raw_us() - __atomic_load_n(&pause_off, __ATOMIC_ACQUIRE); }
++static uint64_t real_now_us(void) { uint64_t at = __atomic_load_n(&pause_at, __ATOMIC_ACQUIRE); return at ? at : raw_us() - __atomic_load_n(&pause_off, __ATOMIC_ACQUIRE); }
++/* (Valhalla Knights 3 patch 0005) the game speed: the player's fast-forward (window.c: a key, the menu's x2/x3/x4).
++ * The clock the game runs on -- guest time on the real clock, the vblank grid, audio pacing without a device --
++ * runs k times as fast as the (pause-adjusted) host clock, anchored where the speed last changed, so it stays
++ * monotonic; every sleep the game is made to take (a vblank wait here, kernel.c's DelayThread and timed waits)
++ * lasts 1/k of its time, and window.c plays the sound k times as fast. 1: the host's clock exactly, as before. */
++static pthread_mutex_t spd_m = PTHREAD_MUTEX_INITIALIZER;
++static uint64_t spd_r0, spd_v0; static int spd_k = 1;   /* (spd_m) the anchor: real time, game time, and the speed since */
++static uint64_t now_us(void) {
++	if (!__atomic_load_n(&spd_r0, __ATOMIC_ACQUIRE)) return real_now_us();   /* (never sped up: the host's clock) */
++	pthread_mutex_lock(&spd_m); const uint64_t r = real_now_us(), v = spd_v0 + (r > spd_r0 ? r - spd_r0 : 0) * (uint64_t)spd_k; pthread_mutex_unlock(&spd_m);
++	return v;
++}
++int display_speed(void) { return __atomic_load_n(&spd_k, __ATOMIC_RELAXED); }
++void display_set_speed(int k) {
++	if (k < 1) k = 1; if (k > 8) k = 8;
++	pthread_mutex_lock(&spd_m);
++	const uint64_t r = real_now_us(), v = spd_r0 ? spd_v0 + (r > spd_r0 ? r - spd_r0 : 0) * (uint64_t)spd_k : r;
++	spd_v0 = v; __atomic_store_n(&spd_k, k, __ATOMIC_RELAXED); __atomic_store_n(&spd_r0, r ? r : 1, __ATOMIC_RELEASE);
++	pthread_mutex_unlock(&spd_m);
++}
++static uint64_t real_span(uint64_t game_us) { return game_us / (uint64_t)display_speed(); }   /* how long a span of game time lasts on the wall */
++static uint64_t game_to_mono(uint64_t at) {   /* a game-clock instant as CLOCK_MONOTONIC (kernel_cb_sleep's clock); 0 stays 0 */
++	if (!at) return 0;
++	const uint64_t n = now_us();
++	return raw_us() + (at > n ? real_span(at - n) : 0);
++}
+ /* RECOMP_CLOCK=fixed (vitarecomp test/capture set it): the time the GAME sees -- process time, RTC
+  * ticks, libc time, input timestamps -- is deterministic: it starts at a fixed instant and advances
+  * one vblank period per vblank waited and one microsecond per read, however long the host actually
+@@ -183,6 +209,7 @@ static uint64_t script_clock(void) {
+ }
+ volatile uint32_t display_pad_buttons;   /* (CHEAT-01) the buttons the game last read on port 0 */
+ static void h_set_frame_buf(Cpu *c) {
++	if (!frames) { const char *sp = getenv("RECOMP_SPEED"); if (sp && atoi(sp) > 1) display_set_speed(atoi(sp)); }   /* (VK3 patch 0005) RECOMP_SPEED=k: a run fast-forwarded from its first frame (a test's) */
+ 	metrics_game_frame();   /* once per presented game frame: frame-time stats, last frame's renderer/GPU-draw counts, the ~1 Hz RECOMP_METRICS line (metrics.c) */
+ 	frames++;
+ 	static uint64_t hitch_prev; uint64_t hitch_now = raw_us(), hitch_dur = hitch_prev ? hitch_now - hitch_prev : 0; hitch_prev = hitch_now;
+@@ -302,11 +329,11 @@ static void vb_sleep_until(uint64_t at) {   /* at: now_us() time; the thread is
+ 	uint64_t t = now_us(), spin = vb_spin_us();
+ 	if (at <= t || unpaced()) return;
+ 	int b = sched_block_begin();
+-	if (!spin) usleep((useconds_t)(at - t));
++	if (!spin) usleep((useconds_t)real_span(at - t));
+ 	else for (;;) {
+ 		t = now_us(); if (t >= at) break;
+ 		uint64_t left = at - t;
+-		if (left > spin) usleep((useconds_t)(left / 2)); else sched_yield();
++		if (left > spin) usleep((useconds_t)real_span(left / 2)); else sched_yield();
+ 	}
+ 	if (b) sched_block_end();
+ }
+@@ -456,14 +483,14 @@ static void vb_wait_until_cb(Cpu *c, uint64_t target, uint32_t count) {
+ 		 * the real sleep only paces the host (as many callback rounds every run, however late) */
+ 		for (uint32_t k = 0; k < count; k++) {
+ 			uint64_t e = now + 1 + (uint64_t)k * (target - now) / count;
+-			kernel_cb_sleep(c, edge_us(e));
++			kernel_cb_sleep(c, game_to_mono(edge_us(e)));
+ 			vblanks_add(1);
+ 			kernel_check_callbacks(c);
+ 		}
+ 		vb_last_target = target;
+ 		return;
+ 	}
+-	for (uint64_t e = now + 1; e <= target; e++) { kernel_cb_sleep(c, edge_us(e)); kernel_check_callbacks(c); }
++	for (uint64_t e = now + 1; e <= target; e++) { kernel_cb_sleep(c, game_to_mono(edge_us(e))); kernel_check_callbacks(c); }
+ 	vb_last_target = target;
+ 	vblanks_add(count);
+ }
+@@ -608,7 +635,7 @@ static void h_audio_output(Cpu *c) {   /* (port, buffer) */
+ 	if (clock_fixed()) { audio_wait_guest(i, len); RET(hle_audio_output_result(port_len[i], A1)); return; }
+ 	uint64_t t = now_us();
+ 	if (!port_next[i] || port_next[i] + len < t) port_next[i] = t;
+-	if (port_next[i] > t) { int b = sched_block_begin(); usleep((useconds_t)(port_next[i] - t)); if (b) sched_block_end(); }
++	if (port_next[i] > t) { int b = sched_block_begin(); usleep((useconds_t)real_span(port_next[i] - t)); if (b) sched_block_end(); }
+ 	port_next[i] += len;
+ 	RET(hle_audio_output_result(port_len[i], A1));
+ }
+@@ -645,7 +672,7 @@ static void h_audio_in_input(Cpu *c) {   /* (port, dest) */
+ 	uint64_t now = now_us();
+ 	if (!in_next[t] || in_next[t] + len < now) in_next[t] = now;
+ 	in_next[t] += len;   /* this grain is captured once its time has passed */
+-	if (in_next[t] > now) { int b = sched_block_begin(); usleep((useconds_t)(in_next[t] - now)); if (b) sched_block_end(); }
++	if (in_next[t] > now) { int b = sched_block_begin(); usleep((useconds_t)real_span(in_next[t] - now)); if (b) sched_block_end(); }
+ 	RET(0);
+ }
+ static void h_audio_in_status(Cpu *c) { RET(0); }   /* (select): SCE_AUDIO_IN_GETSTATUS_MUTE 1 -- not muted */
+diff --git a/runtime/ui/overlay.cpp b/runtime/ui/overlay.cpp
+index 81313de..8219266 100644
+--- a/runtime/ui/overlay.cpp
++++ b/runtime/ui/overlay.cpp
+@@ -301,11 +301,18 @@ extern "C" { int window_pad_count(void); const char *window_pad_label(int i); co
+              int window_pad_bind(int i, int button); void window_pad_reset(void);
+              const char *window_pad_group(int i); int window_pad_order(int k); }
+ static int g_rebind = -1;   /* the Controls page's Rebind: the next key pressed goes to this action */
++static bool g_speed_rebind;   /* (VK3 patch 0005) the Game page's fast-forward key: the next key pressed becomes it (Escape cancels) */
++extern "C" { void window_speed_apply(void); int window_speed_on(void); }
+ static int g_pad_rebind = -1;   /* (U11) the Controller buttons' Change: the next pad button goes to this action */
+ int overlay_pad_capturing(void) { return g_pad_rebind >= 0; }   /* (PAD-MAP: window.c leaves the PS button's press to the capture) */
+ void overlay_process_event(const SDL_Event *event) {
+ 	if (!g_ctx || !g_has_window) return;
+-	if (g_rebind >= 0 && event->type == SDL_EVENT_KEY_DOWN && !event->key.repeat) { window_kb_bind(g_rebind, event->key.key); g_rebind = -1; return; }   /* (Escape and F10 close the menu first: window.c) */
++	if (g_rebind >= 0 && event->type == SDL_EVENT_KEY_DOWN && !event->key.repeat) { window_kb_bind(g_rebind, event->key.key); g_rebind = -1; return; }
++	if (g_speed_rebind && event->type == SDL_EVENT_KEY_DOWN && !event->key.repeat) {
++		g_speed_rebind = false;
++		if (event->key.key != SDLK_ESCAPE && event->key.key != SDLK_F10) { settings_set_str("speed_key", SDL_GetKeyName(event->key.key)); settings_save(); }
++		return;
++	}   /* (Escape and F10 close the menu first: window.c) */
+ 	if (g_pad_rebind >= 0) {   /* (U11) the pad capture: the next pad button becomes the binding and reaches nothing;
+ 	                            * a nameless button (a paddle, Misc) is refused and keeps the capture; a trigger pulled
+ 	                            * past ~37% is a button too, and Guide (PAD-MAP); Escape or B cancels (a gamepad press
+@@ -558,6 +565,16 @@ static void page_game(void) {
+ 			char h[160]; std::snprintf(h, sizeof h, ui_tr("game.fps_fast"), w);
+ 			ImGui::PushTextWrapPos(0.0f); ImGui::TextColored(ui::warn, "%s", h); ImGui::PopTextWrapPos();
+ 		} }
++	{	/* (Valhalla Knights 3 patch 0005) the fast-forward: window.c's key, display.c's game speed */
++		ui::row("Fast-forward", "Runs the whole game this many times faster while it is on: movement, battles, dialogue, menus. Its key is on the Controls page (F6 by default).");
++		{	static const char *const names[3] = {"x2##ffm", "x3##ffm", "x4##ffm"};
++			int v = settings_int("speed_mult", 2) - 2; if (v < 0 || v > 2) v = 0;
++			if (ui::segmented(names, 3, &v)) { settings_set_int("speed_mult", v + 2); settings_save(); window_speed_apply(); } }
++		ui::row("Sound while fast-forwarding", "Faster: the sound plays at the same speed as the game, higher in pitch. Mute: no sound while fast.");
++		{	static const char *const names[2] = {"Faster##ffa", "Mute##ffa"};
++			char m[8]; int v = !std::strcmp(settings_str("speed_audio", "fast", m, sizeof m), "mute");
++			if (ui::segmented(names, 2, &v)) { settings_set_str("speed_audio", v ? "mute" : "fast"); settings_save(); } }
++	}
+ 	{	/* (GAME-LANG) the Vita system language games see (game_lang.h; apputil.c reads it once, at the game's start) */
+ 		char cur[16]; settings_str("game_lang", "auto", cur, sizeof cur);
+ 		ui::row(ui_tr("game.lang"), ui_tr("game.lang_help"), note_s("game_lang", ui_tr("mark.after_restart")));
+@@ -664,8 +681,14 @@ static void reference_table(const char *id, int (*count)(void), void (*row)(int,
+ 	}
+ 	ImGui::EndTable();
+ }
+-static int shortcuts_count(void) { return (int)(sizeof g_shortcuts / sizeof g_shortcuts[0]); }
+-static void shortcuts_row(int i, const char **a, const char **k, const char **p) { *a = ui_tr(g_shortcuts[i][0]); *k = ui_tr(g_shortcuts[i][1]); *p = ui_tr(g_shortcuts[i][2]); }   /* (U12b) key names fall through ui_tr */
++static int shortcuts_count(void) { return (int)(sizeof g_shortcuts / sizeof g_shortcuts[0]) + 1; }   /* (+1: VK3 patch 0005's fast-forward, last) */
++static void shortcuts_row(int i, const char **a, const char **k, const char **p) {
++	if (i == (int)(sizeof g_shortcuts / sizeof g_shortcuts[0])) {   /* (VK3 patch 0005) the fast-forward, on whatever key the keyboard table gave it */
++		static char kn[32]; settings_str("speed_key", "F6", kn, sizeof kn);
++		*a = "Fast-forward (x2/x3/x4: Game page)"; *k = *kn ? kn : "-"; *p = "-"; return;
++	}
++	*a = ui_tr(g_shortcuts[i][0]); *k = ui_tr(g_shortcuts[i][1]); *p = ui_tr(g_shortcuts[i][2]);
++}   /* (U12b) key names fall through ui_tr */
+ static void controls_row_tr(int i, const char **a, const char **k, const char **p) { window_controls_row(i, a, k, p); *a = ui_tr(*a); *k = ui_tr(*k); *p = ui_tr(*p); }   /* (MAP-UI: catalog ids) */
+ static int player_pad_type(void); static bool steam_deck(void);   /* (below: the pad in hand, for its own button names) */
+ static void page_controls(void) {
+@@ -764,11 +787,30 @@ static void page_controls(void) {
+ 			ImGui::TableNextColumn(); ImGui::AlignTextToFramePadding();
+ 			const char *k = window_kb_key_name(i);
+ 			if (g_rebind == i) ImGui::TextColored(ui::accent, "%s", ui_tr("ctrl.press_key")); else ui::chip(k && *k ? k : ui_tr("ctrl.none"), ui::text);
+-			ImGui::TableNextColumn(); ImGui::PushID(i); if (ImGui::Button(ui_tr("ctrl.change"))) g_rebind = i; ImGui::PopID();
++			ImGui::TableNextColumn(); ImGui::PushID(i); if (ImGui::Button(ui_tr("ctrl.change"))) { g_rebind = i; g_speed_rebind = false; } ImGui::PopID();
++		}
++		{	/* (Valhalla Knights 3 patch 0005) the PC's own keys beside the Vita's: the fast-forward (window.c) */
++			ImGui::TableNextRow(); ImGui::TableNextColumn(); ImGui::TextColored(ui::accent, "%s", "PC");
++			ImGui::TableNextRow();
++			ImGui::TableNextColumn(); ImGui::AlignTextToFramePadding(); ImGui::TextUnformatted("Fast-forward");
++			ImGui::TableNextColumn(); ImGui::AlignTextToFramePadding();
++			char kn[32]; settings_str("speed_key", "F6", kn, sizeof kn);
++			if (g_speed_rebind) ImGui::TextColored(ui::accent, "%s", ui_tr("ctrl.press_key")); else ui::chip(*kn ? kn : ui_tr("ctrl.none"), ui::text);
++			{	const SDL_Keycode fk = SDL_GetKeyFromName(kn);   /* the fast-forward key wins over a Vita button on the same key (window.c): say so */
++				for (int i = 0, n = window_kb_count(); fk != SDLK_UNKNOWN && i < n; i++)
++					if (window_kb_key(i) == fk) { ImGui::SameLine(); ImGui::TextColored(ImVec4(1.0f, 0.45f, 0.4f, 1.0f), "also %s: that one won't work", ui_tr(window_kb_label(i))); break; } }
++			ImGui::TableNextColumn(); ImGui::PushID("ffk"); if (ImGui::Button(ui_tr("ctrl.change"))) { g_speed_rebind = true; g_rebind = -1; } ImGui::PopID();
++			ImGui::TableNextRow();
++			ImGui::TableNextColumn(); ImGui::AlignTextToFramePadding(); ImGui::TextUnformatted("Fast-forward key works as");
++			ImGui::TableNextColumn();
++			{	static const char *const names[2] = {"Toggle##ffh", "Hold##ffh"};
++				char m[8]; int v = !std::strcmp(settings_str("speed_mode", "toggle", m, sizeof m), "hold");
++				if (ui::segmented(names, 2, &v)) { settings_set_str("speed_mode", v ? "hold" : "toggle"); settings_save(); } }
++			ImGui::TableNextColumn();
+ 		}
+ 		ImGui::EndTable();
+ 	}
+-	if (ImGui::Button(ui_tr("ctrl.reset_keys"))) { window_kb_reset(); g_rebind = -1; }
++	if (ImGui::Button(ui_tr("ctrl.reset_keys"))) { window_kb_reset(); g_rebind = -1; g_speed_rebind = false; settings_set_str("speed_key", "F6"); settings_set_str("speed_mode", "toggle"); settings_save(); }
+ 	section_label(ui_tr("ctrl.pad"));   /* (U11) the pad -> Vita bindings, a Change/Reset like the keys */
+ 	if (ImGui::BeginTable("padbinds", 3, ImGuiTableFlags_BordersInnerH | ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingStretchProp)) {
+ 		ImGui::TableSetupColumn(ui_tr("ctrl.vita_button")); ImGui::TableSetupColumn(ui_tr("ctrl.button")); ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed);
+@@ -976,6 +1018,7 @@ static void build_ui(void) {
+ 	const float help_w = ImClamp(ImGui::GetContentRegionAvail().x * 0.26f, em * 12, em * 16);
+ 	if (two_pane) ImGui::BeginChild("rows-l", ImVec2(-(help_w + em * 0.8f), 0), ImGuiChildFlags_NavFlattened);
+ 	pages[g_section]();
++	{ static const char *ds = getenv("RECOMP_OVERLAY_DUMP_SCROLL"); if (ds && *ds) ImGui::SetScrollY((float)atof(ds) * ImGui::GetScrollMaxY()); }   /* (VK3 patch 0005) a dump's view further down the page: 0..1 */
+ 	if (two_pane) {
+ 		ImGui::EndChild();
+ 		ImGui::SameLine(0, em * 0.8f);
+@@ -985,7 +1028,7 @@ static void build_ui(void) {
+ 	}
+ 	ui::nav_keep_visible();   /* (UI-03) */
+ 	ImGui::EndChild();
+-	if (!busy_before && !g_modal_open && g_rebind < 0 && g_pad_rebind < 0 && menu_back(page_win, menu_win, tab_now)) overlay_close();   /* (UI-03) */
++	if (!busy_before && !g_modal_open && g_rebind < 0 && !g_speed_rebind && g_pad_rebind < 0 && menu_back(page_win, menu_win, tab_now)) overlay_close();   /* (UI-03) */
+ 	tabs_had_focus = menu_tab_focused(tab_ids, TAB_N);
+ 	/* the foot */
+ 	ImGui::Dummy(ImVec2(0, em * 0.15f));
+@@ -1018,7 +1061,7 @@ static void build_ui(void) {
+ 	ImGui::PushStyleColor(ImGuiCol_Text, ui::error);
+ 	if (ImGui::Button(quit)) g_want_quit = true;
+ 	ImGui::PopStyleColor();
+-	busy_before = ImGui::IsAnyItemActive() || ImGui::IsPopupOpen(nullptr, ImGuiPopupFlags_AnyPopupId) || g_modal_open || g_rebind >= 0 || g_pad_rebind >= 0;
++	busy_before = ImGui::IsAnyItemActive() || ImGui::IsPopupOpen(nullptr, ImGuiPopupFlags_AnyPopupId) || g_modal_open || g_rebind >= 0 || g_speed_rebind || g_pad_rebind >= 0;
+ 	g_value_edit = ui::editing();
+ 	ImGui::End();
+ }
+diff --git a/runtime/ui/window.c b/runtime/ui/window.c
+index b3f78d3..bc9ccef 100644
+--- a/runtime/ui/window.c
++++ b/runtime/ui/window.c
+@@ -336,6 +336,27 @@ int window_raw_look(void) {
+ 	return raw_look;
+ }
+ void window_set_raw_look(int on) { raw_look = on != 0; settings_set_int("raw_look", raw_look); settings_save(); }
++/* (Valhalla Knights 3 patch 0005) the fast-forward: the game speed (display.c) at "speed_mult" (2..4) while it is on.
++ * "speed_key": an SDL key name (default F6; the menu's Game page rebinds it); "speed_mode": "toggle" (a press turns it on
++ * and off, the default) or "hold" (on while held); "speed_audio": "fast" (the sound plays as fast, higher) or "mute".
++ * The key reaches nothing else. */
++static int ff_on;
++static SDL_Keycode ff_key(void) { char kn[32]; return SDL_GetKeyFromName(settings_str("speed_key", "F6", kn, sizeof kn)); }
++static int ff_hold(void) { char m[8]; return !strcmp(settings_str("speed_mode", "toggle", m, sizeof m), "hold"); }
++static int ff_mult(void) { int k = settings_int("speed_mult", 2); return k < 2 ? 2 : k > 4 ? 4 : k; }
++void window_speed_apply(void) { display_set_speed(ff_on ? ff_mult() : 1); }   /* (overlay.cpp: after the menu changes the multiplier) */
++int window_speed_on(void) { return ff_on; }
++static void ff_set(int on, int say) {
++	if (on == ff_on) return;
++	ff_on = on; window_speed_apply();
++	if (say) { char b[48]; if (on) snprintf(b, sizeof b, "Fast-forward x%d", ff_mult()); else snprintf(b, sizeof b, "Normal speed"); overlay_toast(b, 1.0); }
++}
++static void ff_poll(void) {   /* hold mode: off once the key is up (a release the menu or a lost focus swallowed) */
++	if (!ff_on || !ff_hold()) return;
++	const SDL_Scancode sc = SDL_GetScancodeFromKey(ff_key(), NULL);
++	const bool *ks = SDL_GetKeyboardState(NULL);
++	if (sc == SDL_SCANCODE_UNKNOWN || !ks[sc] || overlay_is_open()) ff_set(0, 0);
++}
+ static void raw_look_toggle(void) {
+ 	window_set_raw_look(!window_raw_look());
+ 	overlay_toast_titled("Mouse aim", raw_look ? "Direct: the game turns as far as the mouse moves [F8]" : "Stick: the mouse drives the right stick [F8]", 3.0);
+@@ -733,6 +754,13 @@ void audio_output(int dev, const void *buf, uint32_t bytes) {
+ 	static float applied[8] = {-1, -1, -1, -1, -1, -1, -1, -1};
+ 	float vol = getenv("RECOMP_VOLUME") ? (float)atof(getenv("RECOMP_VOLUME")) : (float)settings_float("volume", 1.0);
+ 	if (vol < 0) vol = 0; if (vol > 1) vol = 1;
++	{	/* (VK3 patch 0005) the game speed (display.c): the port plays k times as fast -- higher, and the game's audio thread,
++		 * paced by this queue, hands its buffers over k times as often, so voices and music stay with the picture -- or mutes */
++		static float ratio[8] = {1, 1, 1, 1, 1, 1, 1, 1};
++		const int k = display_speed();
++		if ((float)k != ratio[dev - 1]) { SDL_SetAudioStreamFrequencyRatio(s, (float)k); ratio[dev - 1] = (float)k; }
++		char m[8]; if (k > 1 && !strcmp(settings_str("speed_audio", "fast", m, sizeof m), "mute")) vol = 0;
++	}
+ 	if (vol != applied[dev - 1]) { SDL_SetAudioStreamGain(s, vol); applied[dev - 1] = vol; }
+ 	/* the audio delay: av_auto_delay's measured A/V sync (plus settings.ini's "audio_sync_trim_ms" fine-tune),
+ 	 * that much audio held in the port's queue beyond the pacing depth, so everything the game hands over
+@@ -1252,6 +1280,7 @@ void window_run(void *(*fn)(void *), void *arg) {
+ 	for (;;) {
+ 		SDL_Event e;
+ 		finger_script();
++		ff_poll();   /* (VK3 patch 0005) */
+ 		while (SDL_PollEvent(&e)) {
+ 			/* _exit, not SDL_Quit()+exit(): the game thread is still running and may be mid-call
+ 			 * into SDL (audio_output, window_present) or guest code; tearing down SDL subsystems
+@@ -1336,6 +1365,10 @@ void window_run(void *(*fn)(void *), void *arg) {
+ 			 * the input to keyboard + mouse */
+ 			if (e.type == SDL_EVENT_FINGER_DOWN || e.type == SDL_EVENT_FINGER_MOTION || e.type == SDL_EVENT_FINGER_UP || e.type == SDL_EVENT_FINGER_CANCELED) { screen_finger(&e); continue; }
+ 			if ((e.type == SDL_EVENT_MOUSE_MOTION && e.motion.which == SDL_TOUCH_MOUSEID) || ((e.type == SDL_EVENT_MOUSE_BUTTON_DOWN || e.type == SDL_EVENT_MOUSE_BUTTON_UP) && e.button.which == SDL_TOUCH_MOUSEID)) continue;
++			if ((e.type == SDL_EVENT_KEY_DOWN || e.type == SDL_EVENT_KEY_UP) && e.key.key == ff_key() && e.key.key != SDLK_UNKNOWN) {   /* (VK3 patch 0005) the fast-forward key */
++				if (!e.key.repeat) { if (ff_hold()) ff_set(e.type == SDL_EVENT_KEY_DOWN, 0); else if (e.type == SDL_EVENT_KEY_DOWN) ff_set(!ff_on, 1); }
++				continue;
++			}
+ 			if (e.type == SDL_EVENT_KEY_DOWN && !e.key.repeat && e.key.key == SDLK_F12) { extern void gfxcap_request(void); gfxcap_request(); fprintf(stderr, "capture requested (F12)\n"); }
+ 			if (e.type == SDL_EVENT_KEY_DOWN && !e.key.repeat && e.key.key == SDLK_F1) metrics_osd_cycle();
+ 			if (e.type == SDL_EVENT_KEY_DOWN && !e.key.repeat && e.key.key == SDLK_F5) {   /* a marker in the log: "that just happened" for a bug report (a doubled voice line, a glitch) */

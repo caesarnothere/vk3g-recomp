@@ -1,0 +1,187 @@
+VK3 patch 0017: an Extras page in the F10 menu: the game's own options and sliders and the fast-forward, moved there from Game and Controls.
+--- a/runtime/ui/overlay.cpp
++++ b/runtime/ui/overlay.cpp
+@@ -329,7 +329,7 @@
+              const char *game_kbm_action_default(int) __attribute__((weak)); void game_kbm_reload(void) __attribute__((weak));
+              int game_kbm_option_count(void) __attribute__((weak)); const char *game_kbm_option_label(int) __attribute__((weak));
+              const char *game_kbm_option_setting(int) __attribute__((weak));
+-             int game_kbm_slider_count(void) __attribute__((weak)); const char *game_kbm_slider(int, const char **, float *, float *, float *) __attribute__((weak)); }   /* (VK3 patch 0016) */
++             int game_kbm_slider_count(void) __attribute__((weak)); const char *game_kbm_option_help(int) __attribute__((weak)); const char *game_kbm_slider_help(int) __attribute__((weak)); const char *game_kbm_slider(int, const char **, float *, float *, float *) __attribute__((weak)); }   /* (VK3 patch 0016) */
+ static int g_game_rebind = -1;   /* the action being captured */
+ static bool g_game_rebind_armed;   /* (a mouse button binds only once the click on Change is let go) */
+ static void game_bind_set(const char *name) {
+@@ -614,16 +614,6 @@
+ 			char h[160]; std::snprintf(h, sizeof h, ui_tr("game.fps_fast"), w);
+ 			ImGui::PushTextWrapPos(0.0f); ImGui::TextColored(ui::warn, "%s", h); ImGui::PopTextWrapPos();
+ 		} }
+-	{	/* (Valhalla Knights 3 patch 0005) the fast-forward: window.c's key, display.c's game speed */
+-		ui::row("Fast-forward", "Runs the whole game this many times faster while it is on: movement, battles, dialogue, menus. Its key is on the Controls page (F6 by default).");
+-		{	static const char *const names[3] = {"x2##ffm", "x3##ffm", "x4##ffm"};
+-			int v = settings_int("speed_mult", 2) - 2; if (v < 0 || v > 2) v = 0;
+-			if (ui::segmented(names, 3, &v)) { settings_set_int("speed_mult", v + 2); settings_save(); window_speed_apply(); } }
+-		ui::row("Sound while fast-forwarding", "Faster: the sound plays at the same speed as the game, higher in pitch. Mute: no sound while fast.");
+-		{	static const char *const names[2] = {"Faster##ffa", "Mute##ffa"};
+-			char m[8]; int v = !std::strcmp(settings_str("speed_audio", "fast", m, sizeof m), "mute");
+-			if (ui::segmented(names, 2, &v)) { settings_set_str("speed_audio", v ? "mute" : "fast"); settings_save(); } }
+-	}
+ 	{	/* (GAME-LANG) the Vita system language games see (game_lang.h; apputil.c reads it once, at the game's start) */
+ 		char cur[16]; settings_str("game_lang", "auto", cur, sizeof cur);
+ 		ui::row(ui_tr("game.lang"), ui_tr("game.lang_help"), note_s("game_lang", ui_tr("mark.after_restart")));
+@@ -847,20 +837,6 @@
+ 			}
+ 			ImGui::EndTable();
+ 		}
+-		if (game_kbm_option_count) for (int i = 0, n = game_kbm_option_count(); i < n; i++) {
+-			bool on = settings_int(game_kbm_option_setting(i), 0) != 0;
+-			ImGui::PushID(3000 + i);
+-			if (ui::toggle("opt", &on)) { settings_set_int(game_kbm_option_setting(i), on ? 1 : 0); settings_save(); }
+-			ImGui::PopID(); ImGui::SameLine(); ImGui::AlignTextToFramePadding(); ImGui::TextUnformatted(game_kbm_option_label(i));
+-		}
+-		if (game_kbm_slider_count) for (int i = 0, n = game_kbm_slider_count(); i < n; i++) {   /* (VK3 patch 0016) a game's own number: the slider, and back to its default */
+-			const char *key = ""; float lo = 0, hi = 1, def = 0; const char *label = game_kbm_slider(i, &key, &lo, &hi, &def);
+-			float v = (float)settings_float(key, def);
+-			ImGui::PushID(3100 + i); ImGui::SetNextItemWidth(ImGui::GetFontSize() * 14);
+-			if (ui::slider_float("##gs", &v, lo, hi, "%.2f\xC3\x97", 0)) { settings_set_float(key, v); settings_save(); }
+-			ImGui::SameLine(); if (ImGui::Button("Default")) { settings_set_float(key, def); settings_save(); }
+-			ImGui::PopID(); ImGui::SameLine(); ImGui::AlignTextToFramePadding(); ImGui::TextUnformatted(label);
+-		}
+ 		if (ImGui::Button("Reset game keys")) {
+ 			for (int i = 0, n = game_kbm_action_count(); i < n; i++) settings_set_str(game_kbm_action_setting(i), game_kbm_action_default(i));
+ 			settings_save(); g_game_rebind = -1; if (game_kbm_reload) game_kbm_reload();
+@@ -881,28 +857,9 @@
+ 			if (g_rebind == i) ImGui::TextColored(ui::accent, "%s", ui_tr("ctrl.press_key")); else ui::chip(k && *k ? k : ui_tr("ctrl.none"), ui::text);
+ 			ImGui::TableNextColumn(); ImGui::PushID(i); if (ImGui::Button(ui_tr("ctrl.change"))) { g_rebind = i; g_speed_rebind = false; } ImGui::PopID();
+ 		}
+-		{	/* (Valhalla Knights 3 patch 0005) the PC's own keys beside the Vita's: the fast-forward (window.c) */
+-			ImGui::TableNextRow(); ImGui::TableNextColumn(); ImGui::TextColored(ui::accent, "%s", "PC");
+-			ImGui::TableNextRow();
+-			ImGui::TableNextColumn(); ImGui::AlignTextToFramePadding(); ImGui::TextUnformatted("Fast-forward");
+-			ImGui::TableNextColumn(); ImGui::AlignTextToFramePadding();
+-			char kn[32]; settings_str("speed_key", "F6", kn, sizeof kn);
+-			if (g_speed_rebind) ImGui::TextColored(ui::accent, "%s", ui_tr("ctrl.press_key")); else ui::chip(*kn ? kn : ui_tr("ctrl.none"), ui::text);
+-			{	const SDL_Keycode fk = SDL_GetKeyFromName(kn);   /* the fast-forward key wins over a Vita button on the same key (window.c): say so */
+-				for (int i = 0, n = window_kb_count(); fk != SDLK_UNKNOWN && i < n; i++)
+-					if (window_kb_key(i) == fk) { ImGui::SameLine(); ImGui::TextColored(ImVec4(1.0f, 0.45f, 0.4f, 1.0f), "also %s: that one won't work", ui_tr(window_kb_label(i))); break; } }
+-			ImGui::TableNextColumn(); ImGui::PushID("ffk"); if (ImGui::Button(ui_tr("ctrl.change"))) { g_speed_rebind = true; g_rebind = -1; } ImGui::PopID();
+-			ImGui::TableNextRow();
+-			ImGui::TableNextColumn(); ImGui::AlignTextToFramePadding(); ImGui::TextUnformatted("Fast-forward key works as");
+-			ImGui::TableNextColumn();
+-			{	static const char *const names[2] = {"Toggle##ffh", "Hold##ffh"};
+-				char m[8]; int v = !std::strcmp(settings_str("speed_mode", "toggle", m, sizeof m), "hold");
+-				if (ui::segmented(names, 2, &v)) { settings_set_str("speed_mode", v ? "hold" : "toggle"); settings_save(); } }
+-			ImGui::TableNextColumn();
+-		}
+ 		ImGui::EndTable();
+ 	}
+-	if (ImGui::Button(ui_tr("ctrl.reset_keys"))) { window_kb_reset(); g_rebind = -1; g_speed_rebind = false; settings_set_str("speed_key", "F6"); settings_set_str("speed_mode", "toggle"); settings_save(); }
++	if (ImGui::Button(ui_tr("ctrl.reset_keys"))) { window_kb_reset(); g_rebind = -1; g_speed_rebind = false; }
+ 	section_label(ui_tr("ctrl.pad"));   /* (U11) the pad -> Vita bindings, a Change/Reset like the keys */
+ 	if (ImGui::BeginTable("padbinds", 3, ImGuiTableFlags_BordersInnerH | ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingStretchProp)) {
+ 		ImGui::TableSetupColumn(ui_tr("ctrl.vita_button")); ImGui::TableSetupColumn(ui_tr("ctrl.button")); ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed);
+@@ -945,6 +902,54 @@
+ 	out[0] = 0;
+ 	if (tv && *tv) snprintf(out, n, "Nativ %s", tv);
+ 	if (right[0]) snprintf(out + strlen(out), n - strlen(out), "%s%s", out[0] ? " · " : "", right);
++}
++static void page_extras(void) {   /* (VK3 patch 0017) what the PC version adds, in one place: the game's own options and sliders (its hooks), the fast-forward */
++	section_label("Game");
++	if (ui::rows_begin("extras-g")) {
++		if (game_kbm_slider_count) for (int i = 0, n = game_kbm_slider_count(); i < n; i++) {
++			const char *key = ""; float lo = 0, hi = 1, def = 0; const char *label = game_kbm_slider(i, &key, &lo, &hi, &def);
++			float v = (float)settings_float(key, def);
++			ui::row(label, game_kbm_slider_help ? game_kbm_slider_help(i) : nullptr);
++			ImGui::PushID(3100 + i); ImGui::SetNextItemWidth(ImGui::GetFontSize() * 14);
++			if (ui::slider_float("##gs", &v, lo, hi, "%.2f\xC3\x97", 0)) { settings_set_float(key, v); settings_save(); }
++			ImGui::SameLine(); if (ImGui::Button("Default")) { settings_set_float(key, def); settings_save(); }
++			ImGui::PopID();
++		}
++		if (game_kbm_option_count) for (int i = 0, n = game_kbm_option_count(); i < n; i++) {
++			bool on = settings_int(game_kbm_option_setting(i), 0) != 0;
++			ui::row(game_kbm_option_label(i), game_kbm_option_help ? game_kbm_option_help(i) : nullptr);
++			ImGui::PushID(3000 + i);
++			if (ui::toggle("opt", &on)) { settings_set_int(game_kbm_option_setting(i), on ? 1 : 0); settings_save(); }
++			ImGui::PopID();
++		}
++		ui::rows_end();
++	}
++	section_label("Fast-forward");
++	if (!ui::rows_begin("extras-ff")) return;
++		ui::row("Speed", "Runs the whole game this many times faster while it is on: movement, battles, dialogue, menus. Its key is below.");
++		{	static const char *const names[3] = {"x2##ffm", "x3##ffm", "x4##ffm"};
++			int v = settings_int("speed_mult", 2) - 2; if (v < 0 || v > 2) v = 0;
++			if (ui::segmented(names, 3, &v)) { settings_set_int("speed_mult", v + 2); settings_save(); window_speed_apply(); } }
++		ui::row("Key", "Switches the fast-forward. It wins over a game button on the same key. Escape cancels a change.");
++		{	char kn[32]; settings_str("speed_key", "F6", kn, sizeof kn);
++			ImGui::AlignTextToFramePadding();
++			if (g_speed_rebind) ImGui::TextColored(ui::accent, "%s", ui_tr("ctrl.press_key")); else ui::chip(*kn ? kn : ui_tr("ctrl.none"), ui::text);
++			ImGui::SameLine(); ImGui::PushID("ffk");
++			if (ImGui::Button(ui_tr("ctrl.change"))) { g_speed_rebind = true; g_rebind = -1; g_game_rebind = -1; }
++			ImGui::SameLine(); if (ImGui::Button("Default")) { settings_set_str("speed_key", "F6"); settings_save(); g_speed_rebind = false; }
++			ImGui::PopID();
++			const SDL_Keycode fk = SDL_GetKeyFromName(kn);
++			for (int i = 0, n = window_kb_count(); fk != SDLK_UNKNOWN && i < n; i++)
++				if (window_kb_key(i) == fk) { ImGui::SameLine(); ImGui::TextColored(ImVec4(1.0f, 0.45f, 0.4f, 1.0f), "also %s: that one won't work", ui_tr(window_kb_label(i))); break; } }
++		ui::row("The key works as", "Toggle: one press on, one press off. Hold: fast only while the key is down.");
++		{	static const char *const names[2] = {"Toggle##ffh", "Hold##ffh"};
++			char m[8]; int v = !std::strcmp(settings_str("speed_mode", "toggle", m, sizeof m), "hold");
++			if (ui::segmented(names, 2, &v)) { settings_set_str("speed_mode", v ? "hold" : "toggle"); settings_save(); } }
++		ui::row("Sound while fast-forwarding", "Faster: the sound plays at the same speed as the game, higher in pitch. Mute: no sound while fast.");
++		{	static const char *const names[2] = {"Faster##ffa", "Mute##ffa"};
++			char m[8]; int v = !std::strcmp(settings_str("speed_audio", "fast", m, sizeof m), "mute");
++			if (ui::segmented(names, 2, &v)) { settings_set_str("speed_audio", v ? "mute" : "fast"); settings_save(); } }
++	ui::rows_end();
+ }
+ static void page_help(void) {
+ 	if (ui::rows_begin("lang")) {   /* (U12b) the language row: menu_lang, applied live (flag icons would need glyphs the font range excludes) */
+@@ -1026,12 +1031,12 @@
+ 
+ /* ---- the full menu (build_ui): a panel over the paused, dimmed game -- the game's name and a Paused chip, the
+  * sections down the side, the page, and Resume / Capture / Quit at the foot */
+-enum { TAB_DISPLAY, TAB_PERF, TAB_GAME, TAB_CONTROLS, TAB_HELP, TAB_N };
+-static const char *const g_tab_names[TAB_N] = {"Display", "Performance", "Game", "Controls", "Help"};   /* (U12b: English names -- the dump's page selector matches them (:1656); the UI shows the catalog) */
+-static const char *const g_tab_ids[TAB_N] = {"nav.display", "nav.performance", "nav.game", "nav.controls", "nav.help"};
++enum { TAB_DISPLAY, TAB_PERF, TAB_GAME, TAB_CONTROLS, TAB_EXTRAS, TAB_HELP, TAB_N };
++static const char *const g_tab_names[TAB_N] = {"Display", "Performance", "Game", "Controls", "Extras", "Help"};   /* (U12b: English names -- the dump's page selector matches them (:1656); the UI shows the catalog) */
++static const char *const g_tab_ids[TAB_N] = {"nav.display", "nav.performance", "nav.game", "nav.controls", "nav.extras", "nav.help"};
+ static const char *const g_tab_blurbs[TAB_N] = {"Resolution, picture and image quality", "Frame rate and on-screen stats",
+-	"Frame rate, view and detail options, volume", "Keyboard, mouse, controller, gyro and camera", "Shortcuts and about"};
+-static const char *const g_tab_blurb_ids[TAB_N] = {"blurb.display", "blurb.performance", "blurb.game", "blurb.controls", "blurb.help"};
++	"Frame rate, view and detail options, volume", "Keyboard, mouse, controller, gyro and camera", "What the PC version adds: camera, combat, fast-forward", "Shortcuts and about"};
++static const char *const g_tab_blurb_ids[TAB_N] = {"blurb.display", "blurb.performance", "blurb.game", "blurb.controls", "blurb.extras", "blurb.help"};
+ static int g_select_tab = -1;   /* the bar asked for this page (open_page): selected on the menu's next frame, then -1 */
+ static int g_section = TAB_DISPLAY;
+ static void open_page(int tab) { g_select_tab = tab; overlay_open(); }
+@@ -1070,7 +1075,7 @@
+ 	/* the sections: tabs across the top (UI-03, menu_shell.h); a controller's L1 / R1 (or Ctrl+Tab, Ctrl+Shift+Tab) step them
+ 	 * and the new page's first row takes the focus; left / right on the tabs pick one; D-pad down from the tabs enters
+ 	 * the rows, up from the first row comes back */
+-	static const int order[TAB_N] = {TAB_DISPLAY, TAB_GAME, TAB_CONTROLS, TAB_PERF, TAB_HELP};
++	static const int order[TAB_N] = {TAB_DISPLAY, TAB_GAME, TAB_CONTROLS, TAB_EXTRAS, TAB_PERF, TAB_HELP};
+ 	static bool focus_page;
+ 	/* (U12c) Circle goes up one level -- a row: to its tab; the tabs: resumes the game, as Esc does (UI-03) -- unless it had
+ 	 * something to cancel: an edited slider, a combo or the reset dialog in the frame before (ImGui's nav took this
+@@ -1102,7 +1107,7 @@
+ 	ImGui::TextDisabled("%s", ui_tr(g_tab_blurb_ids[g_section]));
+ 	if (focus_page) { ui::focus_next_item(); focus_page = false; }   /* (the page's first control -- not taken: UI-03) */
+ 	ImGui::Dummy(ImVec2(0, em * 0.2f));
+-	static void (*const pages[TAB_N])(void) = {page_display, page_performance, page_game, page_controls, page_help};
++	static void (*const pages[TAB_N])(void) = {page_display, page_performance, page_game, page_controls, page_extras, page_help};
+ 	static int shown_section = -1;
+ 	if (shown_section != g_section) { shown_section = g_section; ui::help_label = nullptr; }   /* (U10) a new page: the pane starts at its first row */
+ 	/* (U12c, owner: "why so much space for the explanation?") the help pane takes 26 % of the page, 12-16 em
+--- a/runtime/ui/ui_text.c
++++ b/runtime/ui/ui_text.c
+@@ -27,11 +27,13 @@
+ 	{"nav.performance", "Performance", "Leistung"},
+ 	{"nav.game", "Game", "Spiel"},
+ 	{"nav.controls", "Controls", "Steuerung"},
++	{"nav.extras", "Extras", "Extras"},   /* (VK3 patch 0017) */
+ 	{"nav.help", "Help", "Hilfe"},
+ 	{"blurb.display", "Resolution, picture and image quality", "Auflösung, Bild und Bildqualität"},
+ 	{"blurb.performance", "Frame rate and on-screen stats", "Bildrate und Statistiken auf dem Bildschirm"},
+ 	{"blurb.game", "Frame rate, view and detail options, volume", "Bildrate, Sicht und Detailoptionen, Lautstärke"},
+ 	{"blurb.controls", "Keyboard, mouse, controller, gyro and camera", "Tastatur, Maus, Controller, Gyroskop und Kamera"},
++	{"blurb.extras", "What the PC version adds: camera, combat, fast-forward", "Was die PC-Version hinzufügt: Kamera, Kampf, Zeitraffer"},
+ 	{"blurb.help", "Shortcuts and about", "Tastenkürzel und Über"},
+ 	{"header.paused", "Paused", "Pausiert"},
+ 	{"header.resume", "Resume", "Weiter"},

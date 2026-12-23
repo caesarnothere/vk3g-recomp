@@ -1,0 +1,162 @@
+diff --git a/runtime/gfx/gfx_gpu.c b/runtime/gfx/gfx_gpu.c
+--- a/runtime/gfx/gfx_gpu.c
++++ b/runtime/gfx/gfx_gpu.c
+@@ -1231,6 +1231,7 @@
+ 	 * re-hashes every page (and closes them again); nchk: re-checks in frame chk_frame */
+ 	uint32_t span, wclock, nph; uint64_t *ph; int hot, streak, calm, full, nchk; uint64_t big_frame, chk_frame;
+ 	uint64_t chash; int levels; uint64_t bytes; int rep; uint32_t rbytes;   /* rbytes: that replacement's own size (pack_bytes) */   /* rep: e->tex is a texture pack's replacement (texpack.c), not the game's bytes */
++	uint64_t phash; uint32_t dgen; uint8_t phash_ok, dyn;   /* (VK3 patch 0008) its texpack hash (once computed), the run-time replacements' generation it was checked at, and whether e->tex is one */
+ 	uint8_t sx, sy; } TexEntry;   /* sx, sy: a view's texels a guest pixel (its source's scale: target_scale) */   /* chash/levels: the uploaded bytes' hash over the whole span and its mip count (get_texture: a texture that moved) */   /* samp[min][mag][addrmode_u][addrmode_v]; layout: GfxTexture's (3 = cube: a 6-layer cube texture) */
+ /* The texture table: up to MAXTEX entries and tex_budget() bytes of GPU textures (an estimate per entry, TexEntry.bytes), the
+  * least recently used one replaced past either. It was a fixed 512 entries: a Killzone area that samples more than that a
+@@ -1651,6 +1652,22 @@
+ 	free(buf);
+ 	return tex;
+ }
++/* (VK3 patch 0008) a run-time replacement (texpack_dyn_set): an RGBA8 picture as the GPU texture, one level */
++static SDL_GPUTexture *upload_rgba8(const uint8_t *px, uint32_t w, uint32_t h, int srgb) {
++	SDL_GPUTextureCreateInfo ci = { .type = SDL_GPU_TEXTURETYPE_2D, .format = srgb ? SDL_GPU_TEXTUREFORMAT_R8G8B8A8_UNORM_SRGB : SDL_GPU_TEXTUREFORMAT_R8G8B8A8_UNORM, .usage = SDL_GPU_TEXTUREUSAGE_SAMPLER, .width = w, .height = h, .layer_count_or_depth = 1, .num_levels = 1, .sample_count = SDL_GPU_SAMPLECOUNT_1 };
++	SDL_GPUTexture *tex = SDL_CreateGPUTexture(gpu(), &ci);
++	SDL_GPUTransferBufferCreateInfo xci = { .usage = SDL_GPU_TRANSFERBUFFERUSAGE_UPLOAD, .size = 4 * w * h };
++	SDL_GPUTransferBuffer *xb = tex ? SDL_CreateGPUTransferBuffer(gpu(), &xci) : 0;
++	uint8_t *map = xb ? SDL_MapGPUTransferBuffer(gpu(), xb, false) : 0;
++	if (!map) { if (xb) SDL_ReleaseGPUTransferBuffer(gpu(), xb); if (tex) SDL_ReleaseGPUTexture(gpu(), tex); return 0; }
++	memcpy(map, px, (size_t)4 * w * h); SDL_UnmapGPUTransferBuffer(gpu(), xb);
++	SDL_GPUCommandBuffer *cmd = SDL_AcquireGPUCommandBuffer(gpu()); SDL_GPUCopyPass *cp = cmd ? SDL_BeginGPUCopyPass(cmd) : 0;
++	if (cp) { SDL_GPUTextureTransferInfo src = { .transfer_buffer = xb, .pixels_per_row = w, .rows_per_layer = h }; SDL_GPUTextureRegion dst = { .texture = tex, .w = w, .h = h, .d = 1 };
++		SDL_UploadToGPUTexture(cp, &src, &dst, false); SDL_EndGPUCopyPass(cp); gpu_submit(cmd); }
++	else { if (cmd) gpu_submit(cmd); SDL_ReleaseGPUTexture(gpu(), tex); tex = 0; }
++	SDL_ReleaseGPUTransferBuffer(gpu(), xb);
++	return tex;
++}
+ static void upload_texture(TexEntry *e, const GfxTexture *t) {
+ 	int cube = ((t->u_mode >> 4) & 3) == 3, levels = cube ? gfx_texture_cube_levels(t) : gfx_texture_levels(t), layers = cube ? 6 : 1;
+ 	const int old_levels = e->levels;
+@@ -1666,9 +1683,22 @@
+ 		SDL_ReleaseGPUTexture(gpu(), e->tex); e->tex = 0; e->bc = 0;
+ 	}
+ 	if (e->tex && e->rep) { SDL_ReleaseGPUTexture(gpu(), e->tex); e->tex = 0; e->bc = 0; }   /* (a replacement: the new bytes may be another texture's, or the game's own again) */
+-	e->rep = 0; pack_release(e);
+-	if (!cube && texpack_on()) {   /* a texture pack's replacement for these bytes (texpack.c) */
+-		const uint64_t h = texpack_hash(t); const char *path = texpack_find(h);
++	e->rep = 0; e->dyn = 0; e->phash_ok = 0; pack_release(e);
++	e->dgen = texpack_dyn_gen();   /* (VK3 patch 0008: checked against the run-time replacements as they are now) */
++	if (!cube && (texpack_on() || texpack_dyn_any())) {   /* a texture pack's replacement for these bytes (texpack.c) */
++		const uint64_t h = texpack_hash(t); e->phash = h; e->phash_ok = 1;
++		uint32_t dw = 0, dh = 0; uint8_t *dpx = texpack_dyn_get(h, &dw, &dh);
++		if (dpx) {   /* (VK3 patch 0008) a run-time replacement: before the pack's files */
++			SDL_GPUTexture *rt = pack_admit(e, 4ull * dw * dh) ? upload_rgba8(dpx, dw, dh, GFX_TEX_GAMMA(t->format) != 0) : 0;
++			free(dpx);
++			if (rt) {
++				if (e->tex) SDL_ReleaseGPUTexture(gpu(), e->tex);
++				e->tex = rt; e->rep = 1; e->dyn = 1; e->bc = 0; e->rbytes = 4 * dw * dh; pack_bytes += e->rbytes; e->layout = (t->u_mode >> 4) & 3; n_tex_uploads++;
++				static int told; if (told++ < 16) fprintf(stderr, "    texpack: %016llX (texture %#x %ux%u) -> a run-time replacement %ux%u\n", (unsigned long long)h, t->data, t->width, t->height, dw, dh);
++				return;
++			}
++		}
++		const char *path = texpack_on() ? texpack_find(h) : 0;
+ 		if (path) {
+ 			uint32_t nb = 0; SDL_GPUTexture *rt = texpack_upload(e, path, GFX_TEX_GAMMA(t->format) != 0, tex_has_alpha(t), &nb);
+ 			if (rt == TEXPACK_LIMITED) { rt = 0; path = 0; }
+@@ -1848,6 +1878,18 @@
+ 		if (e->calm >= 30) { e->hot = 0; e->streak = 0; e->full = 1; if (trace_sync()) fprintf(stderr, "gpu trace: texture %#x %ux%u stable again: watched\n", e->addr, e->width, e->height); }
+ 	}
+ }
++/* (VK3 patch 0008) after texpack_dyn_set: a texture whose bytes didn't change is uploaded again if a run-time replacement
++ * now exists for it, or it shows one that changed or went -- each entry checked once per generation (a texture hash,
++ * the first time only) */
++static void dyn_recheck(TexEntry *e, const GfxTexture *t) {
++	const uint32_t g = texpack_dyn_gen();
++	if (g == e->dgen) return;
++	e->dgen = g;
++	if (((t->u_mode >> 4) & 3) == 3) return;
++	if (!e->phash_ok) { e->phash = texpack_hash(t); e->phash_ok = 1; }
++	if (!e->dyn && !texpack_dyn_has(e->phash)) return;
++	uint64_t tu0 = us_now(); upload_texture(e, t); tex_account(e); t_texup += us_now() - tu0;
++}
+ static TexEntry *get_texture(const GfxTexture *t) {
+ 	uint64_t th0 = us_now();
+ 	int layout = (t->u_mode >> 4) & 3, watch = gwatch_on();
+@@ -1866,7 +1908,7 @@
+ 		 * its later binds that frame use what was uploaded, and the stamps left open bring the first
+ 		 * bind of the next frame back here (the once-a-frame guarantee) */
+ 		if (!fresh && watch && !e->hot && !tex_verify() && e->chk_frame == gpu_frame_no + 1 && e->nchk >= 4) { fresh = 1; n_tex_deferred++; }
+-		if (fresh) { e->used = ++tex_clock; t_texhash += us_now() - th0; return e; }
++		if (fresh) { e->used = ++tex_clock; t_texhash += us_now() - th0; dyn_recheck(e, t); return e; }
+ 	}
+ 	uint32_t span = tex_span(t);
+ 	if (e && e->ph && e->layout == layout && e->span == span) {
+@@ -1886,7 +1928,7 @@
+ 		/* unchanged: written with the same bytes, or only the other data sharing its first/last
+ 		 * page; `stale` likewise only forces this check -- a static render target viewed as a
+ 		 * texture every frame was re-decoded and re-uploaded every frame */
+-		if (!changed) { e->stale = 0; return e; }
++		if (!changed) { e->stale = 0; dyn_recheck(e, t); return e; }
+ 		if (trace_sync()) fprintf(stderr, "gpu trace: texture %#x fmt %#x %ux%u u%#x re-uploaded: %s (%u of %u pages)\n", t->data, t->format, t->width, t->height, t->u_mode, e->stale ? "a target came down over it and its bytes changed" : "its bytes changed", changed, e->nph);
+ 		e->stale = 0; n_tex_changed++;
+ 		uint64_t tu0 = us_now(); upload_texture(e, t); tex_account(e); t_texup += us_now() - tu0;
+diff --git a/runtime/gfx/texpack.c b/runtime/gfx/texpack.c
+--- a/runtime/gfx/texpack.c
++++ b/runtime/gfx/texpack.c
+@@ -16,6 +16,7 @@
+ #include <string.h>
+ #include <strings.h>
+ #include <sys/stat.h>
++#include <pthread.h>
+ 
+ static uint32_t base_bpp(uint32_t base) {   /* Vita3K gxm::bits_per_pixel, by SceGxmTextureBaseFormat */
+ 	switch (base) {
+@@ -158,3 +159,35 @@
+ 	}
+ 	return lo < nfiles && files[lo].hash == hash ? files[lo].path : 0;
+ }
++
++/* (VK3 patch 0008) run-time replacements: a small table, under a lock (set on the game's thread, read on the renderer's) */
++typedef struct { uint64_t hash; uint8_t *px; uint32_t w, h; } DynRep;
++static DynRep *dyn; static int ndyn, capdyn;
++static pthread_mutex_t dyn_m = PTHREAD_MUTEX_INITIALIZER;
++static volatile uint32_t dyn_gen;
++static int dyn_find(uint64_t hash) { for (int i = 0; i < ndyn; i++) if (dyn[i].hash == hash) return i; return -1; }
++int texpack_dyn_set(uint64_t hash, const uint8_t *rgba, uint32_t w, uint32_t h) {
++	uint8_t *copy = 0;
++	if (rgba) { if (!w || !h || w > 8192 || h > 8192) return 0; copy = malloc((size_t)w * h * 4); if (!copy) return 0; memcpy(copy, rgba, (size_t)w * h * 4); }
++	pthread_mutex_lock(&dyn_m);
++	int i = dyn_find(hash);
++	if (i >= 0) { free(dyn[i].px); if (copy) { dyn[i].px = copy; dyn[i].w = w; dyn[i].h = h; } else dyn[i] = dyn[--ndyn]; }
++	else if (copy) {
++		if (ndyn == capdyn) { capdyn = capdyn ? 2 * capdyn : 16; dyn = realloc(dyn, (size_t)capdyn * sizeof *dyn); }
++		dyn[ndyn++] = (DynRep){ hash, copy, w, h };
++	}
++	__atomic_add_fetch(&dyn_gen, 1, __ATOMIC_RELEASE);
++	pthread_mutex_unlock(&dyn_m);
++	return 1;
++}
++uint32_t texpack_dyn_gen(void) { return __atomic_load_n(&dyn_gen, __ATOMIC_ACQUIRE); }
++int texpack_dyn_any(void) { return __atomic_load_n(&dyn_gen, __ATOMIC_ACQUIRE) != 0; }
++int texpack_dyn_has(uint64_t hash) { pthread_mutex_lock(&dyn_m); const int r = dyn_find(hash) >= 0; pthread_mutex_unlock(&dyn_m); return r; }
++uint8_t *texpack_dyn_get(uint64_t hash, uint32_t *w, uint32_t *h) {
++	uint8_t *r = 0;
++	pthread_mutex_lock(&dyn_m);
++	const int i = dyn_find(hash);
++	if (i >= 0 && (r = malloc((size_t)dyn[i].w * dyn[i].h * 4))) { memcpy(r, dyn[i].px, (size_t)dyn[i].w * dyn[i].h * 4); *w = dyn[i].w; *h = dyn[i].h; }
++	pthread_mutex_unlock(&dyn_m);
++	return r;
++}
+diff --git a/runtime/gfx/texpack.h b/runtime/gfx/texpack.h
+--- a/runtime/gfx/texpack.h
++++ b/runtime/gfx/texpack.h
+@@ -6,4 +6,14 @@
+ uint64_t texpack_hash(const GfxTexture *t);   /* Vita3K's hash_texture_nostride: the first level's used bytes, size, swizzle, palette */
+ int texpack_on(void);                          /* RECOMP_TEXTURE_PACK names a folder (searched at any depth) */
+ const char *texpack_find(uint64_t hash);       /* the replacement's path (.dds preferred over .png), 0 none */
++/* (VK3 patch 0008) replacements made at run time by a game's hooks: an RGBA8 picture for a texture hash, any size (it is
++ * sampled by normalized coordinates, as a pack's PNG). texpack_dyn_set copies it (rgba 0 removes it) and can be called from
++ * any thread; each call bumps texpack_dyn_gen, and the GPU texture cache re-uploads the textures it concerns at their next
++ * use -- a hint bar redrawn for another key binding or input device shows at once. A run-time replacement wins over a
++ * pack's file of the same hash. */
++int texpack_dyn_set(uint64_t hash, const uint8_t *rgba, uint32_t w, uint32_t h);
++uint32_t texpack_dyn_gen(void);                                 /* bumped by every texpack_dyn_set */
++int texpack_dyn_any(void);                                      /* any set (the cache then hashes textures for them) */
++int texpack_dyn_has(uint64_t hash);
++uint8_t *texpack_dyn_get(uint64_t hash, uint32_t *w, uint32_t *h);   /* a copy (free it), 0 none */
+ #endif

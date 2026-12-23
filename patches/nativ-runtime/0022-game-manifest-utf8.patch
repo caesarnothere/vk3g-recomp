@@ -1,0 +1,45 @@
+VK3 patch 0022: a manifest in the game's program: UTF-8 as its code page and long paths, so the game runs from a folder with any letters in its name.
+diff --git a/runtime/build.py b/runtime/build.py
+index 3d95b62..1878934 100644
+--- a/runtime/build.py
++++ b/runtime/build.py
+@@ -367,6 +367,11 @@ def main(argv):
+     objs = sorted(glob.glob(os.path.join(glob.escape(OBJ), "*.o"))) + sorted(glob.glob(os.path.join(glob.escape(IMGUIOBJ), "*.o")))
+     # (Linux links libm/pthread explicitly; zlib: PSARC archives) -- objects only: the code generation flags a link
+     # needs (RECOMP_CFLAGS' -flto) and the libraries' link words
++    if WIN:   # the game's manifest: UTF-8 as its code page (Windows 10 1903+), so a folder with any letters in its name works
++        res, wd = os.path.join(HOSTOBJ, "game_res.o"), os.path.join(RT, "platform", "win")
++        if not os.path.isfile(res) or newer(os.path.join(wd, "game.manifest"), res):
++            if subprocess.run([os.path.join(os.path.dirname(CC), "x86_64-w64-mingw32-windres" + exe), "game.rc", "-O", "coff", "-o", res], cwd=wd).returncode: die("build: game.rc did not compile")
++        hobjs.append(res)
+     link = [CXX if ANDROID else CC] + CPUFLAGS + extra + ["-w"] + hobjs + lwords + objs + sdl_libs + CXXLIB + LIBS + ["-o", OUT]
+     if sum(len(a) + 3 for a in link) > 30000:   # (Windows' command line holds 32 KiB: a game with its on-demand modules --
+         # LOAD_MODULES, ~90 modules' objects -- failed with WinError 206; the objects go into response files, in order)
+diff --git a/runtime/platform/win/game.manifest b/runtime/platform/win/game.manifest
+new file mode 100644
+index 0000000..b5b24f6
+--- /dev/null
++++ b/runtime/platform/win/game.manifest
+@@ -0,0 +1,15 @@
++<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
++<assembly manifestVersion="1.0" xmlns="urn:schemas-microsoft-com:asm.v1">
++  <assemblyIdentity type="win32" name="ProjectNativ.Game" version="1.0.0.0"/>
++  <application xmlns="urn:schemas-microsoft-com:asm.v3">
++    <windowsSettings>
++      <activeCodePage xmlns="http://schemas.microsoft.com/SMI/2019/WindowsSettings">UTF-8</activeCodePage>
++      <longPathAware xmlns="http://schemas.microsoft.com/SMI/2016/WindowsSettings">true</longPathAware>
++    </windowsSettings>
++  </application>
++  <compatibility xmlns="urn:schemas-microsoft-com:compatibility.v1">
++    <application>
++      <supportedOS Id="{8e0f7a12-bfb3-4fe8-b9a5-48fd50a15a9a}"/>
++    </application>
++  </compatibility>
++</assembly>
+diff --git a/runtime/platform/win/game.rc b/runtime/platform/win/game.rc
+new file mode 100644
+index 0000000..bcd4deb
+--- /dev/null
++++ b/runtime/platform/win/game.rc
+@@ -0,0 +1 @@
++1 24 "game.manifest"

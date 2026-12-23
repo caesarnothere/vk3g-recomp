@@ -1,0 +1,32 @@
+diff --git a/runtime/gfx/gfx_gpu.c b/runtime/gfx/gfx_gpu.c
+index d374108..475569e 100644
+--- a/runtime/gfx/gfx_gpu.c
++++ b/runtime/gfx/gfx_gpu.c
+@@ -3803,10 +3803,18 @@ static void readbacks_complete_at_present(void) {
+  * from then on. The graphics code's own accesses (inside gfx_dispatch.c's lock) don't count. RECOMP_GPU_NO_READ_WATCH=1: off. */
+ extern __thread int gfx_host_depth;
+ static uint32_t rw_pending[16]; static int rw_npending;
+-static void read_hook(uint32_t addr) {   /* (from the fault handler, any thread: records only) */
++/* RECOMP_GPU_READ_SYNC=1 (Valhalla Knights 3 patch 0003): the access the watch catches first brings the GPU's pixels into
++ * guest memory before it goes on (gfx_guest_reading: a pending readback lands, a GPU-newer target comes down), and a target
++ * the game reads on the CPU stays watched after each scene's readback, so a read before that readback lands waits for it.
++ * Without it the first read saw stale memory: VK3 composes each character's face, hair and eyes into small 512x256 targets
++ * once, reads them on the CPU at once and keeps what it read -- black skin with garbage stripes, garbage hair. Off by
++ * default: a game that reads a target every frame would take a fault a page each time. */
++static int read_sync(void) { static int v = -1; if (v < 0) { const char *e = getenv("RECOMP_GPU_READ_SYNC"); v = e && *e == '1'; } return v; }
++static void read_hook(uint32_t addr) {   /* (from the fault handler, any thread: records; RECOMP_GPU_READ_SYNC: and syncs) */
+ 	if (gfx_host_depth) return;
+ 	const int i = __atomic_fetch_add(&rw_npending, 1, __ATOMIC_ACQ_REL);
+ 	if (i < 16) __atomic_store_n(&rw_pending[i], addr, __ATOMIC_RELEASE);
++	if (read_sync()) { const uint32_t ps = 1u << gwatch_page_shift(); gfx_guest_reading(addr & ~(ps - 1u), ps); }
+ }
+ static void read_watch_marks(void) {
+ 	int n = __atomic_exchange_n(&rw_npending, 0, __ATOMIC_ACQ_REL); if (n > 16) n = 16;
+@@ -3852,6 +3860,7 @@ static void readback_enqueue(TargetEntry *e) {
+ 	r->fence = SDL_SubmitGPUCommandBufferAndAcquireFence(cmd);
+ 	if (!r->fence) { SDL_ReleaseGPUTransferBuffer(gpu(), xb); nreadbacks--; return; }
+ 	n_readbacks++;
++	if (watch && e->cpu_reads && read_sync()) { GfxTarget g = target_entry_as_gfx(e); gwatch_read_arm(e->addr, (uint32_t)gfx_target_bpp(&g) * e->width * e->height); }   /* (RECOMP_GPU_READ_SYNC: a read before it lands waits for it, read_hook) */
+ }
+ void gfx_gpu_guest_writing(uint32_t addr, uint32_t len) {
+ 	/* BEFORE the bytes land: a target the GPU has drawn into since its last download goes to guest

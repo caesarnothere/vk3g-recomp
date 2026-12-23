@@ -1,0 +1,34 @@
+--- a/runtime/ui/window.c	2026-12-16 17:28:59.440291800 +0400
++++ b/runtime/ui/window.c	2026-12-16 17:28:59.632930200 +0400
+@@ -661,6 +661,13 @@
+ extern int display_pstv_active(void);
+ static int gesture_wanted(void) { uint64_t t = __atomic_load_n(&gesture_hint_ns, __ATOMIC_RELAXED); return t && SDL_GetTicksNS() - t < 200000000ull && !display_pstv_active(); }
+ static int gesture_drag;   /* the left button is dragging a touch (gesture_wanted when it went down) */
++/* (VK3 patch 0012) A game hook's word that the picture wants touches now, as the Vita's screen (VK3: its shops' minigames,
++ * played by touch only): with keyboard and mouse the capture is let go and the pointer is the front touch panel -- as with
++ * Alt held, without it (the right button the rear one, the touch ring in the arrow's place). Valid for 200 ms a call: the
++ * hook calls it each frame the game is there, and the mouse is the look again once it stops. Never in a PS TV layout. */
++static uint64_t pointer_hint_ns;
++void window_touch_pointer_hint(void) { __atomic_store_n(&pointer_hint_ns, SDL_GetTicksNS(), __ATOMIC_RELAXED); }
++static int pointer_wanted(void) { uint64_t t = __atomic_load_n(&pointer_hint_ns, __ATOMIC_RELAXED); return t && SDL_GetTicksNS() - t < 200000000ull && !display_pstv_active(); }
+ /* ... and with a pad: while the window is open a flick of the right stick is a swipe that way -- a touch from the panel's centre
+  * 450 points out over 80 ms (the stick muted for the game meanwhile). Pressing a bumper, moving the cursor and dragging with
+  * Cross never fit a 0.8 s interrogation window (found in testing, 2026-10-20). Another flick needs the stick back near the centre. */
+@@ -1675,7 +1682,7 @@
+ 			if (on != kbm_on) { extern uint64_t display_frames(void); fprintf(stderr, "    input: %s (%s%s, frame %llu)\n", on ? "keyboard and mouse" : "the controller", strcmp(mode, "auto") ? "Play with: " : "", strcmp(mode, "auto") ? mode : kbm_why[0] ? kbm_why : "start", (unsigned long long)display_frames()); }
+ 			if (on && !kbm_on && !said) { said = 1; overlay_toast_titled("Keyboard & mouse", "The mouse looks and aims -- hold [Alt] for the cursor\nControls: [F10]", 6.0); }
+ 			kbm_on = on;
+-			int want = (on || (window_raw_look() && !pstv)) && settings_int("mouse_look", 1) && !overlay_is_open() && !overlay_dialog_active() && win && (SDL_GetWindowFlags(win) & SDL_WINDOW_INPUT_FOCUS) && !(SDL_GetModState() & SDL_KMOD_ALT);
++			int want = (on || (window_raw_look() && !pstv)) && settings_int("mouse_look", 1) && !overlay_is_open() && !overlay_dialog_active() && win && (SDL_GetWindowFlags(win) & SDL_WINDOW_INPUT_FOCUS) && !(SDL_GetModState() & SDL_KMOD_ALT) && !pointer_wanted();   /* (VK3 patch 0012: a game's touch screen) */
+ 			/* SDL's own state, not just ours: the system can drop the capture behind our back (a focus change as
+ 			 * the window opens, say) and rel_on then claimed a capture that wasn't there -- the pointer showed,
+ 			 * left the window and stopped tracking at its edge. Re-applied whenever the two disagree. */
+@@ -2005,7 +2012,7 @@
+ 			 * bumper cursor's ring in its place (the OS arrow hidden, overlay_touch_cursor), blue on the front panel,
+ 			 * orange on the rear (the right button), filled while pressed; over the bars or a menu, the arrow */
+ 			int mt = 0, mtx = 0, mty = 0;
+-			if (!rel_on && !overlay_is_open() && !overlay_mouse_captured() && ((SDL_GetModState() & SDL_KMOD_ALT) || touch_down || mouse_rear_down)) {
++			if (!rel_on && !overlay_is_open() && !overlay_mouse_captured() && ((SDL_GetModState() & SDL_KMOD_ALT) || pointer_wanted() || touch_down || mouse_rear_down)) {
+ 				float px, py; SDL_GetMouseState(&px, &py);
+ 				mt = mouse_to_touch(px, py, 0, &mtx, &mty);
+ 			}

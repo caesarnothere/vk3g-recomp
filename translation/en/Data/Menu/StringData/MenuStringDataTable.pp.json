@@ -1,0 +1,3265 @@
+{
+ "kind": "table",
+ "tables": {
+  "": {
+   "key": 2,
+   "records": {
+    "MSG_BATH_NAME_CLASS_00": {
+     "3": [
+      "1e36f157",
+      "Bath of Desire",
+      1
+     ]
+    },
+    "MSG_BATH_NAME_CLASS_01": {
+     "3": [
+      "10b04c75",
+      "Bath of Passion",
+      1
+     ]
+    },
+    "MSG_BATH_NAME_CLASS_02": {
+     "3": [
+      "a26d6625",
+      "Bath of Bonds",
+      1
+     ]
+    },
+    "MSG_BATH_PROFILE_CLASS_00_LINE_00": {
+     "3": [
+      "30845090",
+      "The first bath for guests of Erotica Heaven.",
+      1
+     ]
+    },
+    "MSG_BATH_PROFILE_CLASS_00_LINE_01": {
+     "3": [
+      "2bd9aecc",
+      "Your trust with the girl starts here.",
+      1
+     ]
+    },
+    "MSG_BATH_PROFILE_CLASS_00_LINE_02": {
+     "3": [
+      "8055df0e",
+      "Will she like you? That's up to you.",
+      1
+     ]
+    },
+    "MSG_BATH_PROFILE_CLASS_01_LINE_00": {
+     "3": [
+      "44f705cf",
+      "Only guests who have earned a girl's trust",
+      1
+     ]
+    },
+    "MSG_BATH_PROFILE_CLASS_01_LINE_01": {
+     "3": [
+      "7b208463",
+      "may enter this bath.",
+      1
+     ]
+    },
+    "MSG_BATH_PROFILE_CLASS_01_LINE_02": {
+     "3": [
+      "59e066bb",
+      "Here you can enjoy passionate service.",
+      1
+     ]
+    },
+    "MSG_BATH_PROFILE_CLASS_02_LINE_00": {
+     "3": [
+      "8f7231b0",
+      "Only guests whose bond with a girl is true",
+      1
+     ]
+    },
+    "MSG_BATH_PROFILE_CLASS_02_LINE_01": {
+     "3": [
+      "93526283",
+      "may enter this legendary bath.",
+      1
+     ]
+    },
+    "MSG_BATH_PROFILE_CLASS_02_LINE_02": {
+     "3": [
+      "75f8e704",
+      "Few in history have ever made it this far.",
+      1
+     ]
+    },
+    "MSG_CAST_PROFILE_NPC_DIEDORITTO_00": {
+     "3": [
+      "cc3b53f9",
+      "Just right if you long to be tormented.",
+      1
+     ]
+    },
+    "MSG_CAST_PROFILE_NPC_DIEDORITTO_01": {
+     "3": [
+      "9aa03d08",
+      "They say she makes anyone weep and wail.",
+      1
+     ]
+    },
+    "MSG_CAST_PROFILE_NPC_DIVA_00": {
+     "3": [
+      "d1329711",
+      "For those who want a friendly angel.",
+      1
+     ]
+    },
+    "MSG_CAST_PROFILE_NPC_DIVA_01": {
+     "3": [
+      "e4c16844",
+      "Be careful: if she likes you too much,",
+      1
+     ]
+    },
+    "MSG_CAST_PROFILE_NPC_DIVA_02": {
+     "3": [
+      "24811835",
+      "she will wring you dry.",
+      1
+     ]
+    },
+    "MSG_CAST_PROFILE_NPC_MEI_00": {
+     "3": [
+      "062061ae",
+      "Short-handed, she now serves guests, too.",
+      1
+     ]
+    },
+    "MSG_CAST_PROFILE_NPC_MEI_01": {
+     "3": [
+      "5b2649cf",
+      "She calls her guests \"Master,\"",
+      1
+     ]
+    },
+    "MSG_CAST_PROFILE_NPC_MEI_02": {
+     "3": [
+      "100759c6",
+      "and she is getting more and more popular.",
+      1
+     ]
+    },
+    "MSG_CAST_PROFILE_NPC_NANASHI_00": {
+     "3": [
+      "062061ae",
+      "Short-handed, she now serves guests, too.",
+      1
+     ]
+    },
+    "MSG_CAST_PROFILE_NPC_NANASHI_01": {
+     "3": [
+      "5a0413cb",
+      "Her honest way of talking makes her popular.",
+      1
+     ]
+    },
+    "MSG_CAST_PROFILE_NPC_RANA_00": {
+     "3": [
+      "7b7e8627",
+      "The best choice for a beating from a queen.",
+      1
+     ]
+    },
+    "MSG_CAST_PROFILE_NPC_RANA_01": {
+     "3": [
+      "8e89363f",
+      "The way she talks down to people",
+      1
+     ]
+    },
+    "MSG_CAST_PROFILE_NPC_RANA_02": {
+     "3": [
+      "83bb8378",
+      "is a big hit with some enthusiasts.",
+      1
+     ]
+    },
+    "MSG_CAST_PROFILE_NPC_SERSHA_00": {
+     "3": [
+      "ddc54a3f",
+      "A girl with a mysterious gaze.",
+      1
+     ]
+    },
+    "MSG_CAST_PROFILE_NPC_SERSHA_01": {
+     "3": [
+      "aa26c1a7",
+      "Guests love her for her fortune-telling, too.",
+      1
+     ]
+    },
+    "MSG_CAST_PROFILE_NPC_SESHIRIA_00": {
+     "3": [
+      "af348117",
+      "For those who want a proud angel.",
+      1
+     ]
+    },
+    "MSG_CAST_PROFILE_NPC_SESHIRIA_01": {
+     "3": [
+      "cd21b151",
+      "She may say no with her lips,",
+      1
+     ]
+    },
+    "MSG_CAST_PROFILE_NPC_SESHIRIA_02": {
+     "3": [
+      "bfdc9dfe",
+      "but she has the skill to satisfy you.",
+      1
+     ]
+    },
+    "MSG_CLAN_NAME_BERONIKA_A": {
+     "3": [
+      "0f9dc948",
+      "Mad Servants",
+      1
+     ]
+    },
+    "MSG_CLAN_NAME_BERONIKA_B": {
+     "3": [
+      "ca529b94",
+      "Destroy Mariachi",
+      1
+     ]
+    },
+    "MSG_CLAN_NAME_INITIAL": {
+     "3": [
+      "9961a0be",
+      "Criminal Chain",
+      1
+     ]
+    },
+    "MSG_EROTICA_HEAVEN_RECEPTION_CAST_SELECT_TITLE": {
+     "3": [
+      "e177ff9d",
+      "Choose the priestess to serve you.",
+      1
+     ]
+    },
+    "MSG_EROTICA_HEAVEN_RECEPTION_ORDER_LIST_CAST_TITLE": {
+     "3": [
+      "e1f7d943",
+      "Priestess",
+      1
+     ]
+    },
+    "MSG_EROTICA_HEAVEN_RECEPTION_ORDER_LIST_CLASS_TITLE": {
+     "3": [
+      "2a67c293",
+      "Rank",
+      1
+     ]
+    },
+    "MSG_EROTICA_HEAVEN_RECEPTION_ORDER_LIST_EQUIP_NOT_SELECT": {
+     "3": [
+      "2a6e16dc",
+      "Not Chosen",
+      1
+     ]
+    },
+    "MSG_EROTICA_HEAVEN_RECEPTION_ORDER_LIST_EQUIP_TITLE": {
+     "3": [
+      "6a5c5943",
+      "Armor",
+      1
+     ]
+    },
+    "MSG_EROTICA_HEAVEN_RECEPTION_ORDER_LIST_TITLE": {
+     "3": [
+      "128766d6",
+      "Order List",
+      1
+     ]
+    },
+    "MSG_HELLS_HIGH_RECEPTION_CAST_SELECT_TITLE": {
+     "3": [
+      "a148b871",
+      "Choose the mistress to serve you.",
+      1
+     ]
+    },
+    "MSG_ITEM_MENU_USE_BP_CONF": {
+     "3": [
+      "a2e4eed2",
+      "To reset BP, your equipment will\ncome off. Use %s?",
+      1
+     ]
+    },
+    "MSG_ITEM_MENU_USE_BP_FULL": {
+     "3": [
+      "cd99d727",
+      "No free item slots, so you can't reset.",
+      1
+     ]
+    },
+    "MSG_ITEM_MENU_USE_RACE_CHANGE_ALREADY": {
+     "3": [
+      "daf83ce2",
+      "%s is already \"%s\".",
+      1
+     ]
+    },
+    "MSG_ITEM_MENU_USE_RACE_CHANGE_CONF": {
+     "3": [
+      "d6501a29",
+      "To change race, your equipment\nwill come off. Use %s?",
+      1
+     ]
+    },
+    "MSG_ITEM_MENU_USE_RACE_CHANGE_NOT_RACE": {
+     "3": [
+      "609915c2",
+      "You can't use it on %s.",
+      1
+     ]
+    },
+    "MSG_ITEM_MENU_USE_RACE_CHANGE_SUCCESS": {
+     "3": [
+      "0a2f8140",
+      "Changed into %s.",
+      1
+     ]
+    },
+    "MSG_MEMB_LIST_SELECTCHARA_DEAD": {
+     "3": [
+      "2cbcbb85",
+      "The dead can't use skills.",
+      1
+     ]
+    },
+    "MSG_MEMB_LIST_SELECTCHARA_SILENCE": {
+     "3": [
+      "00cd9059",
+      "You can't use skills while silenced.",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_ACTIVE_LIST": {
+     "3": [
+      "bd240bda",
+      "Set skills, items, and actions in the slots.",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_ATTACK": {
+     "3": [
+      "ec3744a3",
+      "Attack!",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_ATTACK_EXPLAIN1": {
+     "3": [
+      "7278e057",
+      "Raises your allies' will to attack",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_ATTACK_EXPLAIN2": {
+     "3": [
+      "67f0c78c",
+      "and focuses their attacks on one enemy.",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_ATTACK_TARGET": {
+     "3": [
+      "e2430d13",
+      "All Allies",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_CANNOT_HAVE_ITEM": {
+     "3": [
+      "9f92fa01",
+      "No free item slots, so you can't change it.",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_CROUCH": {
+     "3": [
+      "8eed4fc3",
+      "Crouch",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_CROUCH_EXPLAIN1": {
+     "3": [
+      "cd315d27",
+      "You move slowly while crouching,",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_CROUCH_EXPLAIN2": {
+     "3": [
+      "79fd7c0d",
+      "but enemies pay less attention to you.",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_CROUCH_EXPLAIN3": {
+     "3": [
+      "bf7792b5",
+      "Works better when set in several slots.",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_CROUCH_TARGET": {
+     "3": [
+      "bca5cd8a",
+      "User",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_CROUCH_TYPE_M": {
+     "3": [
+      "8eed4fc3",
+      "Crouch",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_CROUCH_TYPE_M_EXPLAIN1": {
+     "3": [
+      "cd315d27",
+      "You move slowly while crouching,",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_CROUCH_TYPE_M_EXPLAIN2": {
+     "3": [
+      "79fd7c0d",
+      "but enemies pay less attention to you.",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_CROUCH_TYPE_M_EXPLAIN3": {
+     "3": [
+      "bf7792b5",
+      "Works better when set in several slots.",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_CROUCH_TYPE_M_TARGET": {
+     "3": [
+      "bca5cd8a",
+      "User",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_DEFENSE": {
+     "3": [
+      "a56f00f6",
+      "Defend!",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_DEFENSE_EXPLAIN1": {
+     "3": [
+      "df07d40d",
+      "Raises your allies' will to defend",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_DEFENSE_EXPLAIN2": {
+     "3": [
+      "f40ef4e6",
+      "and keeps formation, with support first.",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_DEFENSE_TARGET": {
+     "3": [
+      "e2430d13",
+      "All Allies",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_EXPLAIN1_G_OP_1": {
+     "3": [
+      "c85a1ce6",
+      "Targets the leader of the enemy party",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_EXPLAIN1_G_OP_2": {
+     "3": [
+      "a22e0d30",
+      "Targets enemies with little HP",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_EXPLAIN1_G_OP_3": {
+     "3": [
+      "fc002e0c",
+      "Raises your allies' will to save SP",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_EXPLAIN1_G_OP_4": {
+     "3": [
+      "636d2d79",
+      "Raises your allies' will to survive",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_EXPLAIN1_G_OP_5": {
+     "3": [
+      "0ad06792",
+      "Targets enemies built for attack",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_EXPLAIN1_G_OP_6": {
+     "3": [
+      "a34d733e",
+      "Targets enemies built for healing",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_EXPLAIN2_G_OP_1": {
+     "3": [
+      "23da514f",
+      "to keep them from using Boost.",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_EXPLAIN2_G_OP_2": {
+     "3": [
+      "797fa908",
+      "to thin out the enemy party for sure.",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_EXPLAIN2_G_OP_3": {
+     "3": [
+      "ea6f2272",
+      "and has them attack with weapons.",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_EXPLAIN2_G_OP_4": {
+     "3": [
+      "f4677c27",
+      "and puts healing HP and ailments first.",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_EXPLAIN2_G_OP_5": {
+     "3": [
+      "e3d63419",
+      "and strikes the enemy party's attackers.",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_EXPLAIN2_G_OP_6": {
+     "3": [
+      "db75fcff",
+      "and strikes the enemy party's healers.",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_G_OP1": {
+     "3": [
+      "dc18923b",
+      "Crush the leader!",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_G_OP2": {
+     "3": [
+      "a2171e1d",
+      "Finish them off!",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_G_OP3": {
+     "3": [
+      "bb52c431",
+      "Don't use skills!",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_G_OP4": {
+     "3": [
+      "fbfbc864",
+      "Heal, quickly!",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_G_OP5": {
+     "3": [
+      "b9fa1a90",
+      "Crush Attackers",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_G_OP6": {
+     "3": [
+      "a0de3caa",
+      "Crush Healers",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_ITEM_NUM_SET": {
+     "3": [
+      "cc87f805",
+      "Set how many of the item go in the slot.",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_NOT_SET_DIPLICATE": {
+     "3": [
+      "840cb936",
+      "This skill is already set.",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_OPERATION_SKILL_SINGLETON": {
+     "3": [
+      "c8bf48b0",
+      "You can't set two or more commands at the same time.",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_PASSIVE_LIST": {
+     "3": [
+      "84ba51d6",
+      "Set passive skills.",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_PROVOKE": {
+     "3": [
+      "27af2f8a",
+      "Taunt",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_PROVOKE_EXPLAIN1": {
+     "3": [
+      "76f10fb8",
+      "A taunt draws the enemies' attention",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_PROVOKE_EXPLAIN2": {
+     "3": [
+      "dffa0fc7",
+      "and lures them to you.",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_PROVOKE_EXPLAIN3": {
+     "3": [
+      "bf7792b5",
+      "Works better when set in several slots.",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_PROVOKE_TARGET": {
+     "3": [
+      "bca5cd8a",
+      "User",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_TARGET_G_OP_1": {
+     "3": [
+      "e2430d13",
+      "All Allies",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_TARGET_G_OP_2": {
+     "3": [
+      "e2430d13",
+      "All Allies",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_TARGET_G_OP_3": {
+     "3": [
+      "e2430d13",
+      "All Allies",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_TARGET_G_OP_4": {
+     "3": [
+      "e2430d13",
+      "All Allies",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_TARGET_G_OP_5": {
+     "3": [
+      "e2430d13",
+      "All Allies",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_TARGET_G_OP_6": {
+     "3": [
+      "e2430d13",
+      "All Allies",
+      1
+     ]
+    },
+    "MSG_SHORTCUT_WEIGHT_OVER": {
+     "3": [
+      "711e8f6d",
+      "Too heavy: you can't change the skill.",
+      1
+     ]
+    },
+    "MSG_SKILL_DETACH_CAUTION_WEAPON": {
+     "3": [
+      "4547aa81",
+      "If %s comes off,\nyour weapon will, too. Is that OK?\n",
+      1
+     ]
+    },
+    "MSG_SKILL_MAINJOB_DISAGREE": {
+     "3": [
+      "03ae17a7",
+      "You can't learn it: it isn't your main job.",
+      1
+     ]
+    },
+    "MSG_WIFI_FIGHT_CLAN_NAME": {
+     "3": [
+      "1b0c4609",
+      "Clan Name",
+      1
+     ]
+    },
+    "MSG_WIFI_FIGHT_ENTRY": {
+     "3": [
+      "0dbf63e1",
+      "Entry",
+      1
+     ]
+    },
+    "MSG_WIFI_FIGHT_ONLINE_ID": {
+     "3": [
+      "28209642",
+      "Online ID",
+      1
+     ]
+    },
+    "MSG_WIFI_FIGHT_OPTION": {
+     "3": [
+      "db016569",
+      "Options",
+      1
+     ]
+    },
+    "MSG_WIFI_FIGHT_OPTION_1": {
+     "3": [
+      "d2f1fc2f",
+      "King",
+      1
+     ]
+    },
+    "MSG_WIFI_FIGHT_OPTION_2": {
+     "3": [
+      "a379d658",
+      "Stronger",
+      1
+     ]
+    },
+    "MSG_WIFI_FIGHT_OPTION_3": {
+     "3": [
+      "a2a23a04",
+      "Equal",
+      1
+     ]
+    },
+    "MSG_WIFI_FIGHT_OPTION_4": {
+     "3": [
+      "86128984",
+      "Weaker",
+      1
+     ]
+    },
+    "MSG_WIFI_FIGHT_OPTION_5": {
+     "3": [
+      "7f0930dd",
+      "Rival",
+      1
+     ]
+    },
+    "MSG_WIFI_FIGHT_RIVAL": {
+     "3": [
+      "b7518de0",
+      "Rival List",
+      1
+     ]
+    },
+    "MSG_WIFI_FIGHT_SCORE": {
+     "3": [
+      "27c429b9",
+      "Total WP",
+      1
+     ]
+    },
+    "MSG_WIFI_FIGHT_STATUS": {
+     "3": [
+      "850e9f50",
+      "Status",
+      1
+     ]
+    },
+    "MSG_WIFI_FIGHT_TITLE": {
+     "3": [
+      "92ce990d",
+      "Arena",
+      1
+     ]
+    },
+    "MSG_WIFI_FIGHT_VICTORIES": {
+     "3": [
+      "f0493c3d",
+      "Win Streak",
+      1
+     ]
+    },
+    "MS_CAMP_ARMOR": {
+     "3": [
+      "f7c211e9",
+      "Go to the armor you have.",
+      1
+     ]
+    },
+    "MS_CAMP_ARMOR_NONE": {
+     "3": [
+      "868e6b84",
+      "You have no armor.",
+      1
+     ]
+    },
+    "MS_CAMP_CLAN_NAME": {
+     "3": [
+      "a4f53747",
+      "Change the clan name.",
+      1
+     ]
+    },
+    "MS_CAMP_CONFIG": {
+     "3": [
+      "2b9e3f1c",
+      "Go to the settings.",
+      1
+     ]
+    },
+    "MS_CAMP_IMPORTANT": {
+     "3": [
+      "2af3c810",
+      "Go to the key items you have.",
+      1
+     ]
+    },
+    "MS_CAMP_IMPORTANT_NONE": {
+     "3": [
+      "75801bed",
+      "You have no key items.",
+      1
+     ]
+    },
+    "MS_CAMP_ITEM": {
+     "3": [
+      "3a2cb394",
+      "Go to the items you have.",
+      1
+     ]
+    },
+    "MS_CAMP_ITEM_NONE": {
+     "3": [
+      "2778daac",
+      "You have no items.",
+      1
+     ]
+    },
+    "MS_CAMP_LOAD": {
+     "3": [
+      "b0ab96ba",
+      "Go to the load screen.",
+      1
+     ]
+    },
+    "MS_CAMP_MEDAL": {
+     "3": [
+      "517d1687",
+      "View your titles.",
+      1
+     ]
+    },
+    "MS_CAMP_MEMBER": {
+     "3": [
+      "8417541e",
+      "Choose a member to view stats and more.",
+      1
+     ]
+    },
+    "MS_CAMP_QUEST_LIST": {
+     "3": [
+      "841da1f5",
+      "View the quests you have qualified for.",
+      1
+     ]
+    },
+    "MS_CAMP_QUEST_RECEIVE": {
+     "3": [
+      "ec16ac6b",
+      "View the quests you have taken.",
+      1
+     ]
+    },
+    "MS_CAMP_QUEST_RECEIVE_NONE": {
+     "3": [
+      "c2191128",
+      "You haven't taken any quests.",
+      1
+     ]
+    },
+    "MS_CAMP_RECORD": {
+     "3": [
+      "2a47f1fc",
+      "View your records.",
+      1
+     ]
+    },
+    "MS_CAMP_SAVE": {
+     "3": [
+      "5a2b188a",
+      "Go to the save screen.",
+      1
+     ]
+    },
+    "MS_CAMP_SKILL": {
+     "3": [
+      "c059bf83",
+      "Choose a member to use a skill.",
+      1
+     ]
+    },
+    "MS_CAMP_SKILL_LEARN": {
+     "3": [
+      "f182401a",
+      "Choose a member to learn a skill.",
+      1
+     ]
+    },
+    "MS_CAMP_STRATEGY": {
+     "3": [
+      "dbe3e28d",
+      "View and change the battle formation.",
+      1
+     ]
+    },
+    "MS_CAMP_WEAPON": {
+     "3": [
+      "c556475a",
+      "Go to the weapons you have.",
+      1
+     ]
+    },
+    "MS_CAMP_WEAPON_NONE": {
+     "3": [
+      "756f7a76",
+      "You have no weapons.",
+      1
+     ]
+    },
+    "MS_CAN_USE_SKILL": {
+     "3": [
+      "70a309eb",
+      "Usable Skills",
+      1
+     ]
+    },
+    "MS_CHARA_MAKE_BODY_TATTO": {
+     "3": [
+      "35fdc89d",
+      "Body Tattoo",
+      1
+     ]
+    },
+    "MS_CHARA_MAKE_DIRT": {
+     "3": [
+      "c89a2263",
+      "Dirt",
+      1
+     ]
+    },
+    "MS_CHARA_MAKE_EYE": {
+     "3": [
+      "f037c209",
+      "Eyes",
+      1
+     ]
+    },
+    "MS_CHARA_MAKE_EYEBLOWS": {
+     "3": [
+      "7a803df8",
+      "Eyebrows",
+      1
+     ]
+    },
+    "MS_CHARA_MAKE_EYE_COLOR": {
+     "3": [
+      "041d169a",
+      "Eye Color",
+      1
+     ]
+    },
+    "MS_CHARA_MAKE_FACE_BEARD": {
+     "3": [
+      "47636d72",
+      "Beard",
+      1
+     ]
+    },
+    "MS_CHARA_MAKE_FACE_MAKEUP": {
+     "3": [
+      "299af42d",
+      "Makeup",
+      1
+     ]
+    },
+    "MS_CHARA_MAKE_FACE_PAINT": {
+     "3": [
+      "ec2d7844",
+      "Paint",
+      1
+     ]
+    },
+    "MS_CHARA_MAKE_FACE_SCAR": {
+     "3": [
+      "0cd817bf",
+      "Scars",
+      1
+     ]
+    },
+    "MS_CHARA_MAKE_FACE_TATTO": {
+     "3": [
+      "f8c71188",
+      "Face Tattoo",
+      1
+     ]
+    },
+    "MS_CHARA_MAKE_FAMIRY_NAME": {
+     "3": [
+      "779fb6da",
+      "Last Name",
+      1
+     ]
+    },
+    "MS_CHARA_MAKE_GIVEN_NAME": {
+     "3": [
+      "ef1facb0",
+      "First Name",
+      1
+     ]
+    },
+    "MS_CHARA_MAKE_HAIR_COLOR": {
+     "3": [
+      "be61d6df",
+      "Hair Color",
+      1
+     ]
+    },
+    "MS_CHARA_MAKE_HAIR_STYLE": {
+     "3": [
+      "2d7fe998",
+      "Hairstyle",
+      1
+     ]
+    },
+    "MS_CHARA_MAKE_MOUSE": {
+     "3": [
+      "a3acbd8f",
+      "Mouth",
+      1
+     ]
+    },
+    "MS_CHARA_MAKE_NICKNAME": {
+     "3": [
+      "cca73707",
+      "Nickname",
+      1
+     ]
+    },
+    "MS_CHARA_MAKE_PERSONALITY": {
+     "3": [
+      "d13a274e",
+      "Personality",
+      1
+     ]
+    },
+    "MS_CHARA_MAKE_SEX": {
+     "3": [
+      "ea4a9f7d",
+      "Sex",
+      1
+     ]
+    },
+    "MS_CHARA_MAKE_SKIN_COLOR": {
+     "3": [
+      "3d1a9e7c",
+      "Skin Color",
+      1
+     ]
+    },
+    "MS_CHARA_MAKE_TRIBE": {
+     "3": [
+      "b9081e86",
+      "Race",
+      1
+     ]
+    },
+    "MS_CHARA_MAKE_TYPE": {
+     "3": [
+      "face5792",
+      "Type %d",
+      1
+     ]
+    },
+    "MS_CHMAKE_TOPIC_APPEAR_BEARD": {
+     "3": [
+      "f1518b6f",
+      "Change the shape of the beard.",
+      1
+     ]
+    },
+    "MS_CHMAKE_TOPIC_APPEAR_BODY_TATOO": {
+     "3": [
+      "e7632cb7",
+      "Change the tattoo on the body.",
+      1
+     ]
+    },
+    "MS_CHMAKE_TOPIC_APPEAR_BUST_SIZE": {
+     "3": [
+      "354d2fb5",
+      "Change the bust size.",
+      1
+     ]
+    },
+    "MS_CHMAKE_TOPIC_APPEAR_DECIDE": {
+     "3": [
+      "10c8ea82",
+      "Keep the present looks.",
+      1
+     ]
+    },
+    "MS_CHMAKE_TOPIC_APPEAR_DIRT": {
+     "3": [
+      "29bbda1f",
+      "Change the dirt.",
+      1
+     ]
+    },
+    "MS_CHMAKE_TOPIC_APPEAR_DLC_DECIDE": {
+     "3": [
+      "10c8ea82",
+      "Keep the present looks.",
+      1
+     ]
+    },
+    "MS_CHMAKE_TOPIC_APPEAR_EYEBROWS": {
+     "3": [
+      "64d6f6b5",
+      "Change the shape of the eyebrows.",
+      1
+     ]
+    },
+    "MS_CHMAKE_TOPIC_APPEAR_EYE_COLOR": {
+     "3": [
+      "e50a1b16",
+      "Change the eye color.",
+      1
+     ]
+    },
+    "MS_CHMAKE_TOPIC_APPEAR_FACE_TATOO": {
+     "3": [
+      "1c7c0268",
+      "Change the tattoo on the face.",
+      1
+     ]
+    },
+    "MS_CHMAKE_TOPIC_APPEAR_FAMILY_NAME": {
+     "3": [
+      "1c95d626",
+      "Enter a last name of up to 8 characters.",
+      1
+     ]
+    },
+    "MS_CHMAKE_TOPIC_APPEAR_GIVEN_NAME": {
+     "3": [
+      "f0d68a4f",
+      "Enter a first name of up to 8 characters.",
+      1
+     ]
+    },
+    "MS_CHMAKE_TOPIC_APPEAR_HAIR_COLOR": {
+     "3": [
+      "02c12a1d",
+      "Change the hair color.",
+      1
+     ]
+    },
+    "MS_CHMAKE_TOPIC_APPEAR_HAIR_STYLE": {
+     "3": [
+      "ef9716e3",
+      "Change the hairstyle.",
+      1
+     ]
+    },
+    "MS_CHMAKE_TOPIC_APPEAR_MAKEUP": {
+     "3": [
+      "928bd5a4",
+      "Change the makeup.",
+      1
+     ]
+    },
+    "MS_CHMAKE_TOPIC_APPEAR_MOUSE": {
+     "3": [
+      "377097dd",
+      "Change the shape of the mouth.",
+      1
+     ]
+    },
+    "MS_CHMAKE_TOPIC_APPEAR_NICKNAME": {
+     "3": [
+      "057b0c63",
+      "Enter the name used in the game, up to 8 characters.",
+      1
+     ]
+    },
+    "MS_CHMAKE_TOPIC_APPEAR_PAINT": {
+     "3": [
+      "f203420d",
+      "Change the face paint.",
+      1
+     ]
+    },
+    "MS_CHMAKE_TOPIC_APPEAR_PERSONALITY": {
+     "3": [
+      "571d4b3a",
+      "Change the personality.",
+      1
+     ]
+    },
+    "MS_CHMAKE_TOPIC_APPEAR_SCAR": {
+     "3": [
+      "c31100a4",
+      "Change the scars on the face.",
+      1
+     ]
+    },
+    "MS_CHMAKE_TOPIC_APPEAR_SKIN_COLOR": {
+     "3": [
+      "50b54f6c",
+      "Change the color of the body.",
+      1
+     ]
+    },
+    "MS_CHMAKE_TOPIC_APPEAR_VOICE": {
+     "3": [
+      "4554a2a3",
+      "Change the voice.",
+      1
+     ]
+    },
+    "MS_CHMAKE_TOPIC_BP1": {
+     "3": [
+      "9942cc2d",
+      "Assign the remaining BP (bonus points) to stats.",
+      1
+     ]
+    },
+    "MS_CHMAKE_TOPIC_BP2": {
+     "3": [
+      "ef5c17cf",
+      "You can register the character.",
+      1
+     ]
+    },
+    "MS_CHMAKE_TOPIC_JOB1": {
+     "3": [
+      "b119e215",
+      "Change the main job.",
+      1
+     ]
+    },
+    "MS_CHMAKE_TOPIC_JOB2": {
+     "3": [
+      "64c58db6",
+      "Keep the present job.",
+      1
+     ]
+    },
+    "MS_CHMAKE_TOPIC_TRIBE_DEVIL": {
+     "3": [
+      "37078a59",
+      "The sex of this race can only be Unknown.",
+      1
+     ]
+    },
+    "MS_CHMAKE_TOPIC_TRIBE_MACHINE": {
+     "3": [
+      "7830283b",
+      "Robots can only be Machine.",
+      1
+     ]
+    },
+    "MS_CHMAKE_TOPIC_TRIBE_SEX": {
+     "3": [
+      "fc3b5501",
+      "Choose the character's sex.",
+      1
+     ]
+    },
+    "MS_CHMAKE_TOPIC_TRIBE_TRIBE": {
+     "3": [
+      "726a6eeb",
+      "Choose the character's race.",
+      1
+     ]
+    },
+    "MS_CHMAKE_TPOIC_APPEAR_EYE": {
+     "3": [
+      "7401cfe5",
+      "Change the shape of the eyes.",
+      1
+     ]
+    },
+    "MS_CLAN_NAME_INPUT_TITLE": {
+     "3": [
+      "5779da09",
+      "Enter clan name",
+      1
+     ]
+    },
+    "MS_CLEAR_BIG_BOTTLE_CANNOT_USE": {
+     "3": [
+      "cabe26ee",
+      "It would have no effect.",
+      1
+     ]
+    },
+    "MS_CLEAR_BIG_BOTTLE_USE": {
+     "3": [
+      "8d67d1d9",
+      "Everyone is cured of status ailments.",
+      1
+     ]
+    },
+    "MS_CLEAR_BOTTLE_CANNOT_USE": {
+     "3": [
+      "cabe26ee",
+      "It would have no effect.",
+      1
+     ]
+    },
+    "MS_CLEAR_BOTTLE_USE": {
+     "3": [
+      "622cf0ad",
+      "%s is cured of status ailments.",
+      1
+     ]
+    },
+    "MS_DATE_QUEST_INTERRUPT": {
+     "3": [
+      "be36a752",
+      "Abandon the date quest?",
+      1
+     ]
+    },
+    "MS_DEVIL": {
+     "3": [
+      "1d64d723",
+      "Unknown",
+      1
+     ]
+    },
+    "MS_DUMMY_CLAN_NAME": {
+     "3": [
+      "8b8b4d22",
+      "Clan Name",
+      1
+     ]
+    },
+    "MS_DUMMY_MEMBER_NAME": {
+     "3": [
+      "943728b6",
+      "Member Name",
+      1
+     ]
+    },
+    "MS_EQUIP_MENU_CAUTION_00": {
+     "3": [
+      "001981ec",
+      "Your other weapon will come off\nfor a two-handed one. Is that OK?",
+      1
+     ]
+    },
+    "MS_EQUIP_MENU_CAUTION_01": {
+     "3": [
+      "b6492cdc",
+      "This takes off your two-handed\nweapon. Is that OK?",
+      1
+     ]
+    },
+    "MS_EQUIP_MENU_CAUTION_02": {
+     "3": [
+      "e688f0ee",
+      "Some of your armor will come off\nfor full-body armor. Is that OK?",
+      1
+     ]
+    },
+    "MS_EQUIP_MENU_CAUTION_03": {
+     "3": [
+      "f23a5376",
+      "This takes off your full-body\narmor. Is that OK?",
+      1
+     ]
+    },
+    "MS_EQUIP_MENU_CAUTION_04": {
+     "3": [
+      "b0cdfc24",
+      "Your shield will come off.\nIs that OK?",
+      1
+     ]
+    },
+    "MS_EQUIP_MENU_CAUTION_05": {
+     "3": [
+      "5ef63c84",
+      "Your weapon will come off.\nIs that OK?",
+      1
+     ]
+    },
+    "MS_EQUIP_MENU_CAUTION_VISIBLE_HELM_DEVIL": {
+     "3": [
+      "731ff302",
+      "Demons can't change head gear.",
+      1
+     ]
+    },
+    "MS_EQUIP_MENU_CAUTION_VISIBLE_HELM_FULL_EQUIP": {
+     "3": [
+      "433e7b92",
+      "Head gear can't be changed with full-body gear.",
+      1
+     ]
+    },
+    "MS_EQUIP_MENU_CAUTION_VISIBLE_HELM_MACHINE": {
+     "3": [
+      "1c55863c",
+      "Robots can't change head gear.",
+      1
+     ]
+    },
+    "MS_EQUIP_MENU_CAUTION_VISIBLE_HELM_NON_HELM": {
+     "3": [
+      "5df49115",
+      "No head gear is equipped.",
+      1
+     ]
+    },
+    "MS_EQUIP_MENU_CHANGE": {
+     "3": [
+      "2622c16b",
+      "Change equipment.",
+      1
+     ]
+    },
+    "MS_EQUIP_MENU_CHANGE_ITEM_OVER": {
+     "3": [
+      "03d2d6d5",
+      "No free item slots, so you can't change it.",
+      1
+     ]
+    },
+    "MS_EQUIP_MENU_CHANGE_WEIGHT_CONF": {
+     "3": [
+      "76aaf710",
+      "Too heavy. Some armor will come\noff. Is that OK?",
+      1
+     ]
+    },
+    "MS_EQUIP_MENU_CHANGE_WEIGHT_CONF_CANNOT": {
+     "3": [
+      "3c33ea07",
+      "No free item slots, so you can't take it off.",
+      1
+     ]
+    },
+    "MS_EQUIP_MENU_CHANGE_WEIGHT_OVER": {
+     "3": [
+      "253f8900",
+      "Too heavy to equip.",
+      1
+     ]
+    },
+    "MS_EQUIP_MENU_DEFAULT": {
+     "3": [
+      "2622c16b",
+      "Change equipment.",
+      1
+     ]
+    },
+    "MS_EQUIP_MENU_DETAIL": {
+     "3": [
+      "6b9e21ff",
+      "Showing the details of the stats.",
+      1
+     ]
+    },
+    "MS_EQUIP_MENU_HAVE_NOT_ITEM": {
+     "3": [
+      "fa802df6",
+      "You have no items to equip.",
+      1
+     ]
+    },
+    "MS_GASATSU_NO_MOTO_CANNOT_USE": {
+     "3": [
+      "cabe26ee",
+      "It would have no effect.",
+      1
+     ]
+    },
+    "MS_GASATSU_NO_MOTO_USE": {
+     "3": [
+      "a5771458",
+      "%s got over their stage fright.",
+      1
+     ]
+    },
+    "MS_INJECT_INFO_INT_L": {
+     "3": [
+      "c00d2585",
+      "A shot that raises intellect a lot",
+      1
+     ]
+    },
+    "MS_INJECT_INFO_INT_M": {
+     "3": [
+      "42a3c3d2",
+      "A shot that raises intellect",
+      1
+     ]
+    },
+    "MS_INJECT_INFO_INT_S": {
+     "3": [
+      "ad4229f2",
+      "A shot that raises intellect a little",
+      1
+     ]
+    },
+    "MS_INJECT_INFO_LUC_L": {
+     "3": [
+      "efb4c925",
+      "A shot that raises luck a lot",
+      1
+     ]
+    },
+    "MS_INJECT_INFO_LUC_M": {
+     "3": [
+      "a5fc262b",
+      "A shot that raises luck",
+      1
+     ]
+    },
+    "MS_INJECT_INFO_LUC_S": {
+     "3": [
+      "4028f05d",
+      "A shot that raises luck a little",
+      1
+     ]
+    },
+    "MS_INJECT_INFO_PERONALITY1": {
+     "3": [
+      "1c9a72ff",
+      "Change personality to Free Spirit",
+      1
+     ]
+    },
+    "MS_INJECT_INFO_PERONALITY10": {
+     "3": [
+      "7264df84",
+      "Change personality to Responsible",
+      1
+     ]
+    },
+    "MS_INJECT_INFO_PERONALITY2": {
+     "3": [
+      "d447732e",
+      "Change personality to Cautious",
+      1
+     ]
+    },
+    "MS_INJECT_INFO_PERONALITY3": {
+     "3": [
+      "5d0c408c",
+      "Change personality to Airhead",
+      1
+     ]
+    },
+    "MS_INJECT_INFO_PERONALITY4": {
+     "3": [
+      "49426464",
+      "Change personality to Sore Loser",
+      1
+     ]
+    },
+    "MS_INJECT_INFO_PERONALITY5": {
+     "3": [
+      "1c8524db",
+      "Change personality to Cool",
+      1
+     ]
+    },
+    "MS_INJECT_INFO_PERONALITY6": {
+     "3": [
+      "c90afec5",
+      "Change personality to Serious",
+      1
+     ]
+    },
+    "MS_INJECT_INFO_PERONALITY7": {
+     "3": [
+      "fa9d4c70",
+      "Change personality to Moody",
+      1
+     ]
+    },
+    "MS_INJECT_INFO_PERONALITY8": {
+     "3": [
+      "ca739fe9",
+      "Change personality to Shy",
+      1
+     ]
+    },
+    "MS_INJECT_INFO_PERONALITY9": {
+     "3": [
+      "bf8d38fa",
+      "Change personality to Wild",
+      1
+     ]
+    },
+    "MS_INJECT_INFO_POW_L": {
+     "3": [
+      "a9d7a132",
+      "A shot that raises strength a lot",
+      1
+     ]
+    },
+    "MS_INJECT_INFO_POW_M": {
+     "3": [
+      "ea28a5d2",
+      "A shot that raises strength",
+      1
+     ]
+    },
+    "MS_INJECT_INFO_POW_S": {
+     "3": [
+      "560396fd",
+      "A shot that raises strength a little",
+      1
+     ]
+    },
+    "MS_INJECT_INFO_SKI_L": {
+     "3": [
+      "4f6e372e",
+      "A shot that raises dexterity a lot",
+      1
+     ]
+    },
+    "MS_INJECT_INFO_SKI_M": {
+     "3": [
+      "61a776cc",
+      "A shot that raises dexterity",
+      1
+     ]
+    },
+    "MS_INJECT_INFO_SKI_S": {
+     "3": [
+      "f9d0a293",
+      "A shot that raises dexterity a little",
+      1
+     ]
+    },
+    "MS_INJECT_INFO_SPI_L": {
+     "3": [
+      "e4580f2f",
+      "A shot that raises spirit a lot",
+      1
+     ]
+    },
+    "MS_INJECT_INFO_SPI_M": {
+     "3": [
+      "9bc9958d",
+      "A shot that raises spirit",
+      1
+     ]
+    },
+    "MS_INJECT_INFO_SPI_S": {
+     "3": [
+      "310ab063",
+      "A shot that raises spirit a little",
+      1
+     ]
+    },
+    "MS_INJECT_INFO_TEC_L": {
+     "3": [
+      "c7d52532",
+      "A shot that raises technique a lot",
+      1
+     ]
+    },
+    "MS_INJECT_INFO_TEC_M": {
+     "3": [
+      "fdbfbce3",
+      "A shot that raises technique",
+      1
+     ]
+    },
+    "MS_INJECT_INFO_TEC_S": {
+     "3": [
+      "cd2bdbee",
+      "A shot that raises technique a little",
+      1
+     ]
+    },
+    "MS_INJECT_INFO_VIT_L": {
+     "3": [
+      "7164bf67",
+      "A shot that raises vitality a lot",
+      1
+     ]
+    },
+    "MS_INJECT_INFO_VIT_M": {
+     "3": [
+      "3eb134f7",
+      "A shot that raises vitality",
+      1
+     ]
+    },
+    "MS_INJECT_INFO_VIT_S": {
+     "3": [
+      "a7cc3f1a",
+      "A shot that raises vitality a little",
+      1
+     ]
+    },
+    "MS_INJECT_NAME_INT_L": {
+     "3": [
+      "65b00f3b",
+      "INT Up (L)",
+      1
+     ]
+    },
+    "MS_INJECT_NAME_INT_M": {
+     "3": [
+      "12b73fad",
+      "INT Up (M)",
+      1
+     ]
+    },
+    "MS_INJECT_NAME_INT_S": {
+     "3": [
+      "e8b802ce",
+      "INT Up (S)",
+      1
+     ]
+    },
+    "MS_INJECT_NAME_LUC_L": {
+     "3": [
+      "cf3d16ea",
+      "LUK Up (L)",
+      1
+     ]
+    },
+    "MS_INJECT_NAME_LUC_M": {
+     "3": [
+      "b83a267c",
+      "LUK Up (M)",
+      1
+     ]
+    },
+    "MS_INJECT_NAME_LUC_S": {
+     "3": [
+      "42351b1f",
+      "LUK Up (S)",
+      1
+     ]
+    },
+    "MS_INJECT_NAME_PERONALITY1": {
+     "3": [
+      "1c9a72ff",
+      "Change personality to Free Spirit",
+      1
+     ]
+    },
+    "MS_INJECT_NAME_PERONALITY10": {
+     "3": [
+      "7264df84",
+      "Change personality to Responsible",
+      1
+     ]
+    },
+    "MS_INJECT_NAME_PERONALITY2": {
+     "3": [
+      "d447732e",
+      "Change personality to Cautious",
+      1
+     ]
+    },
+    "MS_INJECT_NAME_PERONALITY3": {
+     "3": [
+      "5d0c408c",
+      "Change personality to Airhead",
+      1
+     ]
+    },
+    "MS_INJECT_NAME_PERONALITY4": {
+     "3": [
+      "49426464",
+      "Change personality to Sore Loser",
+      1
+     ]
+    },
+    "MS_INJECT_NAME_PERONALITY5": {
+     "3": [
+      "1c8524db",
+      "Change personality to Cool",
+      1
+     ]
+    },
+    "MS_INJECT_NAME_PERONALITY6": {
+     "3": [
+      "c90afec5",
+      "Change personality to Serious",
+      1
+     ]
+    },
+    "MS_INJECT_NAME_PERONALITY7": {
+     "3": [
+      "fa9d4c70",
+      "Change personality to Moody",
+      1
+     ]
+    },
+    "MS_INJECT_NAME_PERONALITY8": {
+     "3": [
+      "ca739fe9",
+      "Change personality to Shy",
+      1
+     ]
+    },
+    "MS_INJECT_NAME_PERONALITY9": {
+     "3": [
+      "bf8d38fa",
+      "Change personality to Wild",
+      1
+     ]
+    },
+    "MS_INJECT_NAME_POW_L": {
+     "3": [
+      "076e3223",
+      "STR Up (L)",
+      1
+     ]
+    },
+    "MS_INJECT_NAME_POW_M": {
+     "3": [
+      "706902b5",
+      "STR Up (M)",
+      1
+     ]
+    },
+    "MS_INJECT_NAME_POW_S": {
+     "3": [
+      "8a663fd6",
+      "STR Up (S)",
+      1
+     ]
+    },
+    "MS_INJECT_NAME_SKI_L": {
+     "3": [
+      "43ed2845",
+      "DEX Up (L)",
+      1
+     ]
+    },
+    "MS_INJECT_NAME_SKI_M": {
+     "3": [
+      "34ea18d3",
+      "DEX Up (M)",
+      1
+     ]
+    },
+    "MS_INJECT_NAME_SKI_S": {
+     "3": [
+      "cee525b0",
+      "DEX Up (S)",
+      1
+     ]
+    },
+    "MS_INJECT_NAME_SPI_L": {
+     "3": [
+      "435f19a8",
+      "SPI Up (L)",
+      1
+     ]
+    },
+    "MS_INJECT_NAME_SPI_M": {
+     "3": [
+      "3458293e",
+      "SPI Up (M)",
+      1
+     ]
+    },
+    "MS_INJECT_NAME_SPI_S": {
+     "3": [
+      "ce57145d",
+      "SPI Up (S)",
+      1
+     ]
+    },
+    "MS_INJECT_NAME_TEC_L": {
+     "3": [
+      "f5faa9db",
+      "TEC Up (L)",
+      1
+     ]
+    },
+    "MS_INJECT_NAME_TEC_M": {
+     "3": [
+      "82fd994d",
+      "TEC Up (M)",
+      1
+     ]
+    },
+    "MS_INJECT_NAME_TEC_S": {
+     "3": [
+      "78f2a42e",
+      "TEC Up (S)",
+      1
+     ]
+    },
+    "MS_INJECT_NAME_VIT_L": {
+     "3": [
+      "3f2f3bc4",
+      "VIT Up (L)",
+      1
+     ]
+    },
+    "MS_INJECT_NAME_VIT_M": {
+     "3": [
+      "48280b52",
+      "VIT Up (M)",
+      1
+     ]
+    },
+    "MS_INJECT_NAME_VIT_S": {
+     "3": [
+      "b2273631",
+      "VIT Up (S)",
+      1
+     ]
+    },
+    "MS_INPUT_FIRSTNAME": {
+     "3": [
+      "ad1bf13b",
+      "Please enter a last name.",
+      1
+     ]
+    },
+    "MS_INPUT_LASTNAME": {
+     "3": [
+      "2290febc",
+      "Please enter a first name.",
+      1
+     ]
+    },
+    "MS_INPUT_NICKNAME": {
+     "3": [
+      "a2b7ce04",
+      "Please enter a nickname.",
+      1
+     ]
+    },
+    "MS_ITEM_CANNOT_USE": {
+     "3": [
+      "6abcc050",
+      "You can't use it now.",
+      1
+     ]
+    },
+    "MS_ITEM_MENU_CAN_NOT_DISCARD": {
+     "3": [
+      "53e426f4",
+      "You can't throw that away.",
+      1
+     ]
+    },
+    "MS_ITEM_MENU_DETAIL": {
+     "3": [
+      "ac0fff4b",
+      "Show the details of the item.",
+      1
+     ]
+    },
+    "MS_ITEM_MENU_DFAULT": {
+     "3": [
+      "5fc3d87b",
+      "Use or throw away items.",
+      1
+     ]
+    },
+    "MS_ITEM_MENU_DISCARD_CONF": {
+     "3": [
+      "e6eb33dc",
+      "Throw it away?",
+      1
+     ]
+    },
+    "MS_ITEM_MENU_EQUIP_SELECT": {
+     "3": [
+      "2dd288a3",
+      "Throw away items or view details.",
+      1
+     ]
+    },
+    "MS_ITEM_MENU_HAVE_NOT_UNKNOWN": {
+     "3": [
+      "56cad9d6",
+      "You have no items to identify.",
+      1
+     ]
+    },
+    "MS_ITEM_MENU_IMPORTANT_SELECT": {
+     "3": [
+      "55c87e60",
+      "View items.",
+      1
+     ]
+    },
+    "MS_ITEM_MENU_SORT_CONF": {
+     "3": [
+      "e9ca33cb",
+      "Sort them?",
+      1
+     ]
+    },
+    "MS_ITEM_MENU_UNKNOWN_SELECT": {
+     "3": [
+      "053d7a95",
+      "Choose an item to identify.",
+      1
+     ]
+    },
+    "MS_ITEM_MENU_USE_CONF": {
+     "3": [
+      "1a102a78",
+      "Use\n%s?",
+      1
+     ]
+    },
+    "MS_ITEM_NOT_EFFECT_USE": {
+     "3": [
+      "9d8314f0",
+      "It would be no use to %s.",
+      1
+     ]
+    },
+    "MS_ITEM_NO_USE": {
+     "3": [
+      "cabe26ee",
+      "It would have no effect.",
+      1
+     ]
+    },
+    "MS_JOB_CARD_CANNOT_USE": {
+     "3": [
+      "c0d52490",
+      "%s has already unlocked the job \"%s\".",
+      1
+     ]
+    },
+    "MS_JOB_CARD_CANNOT_USE_MACHINE": {
+     "3": [
+      "ace9fdbc",
+      "Robots can't use job cards.",
+      1
+     ]
+    },
+    "MS_JOB_CARD_MAN_ONLY_USE": {
+     "3": [
+      "7d608074",
+      "Only men can change to \"%s\".",
+      1
+     ]
+    },
+    "MS_JOB_CARD_USE": {
+     "3": [
+      "273eb792",
+      "You can now change to the job \"%s\".",
+      1
+     ]
+    },
+    "MS_JOB_CARD_WOMAN_ONLY_USE": {
+     "3": [
+      "fe771f96",
+      "Only women can change to \"%s\".",
+      1
+     ]
+    },
+    "MS_JOB_LEVEL_MENU_DEFAULT": {
+     "3": [
+      "5efad660",
+      "View job levels and EXP.",
+      1
+     ]
+    },
+    "MS_MACHINE": {
+     "3": [
+      "13f494dc",
+      "Machine",
+      1
+     ]
+    },
+    "MS_MAIN_JOB": {
+     "3": [
+      "a46c715a",
+      "Main Job",
+      1
+     ]
+    },
+    "MS_MAN": {
+     "3": [
+      "13c47606",
+      "Male",
+      1
+     ]
+    },
+    "MS_MAN_WOMAN": {
+     "3": [
+      "3091c5bb",
+      "M / F",
+      1
+     ]
+    },
+    "MS_MARK_CLEAR_BOTTLE_CANNOT_USE": {
+     "3": [
+      "cabe26ee",
+      "It would have no effect.",
+      1
+     ]
+    },
+    "MS_MARK_CLEAR_BOTTLE_USE": {
+     "3": [
+      "5bee13e0",
+      "%s is no longer a target.",
+      1
+     ]
+    },
+    "MS_MEDAL_MENU_DEFAULT": {
+     "3": [
+      "3630b282",
+      "View the titles you have earned.",
+      1
+     ]
+    },
+    "MS_MEMBER_SKILL_TOP_INFO": {
+     "3": [
+      "0e5823ef",
+      "View and learn skills.",
+      1
+     ]
+    },
+    "MS_MEMBER_SKILL_TOP_NOT_LEARNED_SKILL": {
+     "3": [
+      "fcb6c5a1",
+      "No skills learned.",
+      1
+     ]
+    },
+    "MS_MEMBER_SKILL_TOP_SPECIAL": {
+     "3": [
+      "bb3c2bcc",
+      "Special",
+      1
+     ]
+    },
+    "MS_MEMB_DETAIL_EQUIP": {
+     "3": [
+      "2622c16b",
+      "Change equipment.",
+      1
+     ]
+    },
+    "MS_MEMB_DETAIL_PARAM": {
+     "3": [
+      "5a0db6ba",
+      "View basic stats and assign bonus points.",
+      1
+     ]
+    },
+    "MS_MEMB_DETAIL_SHORTCUT": {
+     "3": [
+      "cce4431a",
+      "Set shortcuts.",
+      1
+     ]
+    },
+    "MS_MEMB_DETAIL_SKILL": {
+     "3": [
+      "20d187a5",
+      "Learn new skills or view the ones you know.",
+      1
+     ]
+    },
+    "MS_MEMB_PARAM_BP": {
+     "3": [
+      "5a0db6ba",
+      "View basic stats and assign bonus points.",
+      1
+     ]
+    },
+    "MS_MEMB_PARAM_CANNOT_BP": {
+     "3": [
+      "964a92f2",
+      "No points left.",
+      1
+     ]
+    },
+    "MS_MEMB_PARAM_JOB": {
+     "3": [
+      "6f555a08",
+      "View job levels.",
+      1
+     ]
+    },
+    "MS_MEMB_PARAM_POINT_CONF": {
+     "3": [
+      "0d0a0554",
+      "Is this all right?",
+      1
+     ]
+    },
+    "MS_MEMB_TOP_CANNOT_CLAN": {
+     "3": [
+      "0ced82ba",
+      "You can't change the clan name yet.",
+      1
+     ]
+    },
+    "MS_MEMB_TOP_CLAN": {
+     "3": [
+      "3ac92b1e",
+      "Change the clan name.",
+      1
+     ]
+    },
+    "MS_MEMB_TOP_SELECT": {
+     "3": [
+      "5f1a2a25",
+      "Choose a member.",
+      1
+     ]
+    },
+    "MS_MOTO_BP_RESET_CANNOT_USE": {
+     "3": [
+      "6410c43a",
+      "You can't use it: no BP has been assigned yet.",
+      1
+     ]
+    },
+    "MS_MOTO_BP_RESET_USE": {
+     "3": [
+      "f034fb68",
+      "BP was reset. Please assign your basic stats again.",
+      1
+     ]
+    },
+    "MS_NON_COMBAT_CLEAR_BOTTLE_CANNOT_USE": {
+     "3": [
+      "cabe26ee",
+      "It would have no effect.",
+      1
+     ]
+    },
+    "MS_NON_COMBAT_CLEAR_BOTTLE_USE": {
+     "3": [
+      "0d75a637",
+      "%s is back on their feet.",
+      1
+     ]
+    },
+    "MS_NOT_HAVE_UNKNOWN_ITEM": {
+     "3": [
+      "56cad9d6",
+      "You have no items to identify.",
+      1
+     ]
+    },
+    "MS_NOT_USE_HERE": {
+     "3": [
+      "4df689dc",
+      "You can't use it here.",
+      1
+     ]
+    },
+    "MS_NOT_USE_NOW_JOB": {
+     "3": [
+      "79d64b4d",
+      "You can't use it with your present job.",
+      1
+     ]
+    },
+    "MS_NO_JOB": {
+     "3": [
+      "681569d8",
+      "None",
+      1
+     ]
+    },
+    "MS_OLD_BIG_BOTTLE_HP_CANNOT_USE": {
+     "3": [
+      "cabe26ee",
+      "It would have no effect.",
+      1
+     ]
+    },
+    "MS_OLD_BIG_BOTTLE_HP_USE": {
+     "3": [
+      "81e87d84",
+      "Everyone recovered HP.",
+      1
+     ]
+    },
+    "MS_OLD_BIG_BOTTLE_SP_CANNOT_USE": {
+     "3": [
+      "cabe26ee",
+      "It would have no effect.",
+      1
+     ]
+    },
+    "MS_OLD_BIG_BOTTLE_SP_USE": {
+     "3": [
+      "535c4dd9",
+      "Everyone recovered SP.",
+      1
+     ]
+    },
+    "MS_OLD_BOTTLE_FAILED": {
+     "3": [
+      "15cc9752",
+      "It had no effect.",
+      1
+     ]
+    },
+    "MS_OLD_BOTTLE_HP_CANNOT_USE": {
+     "3": [
+      "cabe26ee",
+      "It would have no effect.",
+      1
+     ]
+    },
+    "MS_OLD_BOTTLE_HP_USE": {
+     "3": [
+      "cd14c601",
+      "%s recovered HP.",
+      1
+     ]
+    },
+    "MS_OLD_BOTTLE_MYSTERIOUS_USE": {
+     "3": [
+      "2b3b58dd",
+      "There was no effect.",
+      1
+     ]
+    },
+    "MS_OLD_BOTTLE_SP_CANNOT_USE": {
+     "3": [
+      "cabe26ee",
+      "It would have no effect.",
+      1
+     ]
+    },
+    "MS_OLD_BOTTLE_SP_USE": {
+     "3": [
+      "e4d80700",
+      "%s recovered SP.",
+      1
+     ]
+    },
+    "MS_OPERATION_1": {
+     "3": [
+      "a0058b99",
+      "Tactics 1",
+      1
+     ]
+    },
+    "MS_OPERATION_2": {
+     "3": [
+      "390cda23",
+      "Tactics 2",
+      1
+     ]
+    },
+    "MS_OPERATION_3": {
+     "3": [
+      "4e0beab5",
+      "Tactics 3",
+      1
+     ]
+    },
+    "MS_OPERATION_4": {
+     "3": [
+      "d06f7f16",
+      "Tactics 4",
+      1
+     ]
+    },
+    "MS_OPERATION_CAREFULLY": {
+     "3": [
+      "ec71f877",
+      "Heal minor wounds",
+      1
+     ]
+    },
+    "MS_OPERATION_CLOSE": {
+     "3": [
+      "a626ad83",
+      "Fight up close",
+      1
+     ]
+    },
+    "MS_OPERATION_DECOY": {
+     "3": [
+      "91cfcf1f",
+      "Draw enemies",
+      1
+     ]
+    },
+    "MS_OPERATION_DEFENSE": {
+     "3": [
+      "7e4188c0",
+      "Focus on defense",
+      1
+     ]
+    },
+    "MS_OPERATION_FREE": {
+     "3": [
+      "75b38962",
+      "Fight freely",
+      1
+     ]
+    },
+    "MS_OPERATION_HELP_FORM_CHANGE": {
+     "3": [
+      "034f06b3",
+      "Change the position of the chosen member.",
+      1
+     ]
+    },
+    "MS_OPERATION_HELP_OPE_CHANGE": {
+     "3": [
+      "fa452dad",
+      "Change the tactics.",
+      1
+     ]
+    },
+    "MS_OPERATION_HELP_OPE_NAME": {
+     "3": [
+      "04373ab4",
+      "Rename the tactics.",
+      1
+     ]
+    },
+    "MS_OPERATION_HELP_SELECT_MEM": {
+     "3": [
+      "fc5b1106",
+      "Choose a member to move in the formation.",
+      1
+     ]
+    },
+    "MS_OPERATION_HELP_TOP_FORM": {
+     "3": [
+      "1ff1fdf5",
+      "Set the formation.",
+      1
+     ]
+    },
+    "MS_OPERATION_HELP_TOP_STR": {
+     "3": [
+      "57635f9d",
+      "Set tactics and rename them.",
+      1
+     ]
+    },
+    "MS_OPERATION_NO_ESCAPE": {
+     "3": [
+      "82e0d3b3",
+      "Don't run off",
+      1
+     ]
+    },
+    "MS_OPERATION_NO_SKILL": {
+     "3": [
+      "70d26ddd",
+      "No skills",
+      1
+     ]
+    },
+    "MS_OPERATION_PINCH_RECOVERY": {
+     "3": [
+      "5ae207e2",
+      "Heal when in danger",
+      1
+     ]
+    },
+    "MS_OPERATION_RANGED": {
+     "3": [
+      "f3396591",
+      "Fight at range",
+      1
+     ]
+    },
+    "MS_OPERATION_STOP": {
+     "3": [
+      "0d968111",
+      "Do nothing",
+      1
+     ]
+    },
+    "MS_OPERATION_SUPPORT": {
+     "3": [
+      "8d532874",
+      "Focus on support",
+      1
+     ]
+    },
+    "MS_OPTION_CAMERA_PITCH": {
+     "3": [
+      "59c37e53",
+      "Change how the camera moves up and down.",
+      1
+     ]
+    },
+    "MS_OPTION_CAMERA_YAW": {
+     "3": [
+      "bc381e25",
+      "Change how the camera moves left and right.",
+      1
+     ]
+    },
+    "MS_OPTION_CREDIT": {
+     "3": [
+      "95ab6226",
+      "View the staff roll.",
+      1
+     ]
+    },
+    "MS_OPTION_INITIALIZE": {
+     "3": [
+      "e5d7eb9d",
+      "Restore the default settings.",
+      1
+     ]
+    },
+    "MS_OPTION_LUCKY_AMULET": {
+     "3": [
+      "c8f7a311",
+      "Turn the Lucky Can of Cat Food on or off.",
+      1
+     ]
+    },
+    "MS_OPTION_MINIMAP": {
+     "3": [
+      "6083b609",
+      "Change how the minimap is shown.",
+      1
+     ]
+    },
+    "MS_OPTION_OPERATION_TOUCH": {
+     "3": [
+      "378acee4",
+      "Turn touch controls on or off. When off, keys do the same.",
+      1
+     ]
+    },
+    "MS_OPTION_UNDERWEAR": {
+     "3": [
+      "9d96b7e7",
+      "Change the pattern of the girls' panties.",
+      1
+     ]
+    },
+    "MS_OPTION_VOLUME_BGM": {
+     "3": [
+      "837dbb44",
+      "Change the music volume.",
+      1
+     ]
+    },
+    "MS_OPTION_VOLUME_SE": {
+     "3": [
+      "9081fdb9",
+      "Change the sound effect volume.",
+      1
+     ]
+    },
+    "MS_OPTION_VOLUME_VOICE": {
+     "3": [
+      "0dd89746",
+      "Change the voice volume.",
+      1
+     ]
+    },
+    "MS_OPTION_YAW_SPEED": {
+     "3": [
+      "60735236",
+      "Change how fast the camera turns.",
+      1
+     ]
+    },
+    "MS_PANE_ADD_TITLE_CLAN": {
+     "3": [
+      "fad83a06",
+      "Clan",
+      1
+     ]
+    },
+    "MS_PANE_ADD_TITLE_DISMISS": {
+     "3": [
+      "b4cf1974",
+      "For Dismissal",
+      1
+     ]
+    },
+    "MS_PANE_ADD_TITLE_EMPLOY": {
+     "3": [
+      "86fa5018",
+      "For Hire",
+      1
+     ]
+    },
+    "MS_PANE_ADD_TITLE_MEMBER": {
+     "3": [
+      "81de5730",
+      "Members",
+      1
+     ]
+    },
+    "MS_PANE_ADD_TITLE_RECOVER": {
+     "3": [
+      "de33dea9",
+      "Treatment",
+      1
+     ]
+    },
+    "MS_PANE_ADD_TITLE_REVIVE": {
+     "3": [
+      "031dddf1",
+      "Revival",
+      1
+     ]
+    },
+    "MS_PARALYZE_CLEAR_BOTTLE_CANNOT_USE": {
+     "3": [
+      "cabe26ee",
+      "It would have no effect.",
+      1
+     ]
+    },
+    "MS_PARALYZE_CLEAR_BOTTLE_USE": {
+     "3": [
+      "e53a4bea",
+      "%s is cured of paralysis.",
+      1
+     ]
+    },
+    "MS_PARAM_INFO_INT1": {
+     "3": [
+      "9803980f",
+      "Affects max SP and magic attack.",
+      1
+     ]
+    },
+    "MS_PARAM_INFO_LUC1": {
+     "3": [
+      "407b9026",
+      "Affects avoiding traps and critical hits",
+      1
+     ]
+    },
+    "MS_PARAM_INFO_LUC2": {
+     "3": [
+      "b3f2e862",
+      "and the weight limit.",
+      1
+     ]
+    },
+    "MS_PARAM_INFO_POW1": {
+     "3": [
+      "c2fe785f",
+      "Affects melee attack",
+      1
+     ]
+    },
+    "MS_PARAM_INFO_POW2": {
+     "3": [
+      "b3f2e862",
+      "and the weight limit.",
+      1
+     ]
+    },
+    "MS_PARAM_INFO_SKI1": {
+     "3": [
+      "cde57df8",
+      "Affects avoiding traps",
+      1
+     ]
+    },
+    "MS_PARAM_INFO_SKI2": {
+     "3": [
+      "b3f2e862",
+      "and the weight limit.",
+      1
+     ]
+    },
+    "MS_PARAM_INFO_SPI1": {
+     "3": [
+      "d1567b36",
+      "Affects magic defense and resisting ailments",
+      1
+     ]
+    },
+    "MS_PARAM_INFO_SPI2": {
+     "3": [
+      "b3f2e862",
+      "and the weight limit.",
+      1
+     ]
+    },
+    "MS_PARAM_INFO_TEC1": {
+     "3": [
+      "26f40382",
+      "Affects melee and ranged attack.",
+      1
+     ]
+    },
+    "MS_PARAM_INFO_VIT1": {
+     "3": [
+      "20efac4e",
+      "Affects max HP and physical defense.",
+      1
+     ]
+    },
+    "MS_PARAM_INT": {
+     "3": [
+      "9af8fb29",
+      "INT",
+      1
+     ]
+    },
+    "MS_PARAM_LUC": {
+     "3": [
+      "0180c19f",
+      "LUK",
+      1
+     ]
+    },
+    "MS_PARAM_POINT_MENU_DEFAULT": {
+     "3": [
+      "5e9847c5",
+      "Assign bonus points.",
+      1
+     ]
+    },
+    "MS_PARAM_POW": {
+     "3": [
+      "01f4c8c2",
+      "STR",
+      1
+     ]
+    },
+    "MS_PARAM_SKI": {
+     "3": [
+      "c20ffdf8",
+      "DEX",
+      1
+     ]
+    },
+    "MS_PARAM_SPI": {
+     "3": [
+      "4543d88e",
+      "SPI",
+      1
+     ]
+    },
+    "MS_PARAM_TEC": {
+     "3": [
+      "6e486f72",
+      "TEC",
+      1
+     ]
+    },
+    "MS_PARAM_VIT": {
+     "3": [
+      "722d529e",
+      "VIT",
+      1
+     ]
+    },
+    "MS_PARTNERS_MARKET_MENU_DISMISS": {
+     "3": [
+      "3963c837",
+      "Dismiss Members",
+      1
+     ]
+    },
+    "MS_PARTNERS_MARKET_MENU_EMPLOY": {
+     "3": [
+      "9f697ae0",
+      "Hire Members",
+      1
+     ]
+    },
+    "MS_PERSON_ANGRY": {
+     "3": [
+      "740c3d45",
+      "Moody",
+      1
+     ]
+    },
+    "MS_PERSON_ANIMAL": {
+     "3": [
+      "93cfc998",
+      "Airhead",
+      1
+     ]
+    },
+    "MS_PERSON_CRUEL": {
+     "3": [
+      "8e7305fd",
+      "Cool",
+      1
+     ]
+    },
+    "MS_PERSON_GREEDY": {
+     "3": [
+      "b8f7e94d",
+      "Responsible",
+      1
+     ]
+    },
+    "MS_PERSON_HAVOC": {
+     "3": [
+      "805d7ede",
+      "Wild",
+      1
+     ]
+    },
+    "MS_PERSON_HONESTY": {
+     "3": [
+      "1e1afc7c",
+      "Serious",
+      1
+     ]
+    },
+    "MS_PERSON_LONEWOLF": {
+     "3": [
+      "fe848ae3",
+      "Free Spirit",
+      1
+     ]
+    },
+    "MS_PERSON_LOOKGOOD": {
+     "3": [
+      "3bbb1f56",
+      "Sore Loser",
+      1
+     ]
+    },
+    "MS_PERSON_TIMID": {
+     "3": [
+      "349d9c99",
+      "Shy",
+      1
+     ]
+    },
+    "MS_PERSON_WORRIER": {
+     "3": [
+      "44a7bde8",
+      "Cautious",
+      1
+     ]
+    },
+    "MS_POISON_CLEAR_BOTTLE_CANNOT_USE": {
+     "3": [
+      "cabe26ee",
+      "It would have no effect.",
+      1
+     ]
+    },
+    "MS_POISON_CLEAR_BOTTLE_USE": {
+     "3": [
+      "52967722",
+      "%s is cured of poison.",
+      1
+     ]
+    },
+    "MS_PRESENT_USE": {
+     "3": [
+      "320180aa",
+      "Give this item as a present?",
+      1
+     ]
+    },
+    "MS_QUESTION_CANCEL_CHMAKE": {
+     "3": [
+      "a399f95f",
+      "Stop making this character?",
+      1
+     ]
+    },
+    "MS_QUEST_ACCEPT_NO": {
+     "3": [
+      "e4712c19",
+      "Decline",
+      1
+     ]
+    },
+    "MS_QUEST_ACCEPT_QUESTION": {
+     "3": [
+      "9d76f0f6",
+      "Take this quest?",
+      1
+     ]
+    },
+    "MS_QUEST_ACCEPT_YES": {
+     "3": [
+      "f70db799",
+      "Accept",
+      1
+     ]
+    },
+    "MS_REBIRTH_SMALL_BOTTLE_CANNOT_USE": {
+     "3": [
+      "cabe26ee",
+      "It would have no effect.",
+      1
+     ]
+    },
+    "MS_REBIRTH_SMALL_BOTTLE_USE": {
+     "3": [
+      "0b4cb3d2",
+      "%s came back to life.",
+      1
+     ]
+    },
+    "MS_RECORD_MENU_DEFAULT": {
+     "3": [
+      "627b3a0d",
+      "View your records.",
+      1
+     ]
+    },
+    "MS_REFRESH_BIG_BOTTLE_USE": {
+     "3": [
+      "5ffa1573",
+      "Everyone recovered HP and SP and was cured of ailments.",
+      1
+     ]
+    },
+    "MS_REFRESH_SMALL_BOTTLE_USE": {
+     "3": [
+      "18ab0406",
+      "%s recovered HP and SP and was cured of ailments.",
+      1
+     ]
+    },
+    "MS_REMAIND_BP": {
+     "3": [
+      "2edc9e3d",
+      "BP Left",
+      1
+     ]
+    },
+    "MS_SEARCH_CARD_CANNOT_USE": {
+     "3": [
+      "b3b246c7",
+      "You have no items to identify.",
+      1
+     ]
+    },
+    "MS_SELECT_ITEM_JUDGMENT": {
+     "3": [
+      "053d7a95",
+      "Choose an item to identify.",
+      1
+     ]
+    },
+    "MS_SILENCE_CLEAR_BOTTLE_CANNOT_USE": {
+     "3": [
+      "cabe26ee",
+      "It would have no effect.",
+      1
+     ]
+    },
+    "MS_SILENCE_CLEAR_BOTTLE_USE": {
+     "3": [
+      "8151e72a",
+      "%s is cured of silence.",
+      1
+     ]
+    },
+    "MS_SKILL_BOOK_CANNOT_USE": {
+     "3": [
+      "970e75a9",
+      "%s already knows %s.",
+      1
+     ]
+    },
+    "MS_SKILL_BOOK_USE": {
+     "3": [
+      "c0d35583",
+      "Learned the skill \"%s\".",
+      1
+     ]
+    },
+    "MS_SKILL_LEARNED": {
+     "3": [
+      "31489e54",
+      "Already learned.",
+      1
+     ]
+    },
+    "MS_SKILL_LEARN_CONFIRM": {
+     "3": [
+      "c66ba332",
+      "Learn %s?",
+      1
+     ]
+    },
+    "MS_SKILL_LEARN_POINT_INSUFFICIENCY": {
+     "3": [
+      "c55c891a",
+      "Not enough Skill Bonus Points.",
+      1
+     ]
+    },
+    "MS_SKILL_LIST_BROWSEMODE": {
+     "3": [
+      "1f336026",
+      "View the skills you have learned.",
+      1
+     ]
+    },
+    "MS_SKILL_LIST_TITLE": {
+     "3": [
+      "1806dff0",
+      "%s Skills",
+      1
+     ]
+    },
+    "MS_SKILL_LIST_TITLE_SPECIAL": {
+     "3": [
+      "bb3c2bcc",
+      "Special",
+      1
+     ]
+    },
+    "MS_SKILL_NOT_EFFECTIVE": {
+     "3": [
+      "b26a9e71",
+      "It has no effect.",
+      1
+     ]
+    },
+    "MS_SKILL_NOT_LEARN": {
+     "3": [
+      "05f89378",
+      "You can't learn it yet.",
+      1
+     ]
+    },
+    "MS_SKILL_NOT_USE_STATE": {
+     "3": [
+      "ef16d30c",
+      "%s is in no condition to use skills.",
+      1
+     ]
+    },
+    "MS_SKILL_TREE_INFO": {
+     "3": [
+      "ea60cc02",
+      "View your skills and learn new ones.",
+      1
+     ]
+    },
+    "MS_SKILL_TREE_TITLE": {
+     "3": [
+      "bc5cf767",
+      "%s Skill Tree",
+      1
+     ]
+    },
+    "MS_SLEEP_CLEAR_BOTTLE_CANNOT_USE": {
+     "3": [
+      "cabe26ee",
+      "It would have no effect.",
+      1
+     ]
+    },
+    "MS_SLEEP_CLEAR_BOTTLE_USE": {
+     "3": [
+      "9197aff5",
+      "%s woke up.",
+      1
+     ]
+    },
+    "MS_SNAP_PURSE_CANNOT_USE": {
+     "3": [
+      "cabe26ee",
+      "It would have no effect.",
+      1
+     ]
+    },
+    "MS_SNAP_PURSE_USE": {
+     "3": [
+      "fa0860ff",
+      "%s is no longer broke.",
+      1
+     ]
+    },
+    "MS_SP_INSUFFICIENCY": {
+     "3": [
+      "29d899fc",
+      "Not enough SP.",
+      1
+     ]
+    },
+    "MS_TRAP_LEVEL": {
+     "3": [
+      "37403ad9",
+      "Trap Lv.%d",
+      1
+     ]
+    },
+    "MS_UP_MOTO_HP_CANNOT_USE": {
+     "3": [
+      "cabef7e9",
+      "HP can't go any higher.",
+      1
+     ]
+    },
+    "MS_UP_MOTO_HP_USE": {
+     "3": [
+      "159b6b3f",
+      "Max HP rose by 500.",
+      1
+     ]
+    },
+    "MS_UP_MOTO_PARAMETER_CANNOT_USE": {
+     "3": [
+      "539c844d",
+      "%s can't go any higher.",
+      1
+     ]
+    },
+    "MS_UP_MOTO_PARAMETER_USE": {
+     "3": [
+      "e97019b2",
+      "%s rose by %d.",
+      1
+     ]
+    },
+    "MS_UP_MOTO_SP_CANNOT_USE": {
+     "3": [
+      "de90c9f6",
+      "SP can't go any higher.",
+      1
+     ]
+    },
+    "MS_UP_MOTO_SP_USE": {
+     "3": [
+      "9ff299d4",
+      "Max SP rose by 500.",
+      1
+     ]
+    },
+    "MS_UP_TICKET_CANNOT_USE": {
+     "3": [
+      "e43c8443",
+      "This ticket is already in use. %d minutes are left.",
+      1
+     ]
+    },
+    "MS_UP_TICKET_EXP_USE": {
+     "3": [
+      "ed0f00f4",
+      "You get double EXP for the next hour.",
+      1
+     ]
+    },
+    "MS_UP_TICKET_PARAMETER_USE": {
+     "3": [
+      "4ecec551",
+      "Basic stats are 1.5 times higher for the next hour.",
+      1
+     ]
+    },
+    "MS_UP_TICKET_RARE_USE": {
+     "3": [
+      "c3dbc1c5",
+      "Rare items are 10% more likely for the next hour.",
+      1
+     ]
+    },
+    "MS_USE_SKILL": {
+     "3": [
+      "1d38853c",
+      "Use a skill.",
+      1
+     ]
+    },
+    "MS_USE_SKILL_NOT_HAVE": {
+     "3": [
+      "c9ff8455",
+      "No skills to use.",
+      1
+     ]
+    },
+    "MS_WOMAN": {
+     "3": [
+      "d17061c3",
+      "Female",
+      1
+     ]
+    },
+    "MS_WOMAN_MAN": {
+     "3": [
+      "acce7514",
+      "F / M",
+      1
+     ]
+    }
+   }
+  }
+ }
+}
