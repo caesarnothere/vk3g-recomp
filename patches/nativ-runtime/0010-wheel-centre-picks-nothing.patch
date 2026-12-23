@@ -1,0 +1,30 @@
+--- a/runtime/ui/window.c
++++ b/runtime/ui/window.c
+@@ -210,6 +210,7 @@
+ 		const float l = sqrtf(wheel_vx * wheel_vx + wheel_vy * wheel_vy), cap = 120;
+ 		if (l > cap) { wheel_vx *= cap / l; wheel_vy *= cap / l; }
+ 		if (l > 18) wheel_point(wheel_vx, wheel_vy);
++		else if (l < 10 && wheel_sel >= 0) { wheel_sel = -1; overlay_wheel_sel(-1); }   /* (VK3 patch 0010) back in the middle: nothing pointed at, so letting go picks nothing */
+ 		return 1;
+ 	}
+ 	case SDL_EVENT_MOUSE_BUTTON_DOWN:
+@@ -263,7 +264,8 @@
+ 	if (test_ms >= 0) { if (now_us() - wheel_t0 > (uint64_t)test_ms * 1000u) { wheel_sel = test_item < wheel_n ? test_item : -1; overlay_wheel_sel(wheel_sel); wheel_finish(wheel_sel); } return; }
+ 	{	/* RECOMP_WHEEL_KEYS="ms:key,...": a test run's input, through wheel_event as the window's would come -- a key's
+ 		 * SDL name (D, S, Return, Escape...), WheelUp / WheelDown (the mouse wheel), Click (left button), Release (the
+-		 * hold key let go); ms after the wheel came up. Each step and the pick go to the log. */
++		 * hold key let go), MouseRight / MouseLeft / MouseUp / MouseDown (the mouse 60 px that way); ms after the wheel came
++		 * up. Each step and the pick go to the log. */
+ 		static const char *keys; static int kinit, kdone; static uint64_t kt0;
+ 		if (!kinit) { kinit = 1; keys = getenv("RECOMP_WHEEL_KEYS"); }
+ 		if (keys && *keys) {
+@@ -278,6 +280,9 @@
+ 					if (!strcmp(name, "WheelUp") || !strcmp(name, "WheelDown")) { ev.type = SDL_EVENT_MOUSE_WHEEL; ev.wheel.y = name[5] == 'U' ? 1.0f : -1.0f; }
+ 					else if (!strcmp(name, "Click")) { ev.type = SDL_EVENT_MOUSE_BUTTON_DOWN; ev.button.button = SDL_BUTTON_LEFT; }
+ 					else if (!strcmp(name, "Release")) { ev.type = SDL_EVENT_KEY_UP; ev.key.scancode = (SDL_Scancode)wheel_hold; }
++					else if (!strncmp(name, "Mouse", 5) && (name[5] == 'R' || name[5] == 'L' || name[5] == 'U' || name[5] == 'D')) {   /* (VK3 patch 0010) MouseRight / Left / Up / Down: the mouse 60 px that way */
++						ev.type = SDL_EVENT_MOUSE_MOTION; ev.motion.xrel = name[5] == 'R' ? 60.0f : name[5] == 'L' ? -60.0f : 0; ev.motion.yrel = name[5] == 'D' ? 60.0f : name[5] == 'U' ? -60.0f : 0;
++					}
+ 					else { ev.type = SDL_EVENT_KEY_DOWN; ev.key.scancode = SDL_GetScancodeFromName(name); }
+ 					wheel_event(&ev);
+ 					fprintf(stderr, "    wheel: test %s -> item %d\n", name, wheel_sel);

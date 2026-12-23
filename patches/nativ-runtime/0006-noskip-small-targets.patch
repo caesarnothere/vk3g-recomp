@@ -1,0 +1,20 @@
+diff --git a/runtime/gfx/gfx_gpu.c b/runtime/gfx/gfx_gpu.c
+index 475569e..70e5064 100644
+--- a/runtime/gfx/gfx_gpu.c
++++ b/runtime/gfx/gfx_gpu.c
+@@ -5522,7 +5522,14 @@ static void async_skip(const GfxDraw *d, const char *why) {   /* gpu_async: the
+  * And only while the target still holds its own last frame: a scene that began by taking over another target's bytes at the
+  * same memory (target_alias_sync: the same surface under another format of the same pixel size) would show those as its
+  * own picture. Such a scene's draws wait too. */
+-static int skip_lossless(void) { return scene_entry && !scene_entry->alias_in && scene_entry->prev_drawn_frame && scene_entry->prev_drawn_frame + 1 >= scene_entry->drawn_frame; }
++/* RECOMP_GPU_NOSKIP_MAXPX=n (Valhalla Knights 3 patch 0006): a draw into a target of at most n pixels waits for its build
++ * instead of being skipped, whatever the frame before drew. VK3 composes each character's face, skin, hair and eyes into
++ * 512x256 / 256x256 targets over a few consecutive frames, once, and keeps the result: with play's asynchronous builds a
++ * layer drawn while its shader still compiled was lost for good -- black skin on the face and arms after a load (the headless
++ * runs build synchronously and never showed it). The world's targets are larger and still skip. 0 / unset: off. */
++static uint32_t noskip_maxpx(void) { static long v = -1; if (v < 0) { const char *e = getenv("RECOMP_GPU_NOSKIP_MAXPX"); v = e && *e ? atol(e) : 0; if (v < 0) v = 0; } return (uint32_t)v; }
++static int skip_lossless(void) { return scene_entry && !scene_entry->alias_in && scene_entry->prev_drawn_frame && scene_entry->prev_drawn_frame + 1 >= scene_entry->drawn_frame
++	&& !(noskip_maxpx() && scene_entry->width * scene_entry->height <= noskip_maxpx()); }
+ static uint64_t build_wait_since;   /* (atomic) when the render thread began waiting for a build (SDL_GetTicksNS), 0 none: gfx_gpu_build_status */
+ static uint64_t build_wait_total;   /* (atomic) all the waits so far, ns: a burst of short ones (a level's first load) adds up too */
+ static void build_wait(const int *pending) {

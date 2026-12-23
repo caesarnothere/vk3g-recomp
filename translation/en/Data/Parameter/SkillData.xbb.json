@@ -1,0 +1,12071 @@
+{
+ "kind": "table",
+ "tables": {
+  "SkillParamTable.pp": {
+   "key": 1,
+   "records": {
+    "SKILL_ID_000": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ]
+    },
+    "SKILL_ID_001": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "ff9e2481",
+      "Antiskill",
+      1
+     ],
+     "8": [
+      "32036283",
+      "Cures all your status ailments.",
+      1
+     ],
+     "9": [
+      "faf89a7a",
+      "[User]",
+      1
+     ]
+    },
+    "SKILL_ID_002": {
+     "13": [
+      "2218be73",
+      "1 Ally",
+      1
+     ],
+     "7": [
+      "b2f7e70d",
+      "Healing Space",
+      1
+     ],
+     "8": [
+      "6074b445",
+      "Cures all status ailments of 1 ally.",
+      1
+     ],
+     "9": [
+      "c44b66a2",
+      "[1 Ally]",
+      1
+     ]
+    },
+    "SKILL_ID_003": {
+     "10": [
+      "faf89a7a",
+      "[User]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "6274cac1",
+      "First Aid",
+      1
+     ],
+     "8": [
+      "50df3577",
+      "Restores a little of your HP",
+      1
+     ],
+     "9": [
+      "4aeac9fe",
+      "and cures poison, too.",
+      1
+     ]
+    },
+    "SKILL_ID_004": {
+     "13": [
+      "e2430d13",
+      "All Allies",
+      1
+     ],
+     "7": [
+      "dfcdeb88",
+      "Thunder Roar",
+      1
+     ],
+     "8": [
+      "5945e39b",
+      "Cures sleep and confusion of all allies.",
+      1
+     ],
+     "9": [
+      "bfcdd845",
+      "[All Allies]",
+      1
+     ]
+    },
+    "SKILL_ID_005": {
+     "13": [
+      "e2430d13",
+      "All Allies",
+      1
+     ],
+     "7": [
+      "a4baa6a0",
+      "Reincarnation",
+      1
+     ],
+     "8": [
+      "26f161a3",
+      "Revives all allies with full HP.",
+      1
+     ],
+     "9": [
+      "02b3746c",
+      "[Camp Menu Only]",
+      1
+     ]
+    },
+    "SKILL_ID_006": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "50d74ea6",
+      "Nanocycle",
+      1
+     ],
+     "8": [
+      "cc717683",
+      "Restores a little of your HP.",
+      1
+     ],
+     "9": [
+      "faf89a7a",
+      "[User]",
+      1
+     ]
+    },
+    "SKILL_ID_007": {
+     "10": [
+      "faf89a7a",
+      "[User]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "28c35807",
+      "Powerful Boost",
+      1
+     ],
+     "8": [
+      "f3ad2192",
+      "For a while, melee and ranged attack up (L) and",
+      1
+     ],
+     "9": [
+      "f40627b3",
+      "physical defense down (S) take effect.",
+      1
+     ]
+    },
+    "SKILL_ID_008": {
+     "10": [
+      "83dee965",
+      "[1 Enemy]",
+      1
+     ],
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "d9c0427a",
+      "Melt Breath",
+      1
+     ],
+     "8": [
+      "5d191a6e",
+      "For a while, all stats down (S)",
+      1
+     ],
+     "9": [
+      "79492297",
+      "and HP keeps dropping little by little.",
+      1
+     ]
+    },
+    "SKILL_ID_009": {
+     "10": [
+      "c44b66a2",
+      "[1 Ally]",
+      1
+     ],
+     "13": [
+      "2218be73",
+      "1 Ally",
+      1
+     ],
+     "7": [
+      "13f0301e",
+      "Naughty Injection",
+      1
+     ],
+     "8": [
+      "11f19692",
+      "For a while, magic defense up (L)",
+      1
+     ],
+     "9": [
+      "02e40dda",
+      "takes effect.",
+      1
+     ]
+    },
+    "SKILL_ID_010": {
+     "10": [
+      "faf89a7a",
+      "[User]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "9a5d7bc7",
+      "War Cry",
+      1
+     ],
+     "8": [
+      "1e6dcc8d",
+      "For a while, melee and ranged attack up (S)",
+      1
+     ],
+     "9": [
+      "02e40dda",
+      "takes effect.",
+      1
+     ]
+    },
+    "SKILL_ID_011": {
+     "10": [
+      "faf89a7a",
+      "[User]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "bb6216f4",
+      "Element Guard",
+      1
+     ],
+     "8": [
+      "49a7ef46",
+      "For a while, physical defense up (L) and",
+      1
+     ],
+     "9": [
+      "1494afd7",
+      "melee and ranged attack down (S) take effect.",
+      1
+     ]
+    },
+    "SKILL_ID_012": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "04bfbdcd",
+      "Guard Force",
+      1
+     ],
+     "8": [
+      "66aa6c15",
+      "For a while, attacks don't make you flinch.",
+      1
+     ],
+     "9": [
+      "faf89a7a",
+      "[User]",
+      1
+     ]
+    },
+    "SKILL_ID_013": {
+     "10": [
+      "bfcdd845",
+      "[All Allies]",
+      1
+     ],
+     "13": [
+      "e2430d13",
+      "All Allies",
+      1
+     ],
+     "7": [
+      "8ac74c95",
+      "Divine Protection",
+      1
+     ],
+     "8": [
+      "1552deb8",
+      "For a while, magic defense up (S)",
+      1
+     ],
+     "9": [
+      "02e40dda",
+      "takes effect.",
+      1
+     ]
+    },
+    "SKILL_ID_014": {
+     "10": [
+      "faf89a7a",
+      "[User]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "1c2471e7",
+      "Madness",
+      1
+     ],
+     "8": [
+      "1ace84a7",
+      "For a while, melee and ranged attack up (L)",
+      1
+     ],
+     "9": [
+      "02e40dda",
+      "takes effect.",
+      1
+     ]
+    },
+    "SKILL_ID_015": {
+     "10": [
+      "faf89a7a",
+      "[User]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "f22aa96b",
+      "Crystal Guard",
+      1
+     ],
+     "8": [
+      "d1b8802f",
+      "For a while, physical defense up (M) and",
+      1
+     ],
+     "9": [
+      "010b4e1a",
+      "magic defense up (M) take effect.",
+      1
+     ]
+    },
+    "SKILL_ID_016": {
+     "10": [
+      "faf89a7a",
+      "[User]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "953114ff",
+      "Overdive",
+      1
+     ],
+     "8": [
+      "49a7ef46",
+      "For a while, physical defense up (L) and",
+      1
+     ],
+     "9": [
+      "1494afd7",
+      "melee and ranged attack down (S) take effect.",
+      1
+     ]
+    },
+    "SKILL_ID_017": {
+     "10": [
+      "faf89a7a",
+      "[User]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "ebce4b82",
+      "Forbidden Index",
+      1
+     ],
+     "8": [
+      "0ab9ddbc",
+      "For a while, magic attack up (L)",
+      1
+     ],
+     "9": [
+      "02e40dda",
+      "takes effect.",
+      1
+     ]
+    },
+    "SKILL_ID_018": {
+     "10": [
+      "c44b66a2",
+      "[1 Ally]",
+      1
+     ],
+     "13": [
+      "2218be73",
+      "1 Ally",
+      1
+     ],
+     "7": [
+      "548deaca",
+      "Spotlight",
+      1
+     ],
+     "8": [
+      "46b25f80",
+      "Enemies target the ally more, and",
+      1
+     ],
+     "9": [
+      "a90c76ae",
+      "physical defense up (S) takes effect.",
+      1
+     ]
+    },
+    "SKILL_ID_019": {
+     "10": [
+      "faf89a7a",
+      "[User]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "7804fbc9",
+      "Seventh Up",
+      1
+     ],
+     "8": [
+      "1a2ab8b3",
+      "For a while, all stats up (S)",
+      1
+     ],
+     "9": [
+      "02e40dda",
+      "takes effect.",
+      1
+     ]
+    },
+    "SKILL_ID_020": {
+     "13": [
+      "e2430d13",
+      "All Allies",
+      1
+     ],
+     "7": [
+      "3d8e03a5",
+      "Soul Voice",
+      1
+     ],
+     "8": [
+      "d2bc5272",
+      "Cures all status ailments of all allies.",
+      1
+     ],
+     "9": [
+      "bfcdd845",
+      "[All Allies]",
+      1
+     ]
+    },
+    "SKILL_ID_021": {
+     "10": [
+      "faf89a7a",
+      "[User]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "eb56698b",
+      "Vigilance",
+      1
+     ],
+     "8": [
+      "a4670259",
+      "For a while, physical defense up (S)",
+      1
+     ],
+     "9": [
+      "02e40dda",
+      "takes effect.",
+      1
+     ]
+    },
+    "SKILL_ID_022": {
+     "10": [
+      "faf89a7a",
+      "[User]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "62a4e2ea",
+      "Change Up",
+      1
+     ],
+     "8": [
+      "f3ad2192",
+      "For a while, melee and ranged attack up (L) and",
+      1
+     ],
+     "9": [
+      "f40627b3",
+      "physical defense down (S) take effect.",
+      1
+     ]
+    },
+    "SKILL_ID_023": {
+     "10": [
+      "faf89a7a",
+      "[User]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "da9c5554",
+      "High Tension",
+      1
+     ],
+     "8": [
+      "882e926d",
+      "You lose all your remaining SP, but",
+      1
+     ],
+     "9": [
+      "88d2ca90",
+      "for a while, you can't be knocked out.",
+      1
+     ]
+    },
+    "SKILL_ID_024": {
+     "10": [
+      "bfcdd845",
+      "[All Allies]",
+      1
+     ],
+     "13": [
+      "e2430d13",
+      "All Allies",
+      1
+     ],
+     "7": [
+      "7e8199c7",
+      "Battle March",
+      1
+     ],
+     "8": [
+      "82d1ebce",
+      "For a while, melee and ranged attack up (M)",
+      1
+     ],
+     "9": [
+      "02e40dda",
+      "takes effect.",
+      1
+     ]
+    },
+    "SKILL_ID_025": {
+     "10": [
+      "bfcdd845",
+      "[All Allies]",
+      1
+     ],
+     "13": [
+      "e2430d13",
+      "All Allies",
+      1
+     ],
+     "7": [
+      "962d39b3",
+      "Pink Curtain",
+      1
+     ],
+     "8": [
+      "1552deb8",
+      "For a while, magic defense up (S)",
+      1
+     ],
+     "9": [
+      "02e40dda",
+      "takes effect.",
+      1
+     ]
+    },
+    "SKILL_ID_026": {
+     "10": [
+      "c44b66a2",
+      "[1 Ally]",
+      1
+     ],
+     "13": [
+      "2218be73",
+      "1 Ally",
+      1
+     ],
+     "7": [
+      "b36fa511",
+      "Force Sword",
+      1
+     ],
+     "8": [
+      "1ace84a7",
+      "For a while, melee and ranged attack up (L)",
+      1
+     ],
+     "9": [
+      "02e40dda",
+      "takes effect.",
+      1
+     ]
+    },
+    "SKILL_ID_027": {
+     "13": [
+      "2218be73",
+      "1 Ally",
+      1
+     ],
+     "7": [
+      "b020cd95",
+      "Steadfast Breath",
+      1
+     ],
+     "8": [
+      "66aa6c15",
+      "For a while, attacks don't make you flinch.",
+      1
+     ],
+     "9": [
+      "c44b66a2",
+      "[1 Ally]",
+      1
+     ]
+    },
+    "SKILL_ID_028": {
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "18791bf7",
+      "Black Call",
+      1
+     ],
+     "8": [
+      "0c96ed8f",
+      "For a while, the target's HP keeps dropping.",
+      1
+     ],
+     "9": [
+      "83dee965",
+      "[1 Enemy]",
+      1
+     ]
+    },
+    "SKILL_ID_029": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "e571074d",
+      "Platonic Bow",
+      1
+     ],
+     "8": [
+      "047fb6ec",
+      "Enemies target you more.",
+      1
+     ],
+     "9": [
+      "faf89a7a",
+      "[User]",
+      1
+     ]
+    },
+    "SKILL_ID_030": {
+     "10": [
+      "faf89a7a",
+      "[User]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "e68c6ff7",
+      "Power Boost",
+      1
+     ],
+     "8": [
+      "1ace84a7",
+      "For a while, melee and ranged attack up (L)",
+      1
+     ],
+     "9": [
+      "02e40dda",
+      "takes effect.",
+      1
+     ]
+    },
+    "SKILL_ID_031": {
+     "10": [
+      "faf89a7a",
+      "[User]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "4a8f45bd",
+      "Poker Face",
+      1
+     ],
+     "8": [
+      "4d04a76c",
+      "For a while, physical defense up (S) and",
+      1
+     ],
+     "9": [
+      "1ae61066",
+      "magic defense up (S) take effect.",
+      1
+     ]
+    },
+    "SKILL_ID_032": {
+     "10": [
+      "faf89a7a",
+      "[User]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "e7795ed3",
+      "Magical Sword",
+      1
+     ],
+     "8": [
+      "0ab9ddbc",
+      "For a while, magic attack up (L)",
+      1
+     ],
+     "9": [
+      "02e40dda",
+      "takes effect.",
+      1
+     ]
+    },
+    "SKILL_ID_033": {
+     "10": [
+      "faf89a7a",
+      "[User]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "204217da",
+      "Magic Boost",
+      1
+     ],
+     "8": [
+      "0e1a9596",
+      "For a while, magic attack up (S)",
+      1
+     ],
+     "9": [
+      "02e40dda",
+      "takes effect.",
+      1
+     ]
+    },
+    "SKILL_ID_034": {
+     "10": [
+      "faf89a7a",
+      "[User]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "905936d1",
+      "Serene Mind",
+      1
+     ],
+     "8": [
+      "f3ad2192",
+      "For a while, melee and ranged attack up (L) and",
+      1
+     ],
+     "9": [
+      "690dc511",
+      "and physical defense up (S) take effect.",
+      1
+     ]
+    },
+    "SKILL_ID_035": {
+     "10": [
+      "faf89a7a",
+      "[User]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "094ac744",
+      "Limiter Release",
+      1
+     ],
+     "8": [
+      "86969ff0",
+      "For a while, all stats up (M)",
+      1
+     ],
+     "9": [
+      "02e40dda",
+      "takes effect.",
+      1
+     ]
+    },
+    "SKILL_ID_036": {
+     "13": [
+      "e2430d13",
+      "All Allies",
+      1
+     ],
+     "7": [
+      "bd01e014",
+      "Sweet Scent",
+      1
+     ],
+     "8": [
+      "65f86cb9",
+      "Removes all support effects from all allies.",
+      1
+     ],
+     "9": [
+      "bfcdd845",
+      "[All Allies]",
+      1
+     ]
+    },
+    "SKILL_ID_037": {
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "db4b9dab",
+      "Ultimate Devolution",
+      1
+     ],
+     "8": [
+      "fc6acb11",
+      "For a while, melee and ranged attack down (L).",
+      1
+     ],
+     "9": [
+      "83dee965",
+      "[1 Enemy]",
+      1
+     ]
+    },
+    "SKILL_ID_038": {
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "a7241033",
+      "Sand Throw",
+      1
+     ],
+     "8": [
+      "6a09e0fe",
+      "For a while, melee and ranged attack down (S).",
+      1
+     ],
+     "9": [
+      "83dee965",
+      "[1 Enemy]",
+      1
+     ]
+    },
+    "SKILL_ID_039": {
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "1badb4d7",
+      "Melody of Despair",
+      1
+     ],
+     "8": [
+      "c58ce17c",
+      "For a while, physical defense down (L).",
+      1
+     ],
+     "9": [
+      "83dee965",
+      "[1 Enemy]",
+      1
+     ]
+    },
+    "SKILL_ID_040": {
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "cc0e2418",
+      "Magic Barrier Break",
+      1
+     ],
+     "8": [
+      "92be5da2",
+      "For a while, magic defense down (L).",
+      1
+     ],
+     "9": [
+      "83dee965",
+      "[1 Enemy]",
+      1
+     ]
+    },
+    "SKILL_ID_041": {
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "b3bff8ce",
+      "Disguard",
+      1
+     ],
+     "8": [
+      "5d5d4d2d",
+      "For a while, magic defense down (M).",
+      1
+     ],
+     "9": [
+      "83dee965",
+      "[1 Enemy]",
+      1
+     ]
+    },
+    "SKILL_ID_042": {
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "75a8c720",
+      "Glare",
+      1
+     ],
+     "8": [
+      "3389db9e",
+      "For a while, melee and ranged attack down (M).",
+      1
+     ],
+     "9": [
+      "83dee965",
+      "[1 Enemy]",
+      1
+     ]
+    },
+    "SKILL_ID_043": {
+     "13": [
+      "9bded813",
+      "All Enemies",
+      1
+     ],
+     "7": [
+      "1f302d06",
+      "Ripple of Ruin",
+      1
+     ],
+     "8": [
+      "c956c940",
+      "Removes all support effects from all enemies.",
+      1
+     ],
+     "9": [
+      "f8585782",
+      "[All Enemies]",
+      1
+     ]
+    },
+    "SKILL_ID_044": {
+     "10": [
+      "c1a9819d",
+      "[Enemies] [Needs: 1H Sword]",
+      1
+     ],
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "f1a7662b",
+      "Armor Break",
+      1
+     ],
+     "8": [
+      "acfc7d1b",
+      "To all enemies in front,",
+      1
+     ],
+     "9": [
+      "e58485ec",
+      "deals critical damage.",
+      1
+     ]
+    },
+    "SKILL_ID_045": {
+     "10": [
+      "faf89a7a",
+      "[User]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "c932ad1a",
+      "Self-Suggestion",
+      1
+     ],
+     "8": [
+      "86969ff0",
+      "For a while, all stats up (M)",
+      1
+     ],
+     "9": [
+      "02e40dda",
+      "takes effect.",
+      1
+     ]
+    },
+    "SKILL_ID_046": {
+     "10": [
+      "faf89a7a",
+      "[User]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "41d3e808",
+      "Wind Reading",
+      1
+     ],
+     "8": [
+      "82d1ebce",
+      "For a while, melee and ranged attack up (M)",
+      1
+     ],
+     "9": [
+      "02e40dda",
+      "takes effect.",
+      1
+     ]
+    },
+    "SKILL_ID_047": {
+     "10": [
+      "0bc05e76",
+      "[Enemies]",
+      1
+     ],
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "541a9e0a",
+      "All-Out",
+      1
+     ],
+     "8": [
+      "d3fd299e",
+      "To enemies in front, deals damage",
+      1
+     ],
+     "9": [
+      "6e8c17b6",
+      "and knocks them back.",
+      1
+     ]
+    },
+    "SKILL_ID_048": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "cddbf43f",
+      "Thief's Heart",
+      1
+     ],
+     "8": [
+      "dad28828",
+      "Enemies target you less.",
+      1
+     ],
+     "9": [
+      "faf89a7a",
+      "[User]",
+      1
+     ]
+    },
+    "SKILL_ID_049": {
+     "10": [
+      "f8585782",
+      "[All Enemies]",
+      1
+     ],
+     "13": [
+      "9bded813",
+      "All Enemies",
+      1
+     ],
+     "7": [
+      "16847f31",
+      "Space-Time Seal",
+      1
+     ],
+     "8": [
+      "a04a927e",
+      "For a while, magic attack down (S)",
+      1
+     ],
+     "9": [
+      "ee0308fe",
+      "is inflicted.",
+      1
+     ]
+    },
+    "SKILL_ID_050": {
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "fa58d6dc",
+      "Delay Shock",
+      1
+     ],
+     "8": [
+      "7ee318db",
+      "Absorbs the target's SP.",
+      1
+     ],
+     "9": [
+      "83dee965",
+      "[1 Enemy]",
+      1
+     ]
+    },
+    "SKILL_ID_051": {
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "7f587171",
+      "Soul Eater",
+      1
+     ],
+     "8": [
+      "572fd9da",
+      "Absorbs the target's HP.",
+      1
+     ],
+     "9": [
+      "83dee965",
+      "[1 Enemy]",
+      1
+     ]
+    },
+    "SKILL_ID_052": {
+     "13": [
+      "e2430d13",
+      "All Allies",
+      1
+     ],
+     "7": [
+      "052569b1",
+      "Wedge of the Pact",
+      1
+     ],
+     "8": [
+      "1f53030d",
+      "For a while, HP comes back little by little.",
+      1
+     ],
+     "9": [
+      "bfcdd845",
+      "[All Allies]",
+      1
+     ]
+    },
+    "SKILL_ID_053": {
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "46b08e8d",
+      "Diva Shock",
+      1
+     ],
+     "8": [
+      "28744a83",
+      "Absorbs the target's HP and SP.",
+      1
+     ],
+     "9": [
+      "83dee965",
+      "[1 Enemy]",
+      1
+     ]
+    },
+    "SKILL_ID_054": {
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "a9f03b97",
+      "Sleep Dust",
+      1
+     ],
+     "8": [
+      "03afdaee",
+      "Inflicts sleep for a while.",
+      1
+     ],
+     "9": [
+      "83dee965",
+      "[1 Enemy]",
+      1
+     ]
+    },
+    "SKILL_ID_055": {
+     "13": [
+      "e2430d13",
+      "All Allies",
+      1
+     ],
+     "7": [
+      "14b08dab",
+      "Hospital Star",
+      1
+     ],
+     "8": [
+      "96211daa",
+      "Restores HP of all allies.",
+      1
+     ],
+     "9": [
+      "bfcdd845",
+      "[All Allies]",
+      1
+     ]
+    },
+    "SKILL_ID_056": {
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "79595059",
+      "Numbing Dust",
+      1
+     ],
+     "8": [
+      "51b98e73",
+      "Inflicts paralysis for a while.",
+      1
+     ],
+     "9": [
+      "83dee965",
+      "[1 Enemy]",
+      1
+     ]
+    },
+    "SKILL_ID_057": {
+     "10": [
+      "83dee965",
+      "[1 Enemy]",
+      1
+     ],
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "46b18ee5",
+      "Flesh and Blood Drain",
+      1
+     ],
+     "8": [
+      "e5fa8edf",
+      "Absorbs the target's HP",
+      1
+     ],
+     "9": [
+      "e841ad2c",
+      "and keeps draining it for a while.",
+      1
+     ]
+    },
+    "SKILL_ID_058": {
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "0ea18a12",
+      "Poison Dust",
+      1
+     ],
+     "8": [
+      "169d9e6d",
+      "Inflicts poison for a while.",
+      1
+     ],
+     "9": [
+      "83dee965",
+      "[1 Enemy]",
+      1
+     ]
+    },
+    "SKILL_ID_059": {
+     "10": [
+      "faf89a7a",
+      "[User]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "a11c378a",
+      "Hero Stance",
+      1
+     ],
+     "8": [
+      "545218a5",
+      "If HP drops to 0 within a certain time,",
+      1
+     ],
+     "9": [
+      "ad6c1421",
+      "HP is restored automatically, once.",
+      1
+     ]
+    },
+    "SKILL_ID_060": {
+     "10": [
+      "faf89a7a",
+      "[User]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "276e22bf",
+      "Red Eyes",
+      1
+     ],
+     "8": [
+      "92a6b2d5",
+      "For a while, magic attack up (M)",
+      1
+     ],
+     "9": [
+      "02e40dda",
+      "takes effect.",
+      1
+     ]
+    },
+    "SKILL_ID_061": {
+     "10": [
+      "faf89a7a",
+      "[User]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "21a99a3d",
+      "Iron Heart",
+      1
+     ],
+     "8": [
+      "d0229437",
+      "Enemies target you more, and",
+      1
+     ],
+     "9": [
+      "bab9d828",
+      "attacks don't make you flinch.",
+      1
+     ]
+    },
+    "SKILL_ID_062": {
+     "13": [
+      "b993b599",
+      "Unidentified Item",
+      1
+     ],
+     "7": [
+      "3e8a08c5",
+      "Identify Item",
+      1
+     ],
+     "8": [
+      "7cd3541b",
+      "Identifies unidentified items.",
+      1
+     ],
+     "9": [
+      "02b3746c",
+      "[Camp Menu Only]",
+      1
+     ]
+    },
+    "SKILL_ID_063": {
+     "10": [
+      "9a8aeaba",
+      "[Enemies] [Needs: 1H Sword / 2H Sword]",
+      1
+     ],
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "f0e51690",
+      "Weapon Bash",
+      1
+     ],
+     "8": [
+      "d3fd299e",
+      "To enemies in front, deals damage",
+      1
+     ],
+     "9": [
+      "0976e9cb",
+      "Sometimes stuns.",
+      1
+     ]
+    },
+    "SKILL_ID_064": {
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "c40ca7fd",
+      "Skewer",
+      1
+     ],
+     "8": [
+      "572fd9da",
+      "Absorbs the target's HP.",
+      1
+     ],
+     "9": [
+      "b39c77a5",
+      "[1 Enemy] [Chant: 1]",
+      1
+     ]
+    },
+    "SKILL_ID_065": {
+     "10": [
+      "df536742",
+      "[Enemies] [Needs: Shield]",
+      1
+     ],
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "0d47047f",
+      "Shield Bash",
+      1
+     ],
+     "8": [
+      "a7ad0b0e",
+      "To enemies in front, deals light damage and",
+      1
+     ],
+     "9": [
+      "0976e9cb",
+      "Sometimes stuns.",
+      1
+     ]
+    },
+    "SKILL_ID_066": {
+     "10": [
+      "faf89a7a",
+      "[User]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "ea1cfe2e",
+      "Death Stance",
+      1
+     ],
+     "8": [
+      "545218a5",
+      "If HP drops to 0 within a certain time,",
+      1
+     ],
+     "9": [
+      "ad6c1421",
+      "HP is restored automatically, once.",
+      1
+     ]
+    },
+    "SKILL_ID_067": {
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "c7c70eba",
+      "Spit Charge",
+      1
+     ],
+     "8": [
+      "7ee318db",
+      "Absorbs the target's SP.",
+      1
+     ],
+     "9": [
+      "83dee965",
+      "[1 Enemy]",
+      1
+     ]
+    },
+    "SKILL_ID_068": {
+     "10": [
+      "83dee965",
+      "[1 Enemy]",
+      1
+     ],
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "b2f37c03",
+      "Coin Toss",
+      1
+     ],
+     "8": [
+      "bccf93ed",
+      "Throws your money at the target and",
+      1
+     ],
+     "9": [
+      "2a0630d8",
+      "deals damage according to the amount.",
+      1
+     ]
+    },
+    "SKILL_ID_069": {
+     "13": [
+      "9bded813",
+      "All Enemies",
+      1
+     ],
+     "7": [
+      "917243f0",
+      "Dirge Hole",
+      1
+     ],
+     "8": [
+      "d548d048",
+      "Paralyzes all enemies.",
+      1
+     ],
+     "9": [
+      "f8585782",
+      "[All Enemies]",
+      1
+     ]
+    },
+    "SKILL_ID_070": {
+     "10": [
+      "0bc05e76",
+      "[Enemies]",
+      1
+     ],
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "4676d248",
+      "Dash Tackle",
+      1
+     ],
+     "8": [
+      "d3fd299e",
+      "To enemies in front, deals damage",
+      1
+     ],
+     "9": [
+      "6e8c17b6",
+      "and knocks them back.",
+      1
+     ]
+    },
+    "SKILL_ID_071": {
+     "13": [
+      "9bded813",
+      "All Enemies",
+      1
+     ],
+     "7": [
+      "a3e52fa7",
+      "Enfeeble",
+      1
+     ],
+     "8": [
+      "1b713a03",
+      "Deals damage to the SP of all enemies.",
+      1
+     ],
+     "9": [
+      "f8585782",
+      "[All Enemies]",
+      1
+     ]
+    },
+    "SKILL_ID_072": {
+     "10": [
+      "faf89a7a",
+      "[User]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "acce5ab5",
+      "Grand Taunt",
+      1
+     ],
+     "8": [
+      "d1b8802f",
+      "For a while, physical defense up (M) and",
+      1
+     ],
+     "9": [
+      "0d2b695a",
+      "Enemies target you more.",
+      1
+     ]
+    },
+    "SKILL_ID_073": {
+     "13": [
+      "9bded813",
+      "All Enemies",
+      1
+     ],
+     "7": [
+      "a7946026",
+      "Poison Mist",
+      1
+     ],
+     "8": [
+      "bbb09012",
+      "Poisons all enemies.",
+      1
+     ],
+     "9": [
+      "f8585782",
+      "[All Enemies]",
+      1
+     ]
+    },
+    "SKILL_ID_074": {
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "50a3acfd",
+      "Blown Kiss",
+      1
+     ],
+     "8": [
+      "d7f68ac3",
+      "Confuses the enemies for a while.",
+      1
+     ],
+     "9": [
+      "83dee965",
+      "[1 Enemy]",
+      1
+     ]
+    },
+    "SKILL_ID_075": {
+     "10": [
+      "73e76fe2",
+      "[Enemies] [Needs: 1H Sword]",
+      1
+     ],
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "9fa4d847",
+      "Hide Strike",
+      1
+     ],
+     "8": [
+      "584d5873",
+      "To enemies in front, deals critical damage and",
+      1
+     ],
+     "9": [
+      "6a0638fd",
+      "sometimes instant death.",
+      1
+     ]
+    },
+    "SKILL_ID_076": {
+     "10": [
+      "0bc05e76",
+      "[Enemies]",
+      1
+     ],
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "e3fdd8b5",
+      "Fighting Spirit",
+      1
+     ],
+     "8": [
+      "1aec0835",
+      "To enemies around you, deals light damage and",
+      1
+     ],
+     "9": [
+      "6e8c17b6",
+      "and knocks them back.",
+      1
+     ]
+    },
+    "SKILL_ID_077": {
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "231ec7e6",
+      "Cross Edge",
+      1
+     ],
+     "8": [
+      "45ac5b79",
+      "Deals heavy damage to all enemies in front.",
+      1
+     ],
+     "9": [
+      "c1a9819d",
+      "[Enemies] [Needs: 1H Sword]",
+      1
+     ]
+    },
+    "SKILL_ID_078": {
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "6ebea89f",
+      "Seventh Edge",
+      1
+     ],
+     "8": [
+      "71a6e426",
+      "Deals heavy damage to all enemies around you.",
+      1
+     ],
+     "9": [
+      "c1a9819d",
+      "[Enemies] [Needs: 1H Sword]",
+      1
+     ]
+    },
+    "SKILL_ID_079": {
+     "10": [
+      "c1a9819d",
+      "[Enemies] [Needs: 1H Sword]",
+      1
+     ],
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "8c1aa5db",
+      "Super Lightning Slash",
+      1
+     ],
+     "8": [
+      "a7d8518e",
+      "To enemies in front, deals heavy damage and",
+      1
+     ],
+     "9": [
+      "33ca580a",
+      "sometimes paralyzes.",
+      1
+     ]
+    },
+    "SKILL_ID_080": {
+     "10": [
+      "c1a9819d",
+      "[Enemies] [Needs: 1H Sword]",
+      1
+     ],
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "d675e4bb",
+      "Knights of Brand",
+      1
+     ],
+     "8": [
+      "d84aaf74",
+      "To enemies in front, deals massive damage and",
+      1
+     ],
+     "9": [
+      "6e8c17b6",
+      "and knocks them back.",
+      1
+     ]
+    },
+    "SKILL_ID_081": {
+     "10": [
+      "c1a9819d",
+      "[Enemies] [Needs: 1H Sword]",
+      1
+     ],
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "d636654d",
+      "Buff Slash",
+      1
+     ],
+     "8": [
+      "d3fd299e",
+      "To enemies in front, deals damage",
+      1
+     ],
+     "9": [
+      "807db947",
+      "removes all support effects.",
+      1
+     ]
+    },
+    "SKILL_ID_082": {
+     "10": [
+      "c1a9819d",
+      "[Enemies] [Needs: 1H Sword]",
+      1
+     ],
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "432f614a",
+      "Power Smash",
+      1
+     ],
+     "8": [
+      "1a9952b5",
+      "To enemies around you, deals heavy damage and",
+      1
+     ],
+     "9": [
+      "6e8c17b6",
+      "and knocks them back.",
+      1
+     ]
+    },
+    "SKILL_ID_083": {
+     "10": [
+      "a52fa489",
+      "[Enemies] [Needs: Katana]",
+      1
+     ],
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "6694de26",
+      "Gale Quick Draw",
+      1
+     ],
+     "8": [
+      "acfc7d1b",
+      "To all enemies in front,",
+      1
+     ],
+     "9": [
+      "e58485ec",
+      "deals critical damage.",
+      1
+     ]
+    },
+    "SKILL_ID_084": {
+     "10": [
+      "a52fa489",
+      "[Enemies] [Needs: Katana]",
+      1
+     ],
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "3ec40003",
+      "Tengu Shave",
+      1
+     ],
+     "8": [
+      "a7d8518e",
+      "To enemies in front, deals heavy damage and",
+      1
+     ],
+     "9": [
+      "7fe2bc83",
+      "sometimes inflicts a status ailment.",
+      1
+     ]
+    },
+    "SKILL_ID_085": {
+     "13": [
+      "9bded813",
+      "All Enemies",
+      1
+     ],
+     "7": [
+      "6c237ea8",
+      "Soul Rain",
+      1
+     ],
+     "8": [
+      "b15fddea",
+      "A beam of gathered magic deals heavy damage.",
+      1
+     ],
+     "9": [
+      "b05702cc",
+      "[All Enemies] [Needs: Staff / Mace]",
+      1
+     ]
+    },
+    "SKILL_ID_086": {
+     "10": [
+      "d10ecfa5",
+      "[Enemies] [Needs: Heavy Arms]",
+      1
+     ],
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "4c9573e7",
+      "Satellite Beam",
+      1
+     ],
+     "8": [
+      "9b6c18bf",
+      "With a giant beam attack,",
+      1
+     ],
+     "9": [
+      "86d57ebe",
+      "damages all enemies around you.",
+      1
+     ]
+    },
+    "SKILL_ID_087": {
+     "10": [
+      "f4b29d24",
+      "[All Enemies] [Needs: Heavy Arms]",
+      1
+     ],
+     "13": [
+      "9bded813",
+      "All Enemies",
+      1
+     ],
+     "7": [
+      "db3ca198",
+      "Full Spark",
+      1
+     ],
+     "8": [
+      "083e4d36",
+      "An electric attack that deals light damage and",
+      1
+     ],
+     "9": [
+      "33ca580a",
+      "sometimes paralyzes.",
+      1
+     ]
+    },
+    "SKILL_ID_088": {
+     "10": [
+      "d76dc80d",
+      "[Enemies] [Needs: Knuckle]",
+      1
+     ],
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "9eb3476f",
+      "Lightning Uppercut",
+      1
+     ],
+     "8": [
+      "d3fd299e",
+      "To enemies in front, deals damage",
+      1
+     ],
+     "9": [
+      "33ca580a",
+      "sometimes paralyzes.",
+      1
+     ]
+    },
+    "SKILL_ID_089": {
+     "10": [
+      "d76dc80d",
+      "[Enemies] [Needs: Knuckle]",
+      1
+     ],
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "096a55b2",
+      "Golden Fist",
+      1
+     ],
+     "8": [
+      "a7d8518e",
+      "To enemies in front, deals heavy damage and",
+      1
+     ],
+     "9": [
+      "6e8c17b6",
+      "and knocks them back.",
+      1
+     ]
+    },
+    "SKILL_ID_090": {
+     "10": [
+      "d76dc80d",
+      "[Enemies] [Needs: Knuckle]",
+      1
+     ],
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "18732954",
+      "Tiger Punch",
+      1
+     ],
+     "8": [
+      "584d5873",
+      "To enemies in front, deals critical damage and",
+      1
+     ],
+     "9": [
+      "b30f04ce",
+      "knocks back and sometimes stuns.",
+      1
+     ]
+    },
+    "SKILL_ID_091": {
+     "10": [
+      "d76dc80d",
+      "[Enemies] [Needs: Knuckle]",
+      1
+     ],
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "e72d1488",
+      "Double Lariat",
+      1
+     ],
+     "8": [
+      "1a9952b5",
+      "To enemies around you, deals heavy damage and",
+      1
+     ],
+     "9": [
+      "6e8c17b6",
+      "and knocks them back.",
+      1
+     ]
+    },
+    "SKILL_ID_092": {
+     "10": [
+      "d76dc80d",
+      "[Enemies] [Needs: Knuckle]",
+      1
+     ],
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "7ef6b496",
+      "Exploding Fist",
+      1
+     ],
+     "8": [
+      "d84aaf74",
+      "To enemies in front, deals massive damage and",
+      1
+     ],
+     "9": [
+      "0976e9cb",
+      "Sometimes stuns.",
+      1
+     ]
+    },
+    "SKILL_ID_093": {
+     "10": [
+      "d76dc80d",
+      "[Enemies] [Needs: Knuckle]",
+      1
+     ],
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "2c7173b6",
+      "Ogre Jizo",
+      1
+     ],
+     "8": [
+      "d3fd299e",
+      "To enemies in front, deals damage",
+      1
+     ],
+     "9": [
+      "6a0638fd",
+      "sometimes instant death.",
+      1
+     ]
+    },
+    "SKILL_ID_094": {
+     "10": [
+      "977559c7",
+      "[Enemies] [Needs: Dual Ninja Blades]",
+      1
+     ],
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "0eb57e17",
+      "Demon Fire Bee",
+      1
+     ],
+     "8": [
+      "a7d8518e",
+      "To enemies in front, deals heavy damage and",
+      1
+     ],
+     "9": [
+      "754037ec",
+      "sometimes poisons or kills instantly.",
+      1
+     ]
+    },
+    "SKILL_ID_095": {
+     "10": [
+      "977559c7",
+      "[Enemies] [Needs: Dual Ninja Blades]",
+      1
+     ],
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "d13e880b",
+      "Thunder Slash",
+      1
+     ],
+     "8": [
+      "a7d8518e",
+      "To enemies in front, deals heavy damage and",
+      1
+     ],
+     "9": [
+      "076a2214",
+      "sometimes paralyzes or kills instantly.",
+      1
+     ]
+    },
+    "SKILL_ID_096": {
+     "10": [
+      "d266e46a",
+      "[Enemies] [Needs: Mace]",
+      1
+     ],
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "532930dd",
+      "Death Punisher",
+      1
+     ],
+     "8": [
+      "acfc7d1b",
+      "To all enemies in front,",
+      1
+     ],
+     "9": [
+      "e58485ec",
+      "deals critical damage.",
+      1
+     ]
+    },
+    "SKILL_ID_097": {
+     "10": [
+      "557cbaf6",
+      "[Enemies] [Needs: 1H Sword / Mace]",
+      1
+     ],
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "38a63650",
+      "Full Swing",
+      1
+     ],
+     "8": [
+      "1a9952b5",
+      "To enemies around you, deals heavy damage and",
+      1
+     ],
+     "9": [
+      "6e8c17b6",
+      "and knocks them back.",
+      1
+     ]
+    },
+    "SKILL_ID_098": {
+     "10": [
+      "9240b62f",
+      "[Enemies] [Needs: Spear]",
+      1
+     ],
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "9b425f66",
+      "Spin Drive",
+      1
+     ],
+     "8": [
+      "584d5873",
+      "To enemies in front, deals critical damage and",
+      1
+     ],
+     "9": [
+      "807db947",
+      "removes all support effects.",
+      1
+     ]
+    },
+    "SKILL_ID_099": {
+     "10": [
+      "9240b62f",
+      "[Enemies] [Needs: Spear]",
+      1
+     ],
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "fcc50873",
+      "Giant Wheel",
+      1
+     ],
+     "8": [
+      "1a9952b5",
+      "To enemies around you, deals heavy damage and",
+      1
+     ],
+     "9": [
+      "6e8c17b6",
+      "and knocks them back.",
+      1
+     ]
+    },
+    "SKILL_ID_100": {
+     "10": [
+      "9fe916a5",
+      "[1 Enemy] [Needs: Bow]",
+      1
+     ],
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "20ec1f69",
+      "Eagle Eye",
+      1
+     ],
+     "8": [
+      "057e679d",
+      "To the target, deals heavy damage and",
+      1
+     ],
+     "9": [
+      "030d3eb2",
+      "inflicts physical defense down (S).",
+      1
+     ]
+    },
+    "SKILL_ID_101": {
+     "10": [
+      "b32242be",
+      "[Enemies] [Needs: Bow]",
+      1
+     ],
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "9e972ddf",
+      "Hell Velvet",
+      1
+     ],
+     "8": [
+      "019fd309",
+      "To the target and those near it, a deadly arrow",
+      1
+     ],
+     "9": [
+      "5fba733a",
+      "deals damage and knocks them back.",
+      1
+     ]
+    },
+    "SKILL_ID_102": {
+     "10": [
+      "950fb380",
+      "[All Enemies] [Needs: Bow]",
+      1
+     ],
+     "13": [
+      "9bded813",
+      "All Enemies",
+      1
+     ],
+     "7": [
+      "f01737e5",
+      "Rain Grief",
+      1
+     ],
+     "8": [
+      "9869ac48",
+      "To all enemies, deals damage and",
+      1
+     ],
+     "9": [
+      "005f0b79",
+      "sometimes poisons.",
+      1
+     ]
+    },
+    "SKILL_ID_103": {
+     "10": [
+      "1d90b426",
+      "[Enemies] [Needs: 2H Sword]",
+      1
+     ],
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "fea01985",
+      "Guillotine",
+      1
+     ],
+     "8": [
+      "d84aaf74",
+      "To enemies in front, deals massive damage and",
+      1
+     ],
+     "9": [
+      "6a0638fd",
+      "sometimes instant death.",
+      1
+     ]
+    },
+    "SKILL_ID_104": {
+     "10": [
+      "1d90b426",
+      "[Enemies] [Needs: 2H Sword]",
+      1
+     ],
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "fd83a99c",
+      "Dragon Slayer",
+      1
+     ],
+     "8": [
+      "a7d8518e",
+      "To enemies in front, deals heavy damage and",
+      1
+     ],
+     "9": [
+      "030d3eb2",
+      "inflicts physical defense down (S).",
+      1
+     ]
+    },
+    "SKILL_ID_105": {
+     "10": [
+      "f34a8c24",
+      "[1 Ally] [Chant: 1-3]",
+      1
+     ],
+     "13": [
+      "2218be73",
+      "1 Ally",
+      1
+     ],
+     "7": [
+      "36792c57",
+      "Aid",
+      1
+     ],
+     "8": [
+      "447660a3",
+      "Restores HP.",
+      1
+     ],
+     "9": [
+      "f5bb562a",
+      "The longer the chant, the more it restores.",
+      1
+     ]
+    },
+    "SKILL_ID_106": {
+     "10": [
+      "f34a8c24",
+      "[1 Ally] [Chant: 1-3]",
+      1
+     ],
+     "13": [
+      "2218be73",
+      "1 Ally",
+      1
+     ],
+     "7": [
+      "d25a29c9",
+      "High Aid",
+      1
+     ],
+     "8": [
+      "447660a3",
+      "Restores HP.",
+      1
+     ],
+     "9": [
+      "f5bb562a",
+      "The longer the chant, the more it restores.",
+      1
+     ]
+    },
+    "SKILL_ID_107": {
+     "10": [
+      "e26f9375",
+      "[All Allies] [Chant: 1-3]",
+      1
+     ],
+     "13": [
+      "e2430d13",
+      "All Allies",
+      1
+     ],
+     "7": [
+      "96f6dc3f",
+      "Aidos",
+      1
+     ],
+     "8": [
+      "447660a3",
+      "Restores HP.",
+      1
+     ],
+     "9": [
+      "f5bb562a",
+      "The longer the chant, the more it restores.",
+      1
+     ]
+    },
+    "SKILL_ID_108": {
+     "10": [
+      "e26f9375",
+      "[All Allies] [Chant: 1-3]",
+      1
+     ],
+     "13": [
+      "e2430d13",
+      "All Allies",
+      1
+     ],
+     "7": [
+      "be6bcc16",
+      "High Aidos",
+      1
+     ],
+     "8": [
+      "447660a3",
+      "Restores HP.",
+      1
+     ],
+     "9": [
+      "f5bb562a",
+      "The longer the chant, the more it restores.",
+      1
+     ]
+    },
+    "SKILL_ID_109": {
+     "13": [
+      "2218be73",
+      "1 Ally",
+      1
+     ],
+     "7": [
+      "4c8d7676",
+      "Markless",
+      1
+     ],
+     "8": [
+      "dad28828",
+      "Enemies target you less.",
+      1
+     ],
+     "9": [
+      "a4e09102",
+      "[1 Ally] [Chant: 1]",
+      1
+     ]
+    },
+    "SKILL_ID_110": {
+     "13": [
+      "2218be73",
+      "1 Ally",
+      1
+     ],
+     "7": [
+      "9bc6845b",
+      "Clear",
+      1
+     ],
+     "8": [
+      "5a55959e",
+      "Cures poison, paralysis, confusion, sleep, silence.",
+      1
+     ],
+     "9": [
+      "a4e09102",
+      "[1 Ally] [Chant: 1]",
+      1
+     ]
+    },
+    "SKILL_ID_111": {
+     "13": [
+      "e2430d13",
+      "All Allies",
+      1
+     ],
+     "7": [
+      "1013645a",
+      "Clearas",
+      1
+     ],
+     "8": [
+      "5a55959e",
+      "Cures poison, paralysis, confusion, sleep, silence.",
+      1
+     ],
+     "9": [
+      "ae063427",
+      "[All Allies] [Chant: 1]",
+      1
+     ]
+    },
+    "SKILL_ID_112": {
+     "13": [
+      "2218be73",
+      "1 Ally",
+      1
+     ],
+     "7": [
+      "04fe5a8e",
+      "Rebirth",
+      1
+     ],
+     "8": [
+      "61255d22",
+      "Revives a dead ally with full HP.",
+      1
+     ],
+     "9": [
+      "02b3746c",
+      "[Camp Menu Only]",
+      1
+     ]
+    },
+    "SKILL_ID_113": {
+     "10": [
+      "684735dc",
+      "[1 Enemy] [Chant: 1-3]",
+      1
+     ],
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "ff92ec23",
+      "Poison",
+      1
+     ],
+     "8": [
+      "ed735ecc",
+      "Inflicts poison.",
+      1
+     ],
+     "9": [
+      "5681eae2",
+      "The longer the chant, the more likely it works.",
+      1
+     ]
+    },
+    "SKILL_ID_114": {
+     "10": [
+      "684735dc",
+      "[1 Enemy] [Chant: 1-3]",
+      1
+     ],
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "64dd8cae",
+      "Paralyze",
+      1
+     ],
+     "8": [
+      "054ba1ee",
+      "Inflicts paralysis.",
+      1
+     ],
+     "9": [
+      "5681eae2",
+      "The longer the chant, the more likely it works.",
+      1
+     ]
+    },
+    "SKILL_ID_115": {
+     "10": [
+      "684735dc",
+      "[1 Enemy] [Chant: 1-3]",
+      1
+     ],
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "c0377937",
+      "Sleep",
+      1
+     ],
+     "8": [
+      "575df573",
+      "Inflicts sleep.",
+      1
+     ],
+     "9": [
+      "5681eae2",
+      "The longer the chant, the more likely it works.",
+      1
+     ]
+    },
+    "SKILL_ID_116": {
+     "10": [
+      "684735dc",
+      "[1 Enemy] [Chant: 1-3]",
+      1
+     ],
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "ada8b6d3",
+      "Panic",
+      1
+     ],
+     "8": [
+      "c7b9b81f",
+      "Inflicts confusion.",
+      1
+     ],
+     "9": [
+      "5681eae2",
+      "The longer the chant, the more likely it works.",
+      1
+     ]
+    },
+    "SKILL_ID_117": {
+     "10": [
+      "684735dc",
+      "[1 Enemy] [Chant: 1-3]",
+      1
+     ],
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "cd3f113b",
+      "Silent",
+      1
+     ],
+     "8": [
+      "93b65aab",
+      "Inflicts silence.",
+      1
+     ],
+     "9": [
+      "5681eae2",
+      "The longer the chant, the more likely it works.",
+      1
+     ]
+    },
+    "SKILL_ID_118": {
+     "13": [
+      "2218be73",
+      "1 Ally",
+      1
+     ],
+     "7": [
+      "aab49832",
+      "Marking",
+      1
+     ],
+     "8": [
+      "047fb6ec",
+      "Enemies target you more.",
+      1
+     ],
+     "9": [
+      "a4e09102",
+      "[1 Ally] [Chant: 1]",
+      1
+     ]
+    },
+    "SKILL_ID_119": {
+     "13": [
+      "2218be73",
+      "1 Ally",
+      1
+     ],
+     "7": [
+      "c26f4462",
+      "Aid Rate",
+      1
+     ],
+     "8": [
+      "1f53030d",
+      "For a while, HP comes back little by little.",
+      1
+     ],
+     "9": [
+      "a4e09102",
+      "[1 Ally] [Chant: 1]",
+      1
+     ]
+    },
+    "SKILL_ID_120": {
+     "10": [
+      "a4e09102",
+      "[1 Ally] [Chant: 1]",
+      1
+     ],
+     "13": [
+      "2218be73",
+      "1 Ally",
+      1
+     ],
+     "7": [
+      "d96fa960",
+      "Aureole",
+      1
+     ],
+     "8": [
+      "545218a5",
+      "If HP drops to 0 within a certain time,",
+      1
+     ],
+     "9": [
+      "ad6c1421",
+      "HP is restored automatically, once.",
+      1
+     ]
+    },
+    "SKILL_ID_121": {
+     "10": [
+      "a4e09102",
+      "[1 Ally] [Chant: 1]",
+      1
+     ],
+     "13": [
+      "2218be73",
+      "1 Ally",
+      1
+     ],
+     "7": [
+      "6c576324",
+      "Force",
+      1
+     ],
+     "8": [
+      "82d1ebce",
+      "For a while, melee and ranged attack up (M)",
+      1
+     ],
+     "9": [
+      "02e40dda",
+      "takes effect.",
+      1
+     ]
+    },
+    "SKILL_ID_122": {
+     "10": [
+      "a4e09102",
+      "[1 Ally] [Chant: 1]",
+      1
+     ],
+     "13": [
+      "2218be73",
+      "1 Ally",
+      1
+     ],
+     "7": [
+      "8714be2a",
+      "Protet",
+      1
+     ],
+     "8": [
+      "38db251a",
+      "For a while, physical defense up (M)",
+      1
+     ],
+     "9": [
+      "02e40dda",
+      "takes effect.",
+      1
+     ]
+    },
+    "SKILL_ID_123": {
+     "10": [
+      "a4e09102",
+      "[1 Ally] [Chant: 1]",
+      1
+     ],
+     "13": [
+      "2218be73",
+      "1 Ally",
+      1
+     ],
+     "7": [
+      "0947517e",
+      "Barrier",
+      1
+     ],
+     "8": [
+      "89eef9fb",
+      "For a while, magic defense up (M)",
+      1
+     ],
+     "9": [
+      "02e40dda",
+      "takes effect.",
+      1
+     ]
+    },
+    "SKILL_ID_124": {
+     "10": [
+      "37d191e6",
+      "[User] [Chant: 1]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "4b0e2d56",
+      "Hypnosis Art",
+      1
+     ],
+     "8": [
+      "1baf5639",
+      "For a while, all stats up (S) and",
+      1
+     ],
+     "9": [
+      "bab9d828",
+      "attacks don't make you flinch.",
+      1
+     ]
+    },
+    "SKILL_ID_125": {
+     "10": [
+      "c95d4cdd",
+      "[User] [Chant: 1-3]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "d3655fd3",
+      "Concealment Art",
+      1
+     ],
+     "8": [
+      "d386579e",
+      "Enemies target you less.",
+      1
+     ],
+     "9": [
+      "72dd0a19",
+      "The longer the chant, the less they target you.",
+      1
+     ]
+    },
+    "SKILL_ID_126": {
+     "10": [
+      "b39c77a5",
+      "[1 Enemy] [Chant: 1]",
+      1
+     ],
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "b9f0024d",
+      "Flayal",
+      1
+     ],
+     "8": [
+      "2c81ec26",
+      "For a while, melee and ranged attack down (M)",
+      1
+     ],
+     "9": [
+      "ee0308fe",
+      "is inflicted.",
+      1
+     ]
+    },
+    "SKILL_ID_127": {
+     "10": [
+      "b39c77a5",
+      "[1 Enemy] [Chant: 1]",
+      1
+     ],
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "879d2b2c",
+      "Acid",
+      1
+     ],
+     "8": [
+      "968b22f2",
+      "For a while, physical defense down (M)",
+      1
+     ],
+     "9": [
+      "ee0308fe",
+      "is inflicted.",
+      1
+     ]
+    },
+    "SKILL_ID_128": {
+     "10": [
+      "b39c77a5",
+      "[1 Enemy] [Chant: 1]",
+      1
+     ],
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "40ed0494",
+      "Mabarid",
+      1
+     ],
+     "8": [
+      "27befe13",
+      "For a while, magic defense down (M)",
+      1
+     ],
+     "9": [
+      "ee0308fe",
+      "is inflicted.",
+      1
+     ]
+    },
+    "SKILL_ID_129": {
+     "13": [
+      "9bded813",
+      "All Enemies",
+      1
+     ],
+     "7": [
+      "36472b6d",
+      "Reverse Illusion Art",
+      1
+     ],
+     "8": [
+      "cb86d12a",
+      "For a while, all enemies keep losing HP.",
+      1
+     ],
+     "9": [
+      "b97ad280",
+      "[All Enemies] [Chant: 1]",
+      1
+     ]
+    },
+    "SKILL_ID_130": {
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "b6c4b201",
+      "Stun",
+      1
+     ],
+     "8": [
+      "0b7dad74",
+      "May stun the target.",
+      1
+     ],
+     "9": [
+      "b39c77a5",
+      "[1 Enemy] [Chant: 1]",
+      1
+     ]
+    },
+    "SKILL_ID_131": {
+     "10": [
+      "684735dc",
+      "[1 Enemy] [Chant: 1-3]",
+      1
+     ],
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "7d10b26f",
+      "Fire",
+      1
+     ],
+     "8": [
+      "0656f639",
+      "Deals damage with blazing flames.",
+      1
+     ],
+     "9": [
+      "4c8bbfe8",
+      "The longer the chant, the stronger it gets.",
+      1
+     ]
+    },
+    "SKILL_ID_132": {
+     "10": [
+      "684735dc",
+      "[1 Enemy] [Chant: 1-3]",
+      1
+     ],
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "adcb72f4",
+      "Ice",
+      1
+     ],
+     "8": [
+      "45bbabfa",
+      "Deals damage with blades of ice.",
+      1
+     ],
+     "9": [
+      "4c8bbfe8",
+      "The longer the chant, the stronger it gets.",
+      1
+     ]
+    },
+    "SKILL_ID_133": {
+     "10": [
+      "79622a8d",
+      "[All Enemies] [Chant: 1-3]",
+      1
+     ],
+     "13": [
+      "9bded813",
+      "All Enemies",
+      1
+     ],
+     "7": [
+      "edcccb2a",
+      "Wind",
+      1
+     ],
+     "8": [
+      "fda1f30b",
+      "A storm deals light damage to all enemies.",
+      1
+     ],
+     "9": [
+      "4c8bbfe8",
+      "The longer the chant, the stronger it gets.",
+      1
+     ]
+    },
+    "SKILL_ID_134": {
+     "10": [
+      "5cde780c",
+      "[Enemies] [Chant: 1-3]",
+      1
+     ],
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "5bcb65dc",
+      "Fire Storm",
+      1
+     ],
+     "8": [
+      "ac6c63c6",
+      "Flames damage enemies around the target.",
+      1
+     ],
+     "9": [
+      "4c8bbfe8",
+      "The longer the chant, the stronger it gets.",
+      1
+     ]
+    },
+    "SKILL_ID_135": {
+     "10": [
+      "5cde780c",
+      "[Enemies] [Chant: 1-3]",
+      1
+     ],
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "54d95a39",
+      "Ice Storm",
+      1
+     ],
+     "8": [
+      "07d4c388",
+      "Blades of ice damage enemies around the target.",
+      1
+     ],
+     "9": [
+      "4c8bbfe8",
+      "The longer the chant, the stronger it gets.",
+      1
+     ]
+    },
+    "SKILL_ID_136": {
+     "10": [
+      "79622a8d",
+      "[All Enemies] [Chant: 1-3]",
+      1
+     ],
+     "13": [
+      "9bded813",
+      "All Enemies",
+      1
+     ],
+     "7": [
+      "f9dce4b3",
+      "Wind Storm",
+      1
+     ],
+     "8": [
+      "fde4fcdc",
+      "A storm deals damage to all enemies.",
+      1
+     ],
+     "9": [
+      "4c8bbfe8",
+      "The longer the chant, the stronger it gets.",
+      1
+     ]
+    },
+    "SKILL_ID_137": {
+     "10": [
+      "79622a8d",
+      "[All Enemies] [Chant: 1-3]",
+      1
+     ],
+     "13": [
+      "9bded813",
+      "All Enemies",
+      1
+     ],
+     "7": [
+      "f0525806",
+      "Comet",
+      1
+     ],
+     "8": [
+      "2fc6b52d",
+      "Hits the target with a meteor.",
+      1
+     ],
+     "9": [
+      "4c8bbfe8",
+      "The longer the chant, the stronger it gets.",
+      1
+     ]
+    },
+    "SKILL_ID_138": {
+     "10": [
+      "684735dc",
+      "[1 Enemy] [Chant: 1-3]",
+      1
+     ],
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "97d12ded",
+      "Holy",
+      1
+     ],
+     "8": [
+      "72b4448e",
+      "Holy light deals damage and instant death.",
+      1
+     ],
+     "9": [
+      "4c8bbfe8",
+      "The longer the chant, the stronger it gets.",
+      1
+     ]
+    },
+    "SKILL_ID_139": {
+     "10": [
+      "684735dc",
+      "[1 Enemy] [Chant: 1-3]",
+      1
+     ],
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "da209866",
+      "Divine Wind Art",
+      1
+     ],
+     "8": [
+      "5c8fd2a5",
+      "A ninja art that deals damage with wind.",
+      1
+     ],
+     "9": [
+      "4c8bbfe8",
+      "The longer the chant, the stronger it gets.",
+      1
+     ]
+    },
+    "SKILL_ID_140": {
+     "13": [
+      "e2430d13",
+      "All Allies",
+      1
+     ],
+     "7": [
+      "5b416b34",
+      "Escape",
+      1
+     ],
+     "8": [
+      "941cfdce",
+      "Takes you back to Carceron Prison.",
+      1
+     ],
+     "9": [
+      "02b3746c",
+      "[Camp Menu Only]",
+      1
+     ]
+    },
+    "SKILL_ID_141": {
+     "13": [
+      "b993b599",
+      "Unidentified Item",
+      1
+     ],
+     "7": [
+      "96660fab",
+      "Search",
+      1
+     ],
+     "8": [
+      "7cd3541b",
+      "Identifies unidentified items.",
+      1
+     ],
+     "9": [
+      "02b3746c",
+      "[Camp Menu Only]",
+      1
+     ]
+    },
+    "SKILL_ID_142": {
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "1c73554a",
+      "Poison Attack I",
+      1
+     ],
+     "8": [
+      "6050bf58",
+      "An attack that poisons.",
+      1
+     ],
+     "9": [
+      "719a7c60",
+      "[1 Enemy] [Slimes Only]",
+      1
+     ]
+    },
+    "SKILL_ID_143": {
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "fd0a3588",
+      "Paralysis Attack I",
+      1
+     ],
+     "8": [
+      "74ab88aa",
+      "An attack that paralyzes.",
+      1
+     ],
+     "9": [
+      "baa8ec62",
+      "[1 Enemy] [Spiders Only]",
+      1
+     ]
+    },
+    "SKILL_ID_144": {
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "de72a7fc",
+      "Sleep Attack I",
+      1
+     ],
+     "8": [
+      "38a83da1",
+      "An attack that puts the target to sleep.",
+      1
+     ],
+     "9": [
+      "f6723701",
+      "[1 Enemy] [Rabbits Only]",
+      1
+     ]
+    },
+    "SKILL_ID_145": {
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "24e10e32",
+      "Confusion Attack I",
+      1
+     ],
+     "8": [
+      "fcb0a7f5",
+      "An attack that confuses.",
+      1
+     ],
+     "9": [
+      "ce0da5d7",
+      "[1 Enemy] [Skeletons Only]",
+      1
+     ]
+    },
+    "SKILL_ID_146": {
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "f64b1c2d",
+      "Silence Attack I",
+      1
+     ],
+     "8": [
+      "2ab494ff",
+      "An attack that silences.",
+      1
+     ],
+     "9": [
+      "613b8886",
+      "[1 Enemy] [Kobolds Only]",
+      1
+     ]
+    },
+    "SKILL_ID_147": {
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "b3f51093",
+      "Death Attack I",
+      1
+     ],
+     "8": [
+      "a818000b",
+      "An attack that kills instantly.",
+      1
+     ],
+     "9": [
+      "baa8ec62",
+      "[1 Enemy] [Spiders Only]",
+      1
+     ]
+    },
+    "SKILL_ID_148": {
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "2b224e21",
+      "Broke Attack I",
+      1
+     ],
+     "8": [
+      "b0e486fb",
+      "An attack that leaves the target broke.",
+      1
+     ],
+     "9": [
+      "e009bf17",
+      "[1 Enemy] [Wings Only]",
+      1
+     ]
+    },
+    "SKILL_ID_149": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "d2e57a0b",
+      "Hate Up (Self)",
+      1
+     ],
+     "8": [
+      "2d7dbd21",
+      "Raises hate.",
+      1
+     ],
+     "9": [
+      "e5766ec5",
+      "[User] [Kobolds Only]",
+      1
+     ]
+    },
+    "SKILL_ID_150": {
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "62a74fc3",
+      "Hate Up (Enemy)",
+      1
+     ],
+     "8": [
+      "2d7dbd21",
+      "Raises hate.",
+      1
+     ],
+     "9": [
+      "613b8886",
+      "[1 Enemy] [Kobolds Only]",
+      1
+     ]
+    },
+    "SKILL_ID_151": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "0d22aab2",
+      "Hate Down (Self)",
+      1
+     ],
+     "8": [
+      "f2ba6d98",
+      "Lowers hate.",
+      1
+     ],
+     "9": [
+      "e5766ec5",
+      "[User] [Kobolds Only]",
+      1
+     ]
+    },
+    "SKILL_ID_152": {
+     "13": [
+      "9bded813",
+      "All Enemies",
+      1
+     ],
+     "7": [
+      "863f7c08",
+      "Chaos from Darkness",
+      1
+     ],
+     "8": [
+      "aa282a35",
+      "Inflicts instant death on all enemies.",
+      1
+     ],
+     "9": [
+      "f8585782",
+      "[All Enemies]",
+      1
+     ]
+    },
+    "SKILL_ID_153": {
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "bc12cd59",
+      "HP Drain",
+      1
+     ],
+     "8": [
+      "f17a859b",
+      "Absorbs the target's HP.",
+      1
+     ],
+     "9": [
+      "719a7c60",
+      "[1 Enemy] [Slimes Only]",
+      1
+     ]
+    },
+    "SKILL_ID_154": {
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "62464189",
+      "Poison Attack II",
+      1
+     ],
+     "8": [
+      "6050bf58",
+      "An attack that poisons.",
+      1
+     ],
+     "9": [
+      "83dee965",
+      "[1 Enemy]",
+      1
+     ]
+    },
+    "SKILL_ID_155": {
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "122ac2d1",
+      "Knockback Attack",
+      1
+     ],
+     "8": [
+      "5f3f8d47",
+      "An attack that also knocks back.",
+      1
+     ],
+     "9": [
+      "ce0da5d7",
+      "[1 Enemy] [Skeletons Only]",
+      1
+     ]
+    },
+    "SKILL_ID_156": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "ae9ae0b6",
+      "Super Armor",
+      1
+     ],
+     "8": [
+      "fda00886",
+      "Gives Super Armor.",
+      1
+     ],
+     "9": [
+      "33d72c32",
+      "[Enemy Only]",
+      1
+     ]
+    },
+    "SKILL_ID_163": {
+     "10": [
+      "5e8a4910",
+      "[1 Enemy] [Yasciano Only]",
+      1
+     ],
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "40ad1089",
+      "Gluttony",
+      1
+     ],
+     "8": [
+      "4262a3bd",
+      "Absorbs HP and at the same time",
+      1
+     ],
+     "9": [
+      "b855a189",
+      "removes all good effects from the target.",
+      1
+     ]
+    },
+    "SKILL_ID_164": {
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "d6387464",
+      "Paralysis Attack II",
+      1
+     ],
+     "8": [
+      "74ab88aa",
+      "An attack that paralyzes.",
+      1
+     ],
+     "9": [
+      "83dee965",
+      "[1 Enemy]",
+      1
+     ]
+    },
+    "SKILL_ID_201": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "0c7f8e6f",
+      "Last Resort",
+      1
+     ],
+     "8": [
+      "70526801",
+      "All basic stats +20.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_202": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "d7084077",
+      "Devil's Pact",
+      1
+     ],
+     "8": [
+      "4637b461",
+      "All basic stats +5.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_203": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "216bdc8d",
+      "Mark of Prisoner 596",
+      1
+     ],
+     "8": [
+      "db9372fd",
+      "You can equip every weapon but heavy arms.",
+      1
+     ],
+     "9": [
+      "4955b009",
+      "[Passive] [Prisoner] Skill Master",
+      1
+     ]
+    },
+    "SKILL_ID_204": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "0decb182",
+      "Mark of the Super Warrior",
+      1
+     ],
+     "8": [
+      "5ebdb2e0",
+      "HP +500, physical defense +100.",
+      1
+     ],
+     "9": [
+      "c002072c",
+      "[Passive] [Fighter] Skill Master",
+      1
+     ]
+    },
+    "SKILL_ID_205": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "1a5de767",
+      "Mark of the Archmage",
+      1
+     ],
+     "8": [
+      "474ef833",
+      "SP +500, magic attack +100.",
+      1
+     ],
+     "9": [
+      "0f7b7020",
+      "[Passive] [Mage] Skill Master",
+      1
+     ]
+    },
+    "SKILL_ID_206": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "132fe3bf",
+      "Mark of the High Priest",
+      1
+     ],
+     "8": [
+      "1e17ccae",
+      "SP +500, magic defense +100.",
+      1
+     ],
+     "9": [
+      "394ba705",
+      "[Passive] [Priest] Skill Master",
+      1
+     ]
+    },
+    "SKILL_ID_207": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "dab633ab",
+      "Mark of the Thief King",
+      1
+     ],
+     "8": [
+      "feca6e67",
+      "HP +1000, SP +500.",
+      1
+     ],
+     "9": [
+      "6676cb69",
+      "[Passive] [Thief] Skill Master",
+      1
+     ]
+    },
+    "SKILL_ID_208": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "7bbb723e",
+      "Mark of the Brawler",
+      1
+     ],
+     "8": [
+      "8ea805b8",
+      "HP +500, melee attack +100.",
+      1
+     ],
+     "9": [
+      "0780a5d5",
+      "[Passive] [Akatoki] Skill Master",
+      1
+     ]
+    },
+    "SKILL_ID_209": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "14d4abb4",
+      "Mark of the Sniper King",
+      1
+     ],
+     "8": [
+      "347238a3",
+      "HP +500, ranged attack +100.",
+      1
+     ],
+     "9": [
+      "9c44fb2b",
+      "[Passive] [Archer] Skill Master",
+      1
+     ]
+    },
+    "SKILL_ID_210": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "99150fb2",
+      "Mark of Ultima",
+      1
+     ],
+     "8": [
+      "c70baebf",
+      "Raises all stats.",
+      1
+     ],
+     "9": [
+      "9c912486",
+      "[Passive] [Automaton] Skill Master",
+      1
+     ]
+    },
+    "SKILL_ID_211": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "73e546d3",
+      "Mark of the Mercenary",
+      1
+     ],
+     "8": [
+      "7293ef8e",
+      "Physical defense +150.",
+      1
+     ],
+     "9": [
+      "fd53a82b",
+      "[Passive] [Soldier] Skill Master",
+      1
+     ]
+    },
+    "SKILL_ID_212": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "2f53a7d3",
+      "Mark of the Swordmaster",
+      1
+     ],
+     "8": [
+      "8971bffe",
+      "HP +1500.",
+      1
+     ],
+     "9": [
+      "42787b63",
+      "[Passive] [Samurai] Skill Master",
+      1
+     ]
+    },
+    "SKILL_ID_213": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "0085a50d",
+      "Mark of the Jonin",
+      1
+     ],
+     "8": [
+      "03184d15",
+      "SP +1500.",
+      1
+     ],
+     "9": [
+      "1bc8da68",
+      "[Passive] [Ninja] Skill Master",
+      1
+     ]
+    },
+    "SKILL_ID_214": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "d0ff0453",
+      "Mark of the Necromancer",
+      1
+     ],
+     "8": [
+      "f8d42f05",
+      "Magic attack +150.",
+      1
+     ],
+     "9": [
+      "0b34f8db",
+      "[Passive] [Shaman] Skill Master",
+      1
+     ]
+    },
+    "SKILL_ID_215": {
+     "10": [
+      "66cf687e",
+      "[Passive] [Merchant] Skill Master",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "ff2cba1a",
+      "Mark of the Millionaire",
+      1
+     ],
+     "8": [
+      "f6971a23",
+      "The goods on sale at item shops",
+      1
+     ],
+     "9": [
+      "ab1f0d16",
+      "are 15% off.",
+      1
+     ]
+    },
+    "SKILL_ID_216": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "992b5703",
+      "Mark of the Valkyrie",
+      1
+     ],
+     "8": [
+      "185c65cd",
+      "Ranged attack +150.",
+      1
+     ],
+     "9": [
+      "0e7d44be",
+      "[Passive] [Amazon] Skill Master",
+      1
+     ]
+    },
+    "SKILL_ID_217": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "a6ebfa19",
+      "Mark of the Star Dancer",
+      1
+     ],
+     "8": [
+      "e7e95015",
+      "HP +500, SP +1000.",
+      1
+     ],
+     "9": [
+      "703dc073",
+      "[Passive] [Night Fever] Skill Master",
+      1
+     ]
+    },
+    "SKILL_ID_218": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "fc55a226",
+      "Mark of Courage",
+      1
+     ],
+     "8": [
+      "c70baebf",
+      "Raises all stats.",
+      1
+     ],
+     "9": [
+      "a72ddc5d",
+      "[Passive] [Hero of Legend] Skill Master",
+      1
+     ]
+    },
+    "SKILL_ID_219": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "1469cd26",
+      "Mark of Freedom",
+      1
+     ],
+     "8": [
+      "1b117a22",
+      "Makes you immune to all status ailments.",
+      1
+     ],
+     "9": [
+      "43b44afb",
+      "[Passive] [Freeman] Skill Master",
+      1
+     ]
+    },
+    "SKILL_ID_220": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "487bad17",
+      "Mark of the Sage",
+      1
+     ],
+     "8": [
+      "a18d1b98",
+      "Magic defense +150.",
+      1
+     ],
+     "9": [
+      "a38c078d",
+      "[Passive] [Alchemist] Skill Master",
+      1
+     ]
+    },
+    "SKILL_ID_221": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "04697111",
+      "Mark of the Veteran",
+      1
+     ],
+     "8": [
+      "a28658d6",
+      "Melee attack +150.",
+      1
+     ],
+     "9": [
+      "d328ebab",
+      "[Passive] [Berserker] Skill Master",
+      1
+     ]
+    },
+    "SKILL_ID_222": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "ce879b2e",
+      "Mark of the Star Hostess",
+      1
+     ],
+     "8": [
+      "92b12dc5",
+      "Gives a bonus to winning hearts.",
+      1
+     ],
+     "9": [
+      "a8d084d3",
+      "[Passive] [Bunny Girl] Skill Master",
+      1
+     ]
+    },
+    "SKILL_ID_233": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "f7543c17",
+      "Poison Guard",
+      1
+     ],
+     "8": [
+      "ac0da5b8",
+      "You never get poisoned.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_234": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "432a09fa",
+      "Paralysis Guard",
+      1
+     ],
+     "8": [
+      "973dd183",
+      "You never get paralyzed.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_235": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "ec0b7f07",
+      "Confusion Guard",
+      1
+     ],
+     "8": [
+      "414a49d2",
+      "You never get confused.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_236": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "16786418",
+      "Sleep Guard",
+      1
+     ],
+     "8": [
+      "4ee87d6e",
+      "You never fall asleep.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_237": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "d2e8d27b",
+      "Silence Guard",
+      1
+     ],
+     "8": [
+      "00367637",
+      "You never get silenced.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_238": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "a11858d8",
+      "Death Guard",
+      1
+     ],
+     "8": [
+      "4fbfc5bb",
+      "You never die instantly.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_239": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "16a2fb6d",
+      "Star Quality",
+      1
+     ],
+     "8": [
+      "2d7dbd21",
+      "Raises hate.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_240": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "b43ae93a",
+      "Lionheart",
+      1
+     ],
+     "8": [
+      "2d7dbd21",
+      "Raises hate.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_241": {
+     "10": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "6544a2c2",
+      "Braveheart",
+      1
+     ],
+     "8": [
+      "db130965",
+      "Max HP, melee attack, and ranged attack",
+      1
+     ],
+     "9": [
+      "90cf4516",
+      "10% up each.",
+      1
+     ]
+    },
+    "SKILL_ID_242": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "0b85a13f",
+      "Max HP +5%",
+      1
+     ],
+     "8": [
+      "d3db3341",
+      "Max HP 5% up.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_243": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "1e2c038b",
+      "Max HP +10%",
+      1
+     ],
+     "8": [
+      "b4a68d7d",
+      "Max HP 10% up.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_244": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "29f2f3b9",
+      "Max HP +15%",
+      1
+     ],
+     "8": [
+      "ceff506b",
+      "Max HP 15% up.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_245": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "2fc41916",
+      "Max HP +20%",
+      1
+     ],
+     "8": [
+      "17f00bd4",
+      "Max HP 20% up.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_246": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "181ae924",
+      "Max HP +25%",
+      1
+     ],
+     "8": [
+      "6da9d6c2",
+      "Max HP 25% up.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_247": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "584bb846",
+      "Max SP +5%",
+      1
+     ],
+     "8": [
+      "fa17f240",
+      "Max SP 5% up.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_248": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "a2d016a8",
+      "Max SP +10%",
+      1
+     ],
+     "8": [
+      "f5578ff7",
+      "Max SP 10% up.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_249": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "950ee69a",
+      "Max SP +15%",
+      1
+     ],
+     "8": [
+      "8f0e52e1",
+      "Max SP 15% up.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_250": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "93380c35",
+      "Max SP +20%",
+      1
+     ],
+     "8": [
+      "5601095e",
+      "Max SP 20% up.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_251": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "a4e6fc07",
+      "Max SP +25%",
+      1
+     ],
+     "8": [
+      "2c58d448",
+      "Max SP 25% up.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_252": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "743def34",
+      "Love Call",
+      1
+     ],
+     "8": [
+      "5ba38a7a",
+      "Skills restore 25% more HP.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_253": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "460cfa85",
+      "Charity",
+      1
+     ],
+     "8": [
+      "4637b461",
+      "All basic stats +5.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_254": {
+     "10": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "c3796088",
+      "Iron Body",
+      1
+     ],
+     "8": [
+      "870b30df",
+      "Physical defense, magic defense,",
+      1
+     ],
+     "9": [
+      "ea969800",
+      "15% up each.",
+      1
+     ]
+    },
+    "SKILL_ID_255": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "307d4838",
+      "Moonlight",
+      1
+     ],
+     "8": [
+      "a6bdf175",
+      "max HP, and max SP 30% up each.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_301": {
+     "10": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "19adef4e",
+      "Arch Wizard",
+      1
+     ],
+     "8": [
+      "df9d07bd",
+      "Max SP +200, magic attack +30,",
+      1
+     ],
+     "9": [
+      "0ba28605",
+      "Magic defense +30.",
+      1
+     ]
+    },
+    "SKILL_ID_302": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "0b345e7f",
+      "Weak Spot Aim",
+      1
+     ],
+     "8": [
+      "612c8571",
+      "technique +10, dexterity +5.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_303": {
+     "10": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "3194dc50",
+      "Assault Killer",
+      1
+     ],
+     "8": [
+      "93188558",
+      "HP +300, melee attack +40,",
+      1
+     ],
+     "9": [
+      "3822e0ad",
+      "ranged attack +40, physical defense +30.",
+      1
+     ]
+    },
+    "SKILL_ID_304": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "fb3870c6",
+      "Broke Guard",
+      1
+     ],
+     "8": [
+      "ba0ec247",
+      "You never go broke.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_305": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "0424bfff",
+      "Clock Up",
+      1
+     ],
+     "8": [
+      "4637b461",
+      "All basic stats +5.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_306": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "110c1e15",
+      "Break the Limit",
+      1
+     ],
+     "8": [
+      "de3af990",
+      "All basic stats +30.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_307": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "29b29f2d",
+      "Double Up",
+      1
+     ],
+     "8": [
+      "84f753c9",
+      "HP +200, SP +200.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_308": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "4cdb3265",
+      "Triple Up",
+      1
+     ],
+     "8": [
+      "fc5141d6",
+      "HP +300, SP +300.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_309": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "c0297977",
+      "Stealth",
+      1
+     ],
+     "8": [
+      "dad28828",
+      "Enemies target you less.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_310": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "c8012dc4",
+      "Singer's Soul",
+      1
+     ],
+     "8": [
+      "4737015a",
+      "SP +200, vitality +10, intellect +10.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_311": {
+     "10": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "7af24985",
+      "Coin Soul",
+      1
+     ],
+     "8": [
+      "59630cb8",
+      "Weapons, armor, vials, and talismans",
+      1
+     ],
+     "9": [
+      "bbd220d9",
+      "at item shops are 5% off.",
+      1
+     ]
+    },
+    "SKILL_ID_312": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "72b52cbf",
+      "Champion",
+      1
+     ],
+     "8": [
+      "72c612cd",
+      "HP +300, melee attack +30.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_313": {
+     "10": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "db95485d",
+      "Haggling",
+      1
+     ],
+     "8": [
+      "59630cb8",
+      "Weapons, armor, vials, and talismans",
+      1
+     ],
+     "9": [
+      "c35202e9",
+      "at item shops are 10% off.",
+      1
+     ]
+    },
+    "SKILL_ID_314": {
+     "10": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "9869a049",
+      "High Attacker",
+      1
+     ],
+     "8": [
+      "72b35418",
+      "HP +150, melee attack +30,",
+      1
+     ],
+     "9": [
+      "14ffcb75",
+      "Physical defense +20.",
+      1
+     ]
+    },
+    "SKILL_ID_315": {
+     "10": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "064f7f33",
+      "Paladin",
+      1
+     ],
+     "8": [
+      "d827321a",
+      "HP +250, physical defense +30,",
+      1
+     ],
+     "9": [
+      "a5ca1794",
+      "Magic defense +20.",
+      1
+     ]
+    },
+    "SKILL_ID_316": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "f6133e9e",
+      "Hero",
+      1
+     ],
+     "8": [
+      "91d429ea",
+      "HP +500, all basic stats +10.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_317": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "d343ade8",
+      "Super Stealth",
+      1
+     ],
+     "8": [
+      "427e314c",
+      "Luck +5. Enemies target you less.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_318": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "e2ed1452",
+      "Flexible Body",
+      1
+     ],
+     "8": [
+      "dcd374e3",
+      "technique +5, dexterity +5.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_319": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "7938cafc",
+      "Bushido Spirit",
+      1
+     ],
+     "8": [
+      "48332d10",
+      "Max HP +100, max SP +100.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_320": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "e1d123ed",
+      "Lord of Lord",
+      1
+     ],
+     "8": [
+      "d9225ece",
+      "Max HP +1500, weight limit +10.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_321": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "5e7d338c",
+      "Wish for Safety",
+      1
+     ],
+     "8": [
+      "feca480b",
+      "Physical defense +50, magic defense +50.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_322": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "f1409324",
+      "SP Saver",
+      1
+     ],
+     "8": [
+      "3cf869ca",
+      "Reduces the SP you use by 25%.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_323": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "e6dd05cd",
+      "Courtesan's Way",
+      1
+     ],
+     "8": [
+      "82e96b00",
+      "Max HP +100, physical defense +30.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_324": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "4307304b",
+      "Eye of Insight",
+      1
+     ],
+     "8": [
+      "104f6703",
+      "Intellect +10.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_325": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "7c832b58",
+      "Dark Soul",
+      1
+     ],
+     "8": [
+      "0f1e2774",
+      "You deal 3 times the damage to enemies.",
+      1
+     ],
+     "9": [
+      "5f3de392",
+      "[Passive] [HP 10% or less]",
+      1
+     ]
+    },
+    "SKILL_ID_326": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "517cbd65",
+      "Talent in Bloom",
+      1
+     ],
+     "8": [
+      "3cf869ca",
+      "Reduces the SP you use by 25%.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_327": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "961c76fc",
+      "Super Focus",
+      1
+     ],
+     "8": [
+      "5a046113",
+      "Dexterity +10, luck +20.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_328": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "4ffeea1c",
+      "Wounded Beast",
+      1
+     ],
+     "8": [
+      "f2600473",
+      "You deal 1.2 times the damage to enemies.",
+      1
+     ],
+     "9": [
+      "6bdae473",
+      "[Passive] [HP 25% or less]",
+      1
+     ]
+    },
+    "SKILL_ID_329": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "df7fedd6",
+      "Undaunted Warrior",
+      1
+     ],
+     "8": [
+      "f78aa4b7",
+      "Sometimes the damage you take becomes 1.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_330": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "4f6b2be8",
+      "Guard Voltage",
+      1
+     ],
+     "8": [
+      "cb8f5c08",
+      "HP +300, physical defense +100.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_331": {
+     "10": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "62abaef6",
+      "Auto Guard",
+      1
+     ],
+     "8": [
+      "673b81e9",
+      "With a shield equipped, you sometimes",
+      1
+     ],
+     "9": [
+      "19263b20",
+      "guard automatically when not guarding.",
+      1
+     ]
+    },
+    "SKILL_ID_332": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "46e9072b",
+      "Wish to Kill",
+      1
+     ],
+     "8": [
+      "807a52f4",
+      "Luck +20.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_333": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "d2744a11",
+      "Trap Know-How",
+      1
+     ],
+     "8": [
+      "66cf840f",
+      "Dexterity +5, luck +5.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_334": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "82627171",
+      "Breakfall Know-How",
+      1
+     ],
+     "8": [
+      "e9063300",
+      "Physical defense +50.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_335": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "25771225",
+      "Fighting Soul",
+      1
+     ],
+     "8": [
+      "2917364e",
+      "HP +500, strength +10.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_336": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "31753191",
+      "Suspended Sentence",
+      1
+     ],
+     "8": [
+      "18df6adb",
+      "It takes longer to die when knocked out.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_337": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "ccdc7633",
+      "Lightning Speed",
+      1
+     ],
+     "8": [
+      "f66b07ff",
+      "Technique +10, dexterity +10, luck +5.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_338": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "73f1e760",
+      "Max HP +100",
+      1
+     ],
+     "8": [
+      "646322eb",
+      "Max HP +100.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_339": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "4219fdfd",
+      "Max HP +200",
+      1
+     ],
+     "8": [
+      "c735a442",
+      "Max HP +200.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_340": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "e46ef649",
+      "Max HP +300",
+      1
+     ],
+     "8": [
+      "10d7241a",
+      "Max HP +300.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_341": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "21c9c8c7",
+      "Max HP +400",
+      1
+     ],
+     "8": [
+      "5ae9af51",
+      "Max HP +400.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_342": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "87bec373",
+      "Max HP +500",
+      1
+     ],
+     "8": [
+      "8d0b2f09",
+      "Max HP +500.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_343": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "b656d9ee",
+      "Max HP +600",
+      1
+     ],
+     "8": [
+      "2e5da9a0",
+      "Max HP +600.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_344": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "cf0df243",
+      "Max SP +100",
+      1
+     ],
+     "8": [
+      "704d1cf4",
+      "Max SP +100.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_345": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "fee5e8de",
+      "Max SP +200",
+      1
+     ],
+     "8": [
+      "d31b9a5d",
+      "Max SP +200.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_346": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "5892e36a",
+      "Max SP +300",
+      1
+     ],
+     "8": [
+      "04f91a05",
+      "Max SP +300.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_347": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "9d35dde4",
+      "Max SP +400",
+      1
+     ],
+     "8": [
+      "4ec7914e",
+      "Max SP +400.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_348": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "3b42d650",
+      "Max SP +500",
+      1
+     ],
+     "8": [
+      "99251116",
+      "Max SP +500.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_349": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "0aaacccd",
+      "Max SP +600",
+      1
+     ],
+     "8": [
+      "3a7397bf",
+      "Max SP +600.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_350": {
+     "10": [
+      "8b0caf15",
+      "[Passive] [HP 50% or less]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "1b010bbe",
+      "Auto HP Cover",
+      1
+     ],
+     "8": [
+      "8117835f",
+      "From the items set in your slots,",
+      1
+     ],
+     "9": [
+      "dcbd9750",
+      "uses HP healing items automatically.",
+      1
+     ]
+    },
+    "SKILL_ID_351": {
+     "10": [
+      "a2c06e14",
+      "[Passive] [SP 50% or less]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "48cf12c7",
+      "Auto SP Cover",
+      1
+     ],
+     "8": [
+      "8117835f",
+      "From the items set in your slots,",
+      1
+     ],
+     "9": [
+      "7895a5d9",
+      "uses SP healing items automatically.",
+      1
+     ]
+    },
+    "SKILL_ID_352": {
+     "10": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "e512abcf",
+      "Iron Body Armor",
+      1
+     ],
+     "8": [
+      "ca6aca0f",
+      "Physical defense +100 and",
+      1
+     ],
+     "9": [
+      "6a1018bb",
+      "Super Armor.",
+      1
+     ]
+    },
+    "SKILL_ID_353": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "4c78cd84",
+      "Black Box",
+      1
+     ],
+     "8": [
+      "70526801",
+      "All basic stats +20.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_354": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "a319d826",
+      "Delation",
+      1
+     ],
+     "8": [
+      "04ee0c50",
+      "Physical defense +50, weight +30.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_401": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "bc12cd59",
+      "HP Drain",
+      1
+     ],
+     "8": [
+      "742273df",
+      "Absorbs 10% of the damage dealt as HP.",
+      1
+     ],
+     "9": [
+      "613ec53c",
+      "[Weapon Only]",
+      1
+     ]
+    },
+    "SKILL_ID_402": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "635cb746",
+      "SP Drain",
+      1
+     ],
+     "8": [
+      "f98dbf7a",
+      "Absorbs 5% of the damage dealt as SP.",
+      1
+     ],
+     "9": [
+      "613ec53c",
+      "[Weapon Only]",
+      1
+     ]
+    },
+    "SKILL_ID_403": {
+     "10": [
+      "613ec53c",
+      "[Weapon Only]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "a145f5bd",
+      "Catastrophe",
+      1
+     ],
+     "8": [
+      "1500dde2",
+      "Hits have a low chance to inflict",
+      1
+     ],
+     "9": [
+      "3c20eb60",
+      "attack down (L) and instant death",
+      1
+     ]
+    },
+    "SKILL_ID_404": {
+     "10": [
+      "613ec53c",
+      "[Weapon Only]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "cadfcbc3",
+      "Magic Attack Down",
+      1
+     ],
+     "8": [
+      "23d8ea3e",
+      "Hits on the target have",
+      1
+     ],
+     "9": [
+      "f47db6fb",
+      "a low chance of magic attack down (L)",
+      1
+     ]
+    },
+    "SKILL_ID_405": {
+     "10": [
+      "613ec53c",
+      "[Weapon Only]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "78bd9d4d",
+      "Defense Down",
+      1
+     ],
+     "8": [
+      "23d8ea3e",
+      "Hits on the target have",
+      1
+     ],
+     "9": [
+      "7e3a7670",
+      "a low chance of physical defense down (L)",
+      1
+     ]
+    },
+    "SKILL_ID_406": {
+     "10": [
+      "613ec53c",
+      "[Weapon Only]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "510d7416",
+      "Magic Defense Down",
+      1
+     ],
+     "8": [
+      "23d8ea3e",
+      "Hits on the target have",
+      1
+     ],
+     "9": [
+      "ad248266",
+      "a low chance of magic defense down (L)",
+      1
+     ]
+    },
+    "SKILL_ID_407": {
+     "10": [
+      "613ec53c",
+      "[Weapon Only]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "1371f35d",
+      "Adds Slip",
+      1
+     ],
+     "8": [
+      "23d8ea3e",
+      "Hits on the target have",
+      1
+     ],
+     "9": [
+      "6129b0c6",
+      "a low chance of slip",
+      1
+     ]
+    },
+    "SKILL_ID_408": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "ef55d376",
+      "Orochi",
+      1
+     ],
+     "8": [
+      "13adc109",
+      "Inflicts poison and confusion",
+      1
+     ],
+     "9": [
+      "613ec53c",
+      "[Weapon Only]",
+      1
+     ]
+    },
+    "SKILL_ID_409": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "7c9593dc",
+      "Thousand Hands",
+      1
+     ],
+     "8": [
+      "f897f516",
+      "Melee attack +25%, magic attack +25%",
+      1
+     ],
+     "9": [
+      "613ec53c",
+      "[Weapon Only]",
+      1
+     ]
+    },
+    "SKILL_ID_410": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "492ba0aa",
+      "Three Divine Arts",
+      1
+     ],
+     "8": [
+      "f290ab83",
+      "Inflicts poison, paralysis, and silence",
+      1
+     ],
+     "9": [
+      "613ec53c",
+      "[Weapon Only]",
+      1
+     ]
+    },
+    "SKILL_ID_411": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "eab00c49",
+      "Purification",
+      1
+     ],
+     "8": [
+      "e9b367f6",
+      "Inflicts poison, no instant death",
+      1
+     ],
+     "9": [
+      "613ec53c",
+      "[Weapon Only]",
+      1
+     ]
+    },
+    "SKILL_ID_412": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "82241820",
+      "Silence Reflect",
+      1
+     ],
+     "8": [
+      "8c54a9a8",
+      "Inflicts silence, no silence",
+      1
+     ],
+     "9": [
+      "613ec53c",
+      "[Weapon Only]",
+      1
+     ]
+    },
+    "SKILL_ID_413": {
+     "10": [
+      "613ec53c",
+      "[Weapon Only]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "f98f8f97",
+      "Magic Seal",
+      1
+     ],
+     "8": [
+      "1f11a64f",
+      "Melee attack +100%",
+      1
+     ],
+     "9": [
+      "3120d4c0",
+      "Magic attack -100%",
+      1
+     ]
+    },
+    "SKILL_ID_414": {
+     "10": [
+      "613ec53c",
+      "[Weapon Only]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "c6a1765d",
+      "Body Seal",
+      1
+     ],
+     "8": [
+      "4cc6c151",
+      "Magic attack +100%",
+      1
+     ],
+     "9": [
+      "62f7b3de",
+      "Melee attack -100%",
+      1
+     ]
+    },
+    "SKILL_ID_415": {
+     "10": [
+      "02e4b0ac",
+      "[Shield Only]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "eef856b1",
+      "Iron Wall",
+      1
+     ],
+     "8": [
+      "ca331a81",
+      "Auto Shield, Undaunted Warrior",
+      1
+     ],
+     "9": [
+      "3cedd861",
+      "Physical defense +25%",
+      1
+     ]
+    },
+    "SKILL_ID_416": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "fe27eb01",
+      "Life Force Double I",
+      1
+     ],
+     "8": [
+      "181ae924",
+      "Max HP +25%",
+      1
+     ],
+     "9": [
+      "1c346c5d",
+      "[Armor Only]",
+      1
+     ]
+    },
+    "SKILL_ID_417": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "8920db97",
+      "Life Force Double II",
+      1
+     ],
+     "8": [
+      "ea632798",
+      "Max HP +50%",
+      1
+     ],
+     "9": [
+      "1c346c5d",
+      "[Armor Only]",
+      1
+     ]
+    },
+    "SKILL_ID_418": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "bd8cdc57",
+      "Life Force Boost",
+      1
+     ],
+     "8": [
+      "722780b0",
+      "Max HP +3000",
+      1
+     ],
+     "9": [
+      "1c346c5d",
+      "[Armor Only]",
+      1
+     ]
+    },
+    "SKILL_ID_419": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "daafd91a",
+      "Spirit Double I",
+      1
+     ],
+     "8": [
+      "950ee69a",
+      "Max SP +15%",
+      1
+     ],
+     "9": [
+      "1c346c5d",
+      "[Armor Only]",
+      1
+     ]
+    },
+    "SKILL_ID_420": {
+     "13": [
+      "9bded813",
+      "All Enemies",
+      1
+     ],
+     "7": [
+      "78ad275a",
+      "Archer of the Abyss",
+      1
+     ],
+     "8": [
+      "4b590aea",
+      "Deals heavy damage to all enemies.",
+      1
+     ],
+     "9": [
+      "f8585782",
+      "[All Enemies]",
+      1
+     ]
+    },
+    "SKILL_ID_421": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "3620639b",
+      "Spirit Boost",
+      1
+     ],
+     "8": [
+      "24504ba8",
+      "Max SP +2000",
+      1
+     ],
+     "9": [
+      "1c346c5d",
+      "[Armor Only]",
+      1
+     ]
+    },
+    "SKILL_ID_422": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "5fad5dde",
+      "Muscle Body",
+      1
+     ],
+     "8": [
+      "9ed0e5b9",
+      "Strength +30, vitality +30, max HP +20%",
+      1
+     ],
+     "9": [
+      "a5e6db12",
+      "[Weapon, Armor Only]",
+      1
+     ]
+    },
+    "SKILL_ID_423": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "caea0226",
+      "Mental Focus",
+      1
+     ],
+     "8": [
+      "e1a6caeb",
+      "Technique +30, dexterity +30, max SP +20%",
+      1
+     ],
+     "9": [
+      "a5e6db12",
+      "[Weapon, Armor Only]",
+      1
+     ]
+    },
+    "SKILL_ID_424": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "ac30ddad",
+      "Deep Meditation",
+      1
+     ],
+     "8": [
+      "93edbd49",
+      "Intellect +30, spirit +30, max SP +20%",
+      1
+     ],
+     "9": [
+      "a5e6db12",
+      "[Weapon, Armor Only]",
+      1
+     ]
+    },
+    "SKILL_ID_425": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "69214046",
+      "Physical Defense EX",
+      1
+     ],
+     "8": [
+      "dae2b4c3",
+      "Physical defense +150%",
+      1
+     ],
+     "9": [
+      "1c346c5d",
+      "[Armor Only]",
+      1
+     ]
+    },
+    "SKILL_ID_426": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "1dec9120",
+      "Magic Defense EX",
+      1
+     ],
+     "8": [
+      "b381daac",
+      "Magic defense +150%",
+      1
+     ],
+     "9": [
+      "1c346c5d",
+      "[Armor Only]",
+      1
+     ]
+    },
+    "SKILL_ID_427": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "7dd333e0",
+      "Big Foot",
+      1
+     ],
+     "8": [
+      "b7bdea38",
+      "Physical defense +30%, weight +50.",
+      1
+     ],
+     "9": [
+      "1c346c5d",
+      "[Armor Only]",
+      1
+     ]
+    },
+    "SKILL_ID_428": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "b2770506",
+      "State of Mind I",
+      1
+     ],
+     "8": [
+      "888ee8f2",
+      "No Confusion",
+      1
+     ],
+     "9": [
+      "1c346c5d",
+      "[Armor Only]",
+      1
+     ]
+    },
+    "SKILL_ID_429": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "c5703590",
+      "State of Mind II",
+      1
+     ],
+     "8": [
+      "4e49c1f9",
+      "No Instant Death",
+      1
+     ],
+     "9": [
+      "1c346c5d",
+      "[Armor Only]",
+      1
+     ]
+    },
+    "SKILL_ID_430": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "5c79642a",
+      "State of Mind III",
+      1
+     ],
+     "8": [
+      "b5ef8e1b",
+      "No paralysis",
+      1
+     ],
+     "9": [
+      "1c346c5d",
+      "[Armor Only]",
+      1
+     ]
+    },
+    "SKILL_ID_431": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "2b7e54bc",
+      "State of Mind IV",
+      1
+     ],
+     "8": [
+      "141a45ec",
+      "No Sleep",
+      1
+     ],
+     "9": [
+      "1c346c5d",
+      "[Armor Only]",
+      1
+     ]
+    },
+    "SKILL_ID_432": {
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "836a1986",
+      "Sleep Attack II",
+      1
+     ],
+     "8": [
+      "38a83da1",
+      "An attack that puts the target to sleep.",
+      1
+     ],
+     "9": [
+      "83dee965",
+      "[1 Enemy]",
+      1
+     ]
+    },
+    "SKILL_ID_433": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "23feb431",
+      "Multi-Vital",
+      1
+     ],
+     "8": [
+      "9e19539c",
+      "Guards against poison, paralysis, instant death",
+      1
+     ],
+     "9": [
+      "1fd1e454",
+      "[Necklace Only]",
+      1
+     ]
+    },
+    "SKILL_ID_434": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "ca1cffe9",
+      "Multi-Mental",
+      1
+     ],
+     "8": [
+      "a6945065",
+      "Guards against confusion, sleep, silence",
+      1
+     ],
+     "9": [
+      "1fd1e454",
+      "[Necklace Only]",
+      1
+     ]
+    },
+    "SKILL_ID_435": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "2568fb97",
+      "Lopsided Strength",
+      1
+     ],
+     "8": [
+      "bba1114a",
+      "Guards against instant death and going broke",
+      1
+     ],
+     "9": [
+      "1fd1e454",
+      "[Necklace Only]",
+      1
+     ]
+    },
+    "SKILL_ID_436": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "b825fb24",
+      "Guide to Healing",
+      1
+     ],
+     "8": [
+      "7942573e",
+      "Healing +30%, SP cost -15%",
+      1
+     ],
+     "9": [
+      "322c3ca4",
+      "[Ring Only]",
+      1
+     ]
+    },
+    "SKILL_ID_437": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "a269aa15",
+      "Book of Healing",
+      1
+     ],
+     "8": [
+      "e2e2792c",
+      "Healing +50%",
+      1
+     ],
+     "9": [
+      "322c3ca4",
+      "[Ring Only]",
+      1
+     ]
+    },
+    "SKILL_ID_438": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "2dc902bb",
+      "Awakened Flesh",
+      1
+     ],
+     "8": [
+      "d077cb52",
+      "Damage has a low chance to give Super Armor",
+      1
+     ],
+     "9": [
+      "322c3ca4",
+      "[Ring Only]",
+      1
+     ]
+    },
+    "SKILL_ID_439": {
+     "10": [
+      "322c3ca4",
+      "[Ring Only]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "5fdb8b15",
+      "Power of Sealing",
+      1
+     ],
+     "8": [
+      "d9152c1c",
+      "Ranged attack +100%",
+      1
+     ],
+     "9": [
+      "cc586b83",
+      "Melee attack -50%, magic attack -50%",
+      1
+     ]
+    },
+    "SKILL_ID_440": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "c9df40c8",
+      "Nio Stance",
+      1
+     ],
+     "8": [
+      "392257d6",
+      "Attack up (L), and you can't die.",
+      1
+     ],
+     "9": [
+      "6659dc60",
+      "[User] [Bartess Only]",
+      1
+     ]
+    },
+    "SKILL_ID_441": {
+     "13": [
+      "e2430d13",
+      "All Allies",
+      1
+     ],
+     "7": [
+      "b9576dae",
+      "Encouragement",
+      1
+     ],
+     "8": [
+      "8e2ff2c1",
+      "Raises all kinds of attack and defense.",
+      1
+     ],
+     "9": [
+      "ff8e79a1",
+      "[All Allies] [Bartess Only]",
+      1
+     ]
+    },
+    "SKILL_ID_442": {
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "bda7b11c",
+      "Beast King's Fist",
+      1
+     ],
+     "8": [
+      "69485126",
+      "A powerful melee attack.",
+      1
+     ],
+     "9": [
+      "cedf6e38",
+      "[Enemies] [Bartess Only]",
+      1
+     ]
+    },
+    "SKILL_ID_443": {
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "7c3ceda8",
+      "Earth Crusher",
+      1
+     ],
+     "8": [
+      "0c105ef0",
+      "Deals damage and knocks back.",
+      1
+     ],
+     "9": [
+      "cedf6e38",
+      "[Enemies] [Bartess Only]",
+      1
+     ]
+    },
+    "SKILL_ID_444": {
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "16bae7a7",
+      "One-Hit Kill",
+      1
+     ],
+     "8": [
+      "0c105ef0",
+      "Deals damage and knocks back.",
+      1
+     ],
+     "9": [
+      "e2143a23",
+      "[1 Enemy] [Bartess Only]",
+      1
+     ]
+    },
+    "SKILL_ID_445": {
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "76082619",
+      "Small Fry...",
+      1
+     ],
+     "8": [
+      "99d88591",
+      "Damage without element",
+      1
+     ],
+     "9": [
+      "4de5aa37",
+      "[1 Enemy] [Garvanni Only]",
+      1
+     ]
+    },
+    "SKILL_ID_446": {
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "40fcbcdc",
+      "Big Bang",
+      1
+     ],
+     "8": [
+      "99d88591",
+      "Damage without element",
+      1
+     ],
+     "9": [
+      "797ce7e7",
+      "[Enemies] [Garvanni Only]",
+      1
+     ]
+    },
+    "SKILL_ID_447": {
+     "13": [
+      "9bded813",
+      "All Enemies",
+      1
+     ],
+     "7": [
+      "562a6f0a",
+      "Sign of the End",
+      1
+     ],
+     "8": [
+      "46cce99e",
+      "Forces the remaining HP down to 5%.",
+      1
+     ],
+     "9": [
+      "5cc0b566",
+      "[All Enemies] [Garvanni Only]",
+      1
+     ]
+    },
+    "SKILL_ID_448": {
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "f391f935",
+      "Mark of Death II",
+      1
+     ],
+     "8": [
+      "e62abf50",
+      "Inflicts a deadly poison that can't be cured.",
+      1
+     ],
+     "9": [
+      "4de5aa37",
+      "[1 Enemy] [Garvanni Only]",
+      1
+     ]
+    },
+    "SKILL_ID_449": {
+     "13": [
+      "9bded813",
+      "All Enemies",
+      1
+     ],
+     "7": [
+      "8164758b",
+      "Creeping Shadow",
+      1
+     ],
+     "8": [
+      "155bcbb4",
+      "Very likely to paralyze.",
+      1
+     ],
+     "9": [
+      "5cc0b566",
+      "[All Enemies] [Garvanni Only]",
+      1
+     ]
+    },
+    "SKILL_ID_450": {
+     "13": [
+      "e2430d13",
+      "All Allies",
+      1
+     ],
+     "7": [
+      "07474379",
+      "Maximum Aid",
+      1
+     ],
+     "8": [
+      "79c9ed30",
+      "Restores HP and cures all status ailments.",
+      1
+     ],
+     "9": [
+      "40781be4",
+      "[All Allies] [Garvanni Only]",
+      1
+     ]
+    },
+    "SKILL_ID_451": {
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "79190299",
+      "Confusion Attack II",
+      1
+     ],
+     "8": [
+      "fcb0a7f5",
+      "An attack that confuses.",
+      1
+     ],
+     "9": [
+      "83dee965",
+      "[1 Enemy]",
+      1
+     ]
+    },
+    "SKILL_ID_452": {
+     "13": [
+      "9bded813",
+      "All Enemies",
+      1
+     ],
+     "7": [
+      "2ee2e1a6",
+      "You Weaklings...",
+      1
+     ],
+     "8": [
+      "7a76d020",
+      "Lowers all kinds of attack and defense.",
+      1
+     ],
+     "9": [
+      "5cc0b566",
+      "[All Enemies] [Garvanni Only]",
+      1
+     ]
+    },
+    "SKILL_ID_453": {
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "6d2e7d34",
+      "Charge",
+      1
+     ],
+     "8": [
+      "e22ddbfc",
+      "Damages enemies it touches while charging.",
+      1
+     ],
+     "9": [
+      "756ec212",
+      "[Enemies] [Dragons Only]",
+      1
+     ]
+    },
+    "SKILL_ID_454": {
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "a1194482",
+      "Breath (Fire)",
+      1
+     ],
+     "8": [
+      "74a4515b",
+      "Breathes out a blast.",
+      1
+     ],
+     "9": [
+      "756ec212",
+      "[Enemies] [Dragons Only]",
+      1
+     ]
+    },
+    "SKILL_ID_455": {
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "3c87cbea",
+      "Breath (Ice)",
+      1
+     ],
+     "8": [
+      "c18fc97c",
+      "Breathes out a blast that brings sleep.",
+      1
+     ],
+     "9": [
+      "756ec212",
+      "[Enemies] [Dragons Only]",
+      1
+     ]
+    },
+    "SKILL_ID_456": {
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "4f16a1b3",
+      "Breath (Storm)",
+      1
+     ],
+     "8": [
+      "6d9ae13a",
+      "Breathes out a blast that paralyzes.",
+      1
+     ],
+     "9": [
+      "756ec212",
+      "[Enemies] [Dragons Only]",
+      1
+     ]
+    },
+    "SKILL_ID_457": {
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "d6080e4a",
+      "Breath (None)",
+      1
+     ],
+     "8": [
+      "99774b85",
+      "Breathes out a blast that poisons.",
+      1
+     ],
+     "9": [
+      "756ec212",
+      "[Enemies] [Dragons Only]",
+      1
+     ]
+    },
+    "SKILL_ID_458": {
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "47faafe5",
+      "Silence Attack II",
+      1
+     ],
+     "8": [
+      "2ab494ff",
+      "An attack that silences.",
+      1
+     ],
+     "9": [
+      "83dee965",
+      "[1 Enemy]",
+      1
+     ]
+    },
+    "SKILL_ID_459": {
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "340a2546",
+      "Death Attack II",
+      1
+     ],
+     "8": [
+      "a818000b",
+      "An attack that kills instantly.",
+      1
+     ],
+     "9": [
+      "83dee965",
+      "[1 Enemy]",
+      1
+     ]
+    },
+    "SKILL_ID_460": {
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "5094f378",
+      "Roar",
+      1
+     ],
+     "8": [
+      "5fb67425",
+      "A knockback that is likely to stun.",
+      1
+     ],
+     "9": [
+      "756ec212",
+      "[Enemies] [Dragons Only]",
+      1
+     ]
+    },
+    "SKILL_ID_461": {
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "1619a562",
+      "Body Press",
+      1
+     ],
+     "8": [
+      "20cc48af",
+      "Leaps up and crashes down on enemies nearby.",
+      1
+     ],
+     "9": [
+      "756ec212",
+      "[Enemies] [Dragons Only]",
+      1
+     ]
+    },
+    "SKILL_ID_462": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "a84ee6ab",
+      "Weight Up (S)",
+      1
+     ],
+     "8": [
+      "6cb84f34",
+      "Raises max weight a little",
+      1
+     ],
+     "9": [
+      "322c3ca4",
+      "[Ring Only]",
+      1
+     ]
+    },
+    "SKILL_ID_463": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "b4354770",
+      "Weight Up (M)",
+      1
+     ],
+     "8": [
+      "593e0fb9",
+      "Raises max weight",
+      1
+     ],
+     "9": [
+      "322c3ca4",
+      "[Ring Only]",
+      1
+     ]
+    },
+    "SKILL_ID_464": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "b3559904",
+      "Weight Up (L)",
+      1
+     ],
+     "8": [
+      "bd9e72f4",
+      "Raises max weight a lot",
+      1
+     ],
+     "9": [
+      "322c3ca4",
+      "[Ring Only]",
+      1
+     ]
+    },
+    "SKILL_ID_465": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "aa65d2aa",
+      "Weight Up (XL)",
+      1
+     ],
+     "8": [
+      "bc6d3b75",
+      "Raises max weight considerably",
+      1
+     ],
+     "9": [
+      "322c3ca4",
+      "[Ring Only]",
+      1
+     ]
+    },
+    "SKILL_ID_466": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "31e95fdc",
+      "Self-Destruct",
+      1
+     ],
+     "8": [
+      "bcd57ca1",
+      "Kills the user instantly",
+      1
+     ],
+     "9": [
+      "faf89a7a",
+      "[User]",
+      1
+     ]
+    },
+    "SKILL_ID_467": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "c2030123",
+      "All-Ailment Immunity",
+      1
+     ],
+     "8": [
+      "c2030123",
+      "Immune to all status ailments",
+      1
+     ],
+     "9": [
+      "1b8e084d",
+      "[Enemy Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_468": {
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "997ec3d5",
+      "Broke Attack",
+      1
+     ],
+     "8": [
+      "997ec3d5",
+      "An attack that leaves the target broke",
+      1
+     ],
+     "9": [
+      "33d72c32",
+      "[Enemy Only]",
+      1
+     ]
+    },
+    "SKILL_ID_469": {
+     "13": [
+      "9bded813",
+      "All Enemies",
+      1
+     ],
+     "7": [
+      "d28b102f",
+      "Fire Bomb",
+      1
+     ],
+     "8": [
+      "3e308401",
+      "Blazing flames damage all enemies",
+      1
+     ],
+     "9": [
+      "33d72c32",
+      "[Enemy Only]",
+      1
+     ]
+    },
+    "SKILL_ID_470": {
+     "13": [
+      "9bded813",
+      "All Enemies",
+      1
+     ],
+     "7": [
+      "d9908075",
+      "Lightning Drop",
+      1
+     ],
+     "8": [
+      "9a14aa1d",
+      "Lightning strikes and damages all enemies",
+      1
+     ],
+     "9": [
+      "b2dcfa2a",
+      "[Enemy Only] [Absinthe]",
+      1
+     ]
+    },
+    "SKILL_ID_471": {
+     "13": [
+      "2218be73",
+      "1 Ally",
+      1
+     ],
+     "7": [
+      "6c876d78",
+      "Full Aid",
+      1
+     ],
+     "8": [
+      "341fdef9",
+      "Restores HP",
+      1
+     ],
+     "9": [
+      "33d72c32",
+      "[Enemy Only]",
+      1
+     ]
+    },
+    "SKILL_ID_472": {
+     "13": [
+      "9bded813",
+      "All Enemies",
+      1
+     ],
+     "7": [
+      "10aad3ec",
+      "Devil's Song",
+      1
+     ],
+     "8": [
+      "23538b9b",
+      "Inflicts various ailments on all enemies.",
+      1
+     ],
+     "9": [
+      "7a9bab45",
+      "[Enemy Only] [Lily Popo]",
+      1
+     ]
+    },
+    "SKILL_ID_473": {
+     "13": [
+      "9bded813",
+      "All Enemies",
+      1
+     ],
+     "7": [
+      "fb06bef8",
+      "Death March",
+      1
+     ],
+     "8": [
+      "4b2c2f84",
+      "Inflicts instant death on all enemies",
+      1
+     ],
+     "9": [
+      "33d72c32",
+      "[Enemy Only]",
+      1
+     ]
+    },
+    "SKILL_ID_474": {
+     "13": [
+      "9bded813",
+      "All Enemies",
+      1
+     ],
+     "7": [
+      "173b92d9",
+      "Rain of Death",
+      1
+     ],
+     "8": [
+      "4b2c2f84",
+      "Inflicts instant death on all enemies",
+      1
+     ],
+     "9": [
+      "9baa6dc3",
+      "[Enemy Only] [Bow Only] [Einhard]",
+      1
+     ]
+    },
+    "SKILL_ID_475": {
+     "10": [
+      "861870b3",
+      "[All Enemies] [Enemy Only]",
+      1
+     ],
+     "13": [
+      "9bded813",
+      "All Enemies",
+      1
+     ],
+     "7": [
+      "8535a6fa",
+      "High Panic",
+      1
+     ],
+     "8": [
+      "40e46057",
+      "Inflicts confusion",
+      1
+     ],
+     "9": [
+      "5681eae2",
+      "The longer the chant, the more likely it works.",
+      1
+     ]
+    },
+    "SKILL_ID_476": {
+     "10": [
+      "861870b3",
+      "[All Enemies] [Enemy Only]",
+      1
+     ],
+     "13": [
+      "9bded813",
+      "All Enemies",
+      1
+     ],
+     "7": [
+      "f3c79b96",
+      "Declaration of Defeat",
+      1
+     ],
+     "8": [
+      "13375377",
+      "For a while, both defenses down (M)",
+      1
+     ],
+     "9": [
+      "ee0308fe",
+      "is inflicted.",
+      1
+     ]
+    },
+    "SKILL_ID_477": {
+     "13": [
+      "9bded813",
+      "All Enemies",
+      1
+     ],
+     "7": [
+      "58c0ca3c",
+      "Shock Wave",
+      1
+     ],
+     "8": [
+      "3cf0b1aa",
+      "Stuns",
+      1
+     ],
+     "9": [
+      "861870b3",
+      "[All Enemies] [Enemy Only]",
+      1
+     ]
+    },
+    "SKILL_ID_478": {
+     "13": [
+      "9bded813",
+      "All Enemies",
+      1
+     ],
+     "7": [
+      "f7ba6a28",
+      "Dark Hand",
+      1
+     ],
+     "8": [
+      "8e816c50",
+      "Absorbs HP and SP of all enemies",
+      1
+     ],
+     "9": [
+      "861870b3",
+      "[All Enemies] [Enemy Only]",
+      1
+     ]
+    },
+    "SKILL_ID_479": {
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "8109ba5f",
+      "Kevin Slash",
+      1
+     ],
+     "8": [
+      "e19ac0dd",
+      "Deals heavy damage to all enemies in front",
+      1
+     ],
+     "9": [
+      "899097d0",
+      "[Enemies] [Kevin Only]",
+      1
+     ]
+    },
+    "SKILL_ID_480": {
+     "10": [
+      "443a7924",
+      "[Enemies] [Vern Only]",
+      1
+     ],
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "8bc50003",
+      "Vern-Style Whirl Fist",
+      1
+     ],
+     "8": [
+      "1a9952b5",
+      "To enemies around you, deals heavy damage and",
+      1
+     ],
+     "9": [
+      "c923bd49",
+      "Knocks back.",
+      1
+     ]
+    },
+    "SKILL_ID_481": {
+     "10": [
+      "9794acc3",
+      "[Enemies] [Enemy Only]",
+      1
+     ],
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "c0c133bf",
+      "Discharge",
+      1
+     ],
+     "8": [
+      "1a9952b5",
+      "To enemies around you, deals heavy damage and",
+      1
+     ],
+     "9": [
+      "ec7c423c",
+      "Paralyzes.",
+      1
+     ]
+    },
+    "SKILL_ID_482": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "f2430a25",
+      "Mark's Erosion",
+      1
+     ],
+     "8": [
+      "1627a1a5",
+      "Damage from the Mark of Death",
+      1
+     ],
+     "9": [
+      "faf89a7a",
+      "[User]",
+      1
+     ]
+    },
+    "SKILL_ID_483": {
+     "13": [
+      "9bded813",
+      "All Enemies",
+      1
+     ],
+     "7": [
+      "9d0229dc",
+      "Ice Dust",
+      1
+     ],
+     "8": [
+      "8decbaf9",
+      "Blades of ice damage all enemies.",
+      1
+     ],
+     "9": [
+      "33d72c32",
+      "[Enemy Only]",
+      1
+     ]
+    },
+    "SKILL_ID_484": {
+     "10": [
+      "7e132444",
+      "[Enemy Only] [Two-Handed Sword Only]",
+      1
+     ],
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "af3f6fbc",
+      "Big Spender",
+      1
+     ],
+     "8": [
+      "1a9952b5",
+      "To enemies around you, deals heavy damage and",
+      1
+     ],
+     "9": [
+      "c923bd49",
+      "Knocks back.",
+      1
+     ]
+    },
+    "SKILL_ID_485": {
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "6e2a0d58",
+      "Broke Attack II",
+      1
+     ],
+     "8": [
+      "b0e486fb",
+      "An attack that leaves the target broke.",
+      1
+     ],
+     "9": [
+      "83dee965",
+      "[1 Enemy]",
+      1
+     ]
+    },
+    "SKILL_ID_486": {
+     "10": [
+      "930a6c5c",
+      "skill",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "8": [
+      "00df6e93",
+      "Everything Below",
+      1
+     ],
+     "9": [
+      "eb1c77f4",
+      "A newly added",
+      1
+     ]
+    },
+    "SKILL_ID_487": {
+     "10": [
+      "0bc05e76",
+      "[Enemies]",
+      1
+     ],
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "e55e8d59",
+      "Mad Bee Dance",
+      1
+     ],
+     "8": [
+      "85cd9bd4",
+      "To the target and the enemies near it,",
+      1
+     ],
+     "9": [
+      "c202be07",
+      "inflicts poison or instant death.",
+      1
+     ]
+    },
+    "SKILL_ID_488": {
+     "10": [
+      "0bc05e76",
+      "[Enemies]",
+      1
+     ],
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "04045270",
+      "Wild Moth Dance",
+      1
+     ],
+     "8": [
+      "85cd9bd4",
+      "To the target and the enemies near it,",
+      1
+     ],
+     "9": [
+      "1d6db47e",
+      "inflicts paralysis or confusion.",
+      1
+     ]
+    },
+    "SKILL_ID_489": {
+     "10": [
+      "0bc05e76",
+      "[Enemies]",
+      1
+     ],
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "fe55ab48",
+      "Silent Fly Dance",
+      1
+     ],
+     "8": [
+      "85cd9bd4",
+      "To the target and the enemies near it,",
+      1
+     ],
+     "9": [
+      "c4f81aca",
+      "inflicts silence or sleep.",
+      1
+     ]
+    },
+    "SKILL_ID_490": {
+     "10": [
+      "c44b66a2",
+      "[1 Ally]",
+      1
+     ],
+     "13": [
+      "2218be73",
+      "1 Ally",
+      1
+     ],
+     "7": [
+      "148ea5e4",
+      "Steel Spider's Thread",
+      1
+     ],
+     "8": [
+      "49a7ef46",
+      "For a while, physical defense up (L) and",
+      1
+     ],
+     "9": [
+      "bab9d828",
+      "attacks don't make you flinch.",
+      1
+     ]
+    },
+    "SKILL_ID_491": {
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "417b882e",
+      "Black Tremor",
+      1
+     ],
+     "8": [
+      "ef6e8a12",
+      "Sometimes drops 1 enemy's SP to 0.",
+      1
+     ],
+     "9": [
+      "83dee965",
+      "[1 Enemy]",
+      1
+     ]
+    },
+    "SKILL_ID_492": {
+     "10": [
+      "c44b66a2",
+      "[1 Ally]",
+      1
+     ],
+     "13": [
+      "2218be73",
+      "1 Ally",
+      1
+     ],
+     "7": [
+      "2be97add",
+      "Bug Honey Course",
+      1
+     ],
+     "8": [
+      "ccdb119e",
+      "Restores HP of 1 ally",
+      1
+     ],
+     "9": [
+      "d1a7713c",
+      "and cures all status ailments, too.",
+      1
+     ]
+    },
+    "SKILL_ID_493": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "240629fd",
+      "Natural Fighter",
+      1
+     ],
+     "8": [
+      "7e3ad196",
+      "Shortens the charge time of knuckles.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_494": {
+     "10": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "751342aa",
+      "Playing Dead",
+      1
+     ],
+     "8": [
+      "664d44b3",
+      "If you are knocked out at the end of a battle,",
+      1
+     ],
+     "9": [
+      "17406b71",
+      "you come back with 1 HP.",
+      1
+     ]
+    },
+    "SKILL_ID_495": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "c62e29f0",
+      "Bug's Warning",
+      1
+     ],
+     "8": [
+      "01b54f18",
+      "Shortens the time until enemies reappear.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_496": {
+     "10": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "f4b0ed4f",
+      "Who's Behind Me",
+      1
+     ],
+     "8": [
+      "1d55eef2",
+      "When you are attacked from behind,",
+      1
+     ],
+     "9": [
+      "ffb49bdc",
+      "the back attack effect is canceled.",
+      1
+     ]
+    },
+    "SKILL_ID_497": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "d54dfe4b",
+      "Mark of the Bug King",
+      1
+     ],
+     "8": [
+      "81a9be2c",
+      "Raises the chance to inflict status ailments.",
+      1
+     ],
+     "9": [
+      "5bc894cb",
+      "[Passive] [Bug Master] Skill Master",
+      1
+     ]
+    },
+    "SKILL_ID_498": {
+     "10": [
+      "bfcdd845",
+      "[All Allies]",
+      1
+     ],
+     "13": [
+      "e2430d13",
+      "All Allies",
+      1
+     ],
+     "7": [
+      "181d0df1",
+      "Howl",
+      1
+     ],
+     "8": [
+      "739bf389",
+      "Enemies target you more, and",
+      1
+     ],
+     "9": [
+      "cfa2730c",
+      "all allies are cured of sleep, paralysis, confusion.",
+      1
+     ]
+    },
+    "SKILL_ID_499": {
+     "10": [
+      "0bc05e76",
+      "[Enemies]",
+      1
+     ],
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "c692b4c1",
+      "Howling Voice",
+      1
+     ],
+     "8": [
+      "ce473939",
+      "To enemies around you, deals damage and",
+      1
+     ],
+     "9": [
+      "6e8c17b6",
+      "and knocks them back.",
+      1
+     ]
+    },
+    "SKILL_ID_500": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "899cc19a",
+      "Chicken Heart",
+      1
+     ],
+     "8": [
+      "dad28828",
+      "Enemies target you less.",
+      1
+     ],
+     "9": [
+      "faf89a7a",
+      "[User]",
+      1
+     ]
+    },
+    "SKILL_ID_501": {
+     "10": [
+      "faf89a7a",
+      "[User]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "266b2554",
+      "Iron Jaw",
+      1
+     ],
+     "8": [
+      "1ace84a7",
+      "For a while, melee and ranged attack up (L)",
+      1
+     ],
+     "9": [
+      "02e40dda",
+      "takes effect.",
+      1
+     ]
+    },
+    "SKILL_ID_502": {
+     "13": [
+      "2218be73",
+      "1 Ally",
+      1
+     ],
+     "7": [
+      "0a05aa19",
+      "Broke Clear",
+      1
+     ],
+     "8": [
+      "25043418",
+      "Cures \"broke.\"",
+      1
+     ],
+     "9": [
+      "c44b66a2",
+      "[1 Ally]",
+      1
+     ]
+    },
+    "SKILL_ID_503": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "ffa932a3",
+      "Hyena Spirit",
+      1
+     ],
+     "8": [
+      "983e76cd",
+      "You can sometimes loot the same enemy 2 times.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_504": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "3a6edd89",
+      "Flight Instinct",
+      1
+     ],
+     "8": [
+      "9474001c",
+      "Shortens the time you need to flee from battle.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_505": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "52a1628a",
+      "Survival Instinct",
+      1
+     ],
+     "8": [
+      "809123e6",
+      "You recover more HP.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_506": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "b1070826",
+      "Wild Nose",
+      1
+     ],
+     "8": [
+      "8528c85c",
+      "Shows dropped items on the minimap.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_507": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "039453e5",
+      "Light Feet",
+      1
+     ],
+     "8": [
+      "1311f725",
+      "You move faster while crouching.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_508": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "c018832a",
+      "Mark of the Hungry Wolf",
+      1
+     ],
+     "8": [
+      "306e1307",
+      "You can always loot enemies.",
+      1
+     ],
+     "9": [
+      "59c9a99c",
+      "[Passive] [Hyena] Skill Master",
+      1
+     ]
+    },
+    "SKILL_ID_509": {
+     "10": [
+      "756fd2dd",
+      "[Enemies] [Needs: Rifle]",
+      1
+     ],
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "fc672ac3",
+      "Buckshot",
+      1
+     ],
+     "8": [
+      "85cd9bd4",
+      "To the target and the enemies near it,",
+      1
+     ],
+     "9": [
+      "4ad65ae8",
+      "Deals damage by shooting.",
+      1
+     ]
+    },
+    "SKILL_ID_510": {
+     "10": [
+      "36bfac22",
+      "[User] [Needs: Rifle]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "45d4d8c9",
+      "Super Sniping",
+      1
+     ],
+     "8": [
+      "2aa7ece9",
+      "For a while, ranged attack up (XL) and",
+      1
+     ],
+     "9": [
+      "efeb79cf",
+      "physical defense down (M) take effect.",
+      1
+     ]
+    },
+    "SKILL_ID_511": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "4a79f991",
+      "Reload Work",
+      1
+     ],
+     "8": [
+      "dde64e97",
+      "Uses HP to restore SP.",
+      1
+     ],
+     "9": [
+      "58b44abe",
+      "[User] [Uses 100 HP] [Restores 50 SP]",
+      1
+     ]
+    },
+    "SKILL_ID_512": {
+     "10": [
+      "34e2fd71",
+      "[1 Enemy] [Needs: Rifle]",
+      1
+     ],
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "8a7503d9",
+      "Sure Shot",
+      1
+     ],
+     "8": [
+      "8a1c0472",
+      "Aims at the enemy's weak point",
+      1
+     ],
+     "9": [
+      "0cb42714",
+      "and shoots for damage that ignores defense.",
+      1
+     ]
+    },
+    "SKILL_ID_513": {
+     "10": [
+      "0c3a3453",
+      "[Needs: Rifle]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "3af03222",
+      "Poison Bullet",
+      1
+     ],
+     "8": [
+      "d92486b1",
+      "Your normal gun attacks poison.",
+      1
+     ],
+     "9": [
+      "b01da87c",
+      "[Passive] [Uses SP]",
+      1
+     ]
+    },
+    "SKILL_ID_514": {
+     "10": [
+      "0c3a3453",
+      "[Needs: Rifle]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "23577721",
+      "Sleep Bullet",
+      1
+     ],
+     "8": [
+      "9a863727",
+      "Your normal gun attacks bring sleep.",
+      1
+     ],
+     "9": [
+      "b01da87c",
+      "[Passive] [Uses SP]",
+      1
+     ]
+    },
+    "SKILL_ID_515": {
+     "10": [
+      "0c3a3453",
+      "[Needs: Rifle]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "c7192297",
+      "Panic Bullet",
+      1
+     ],
+     "8": [
+      "a1a76733",
+      "Your normal gun attacks confuse.",
+      1
+     ],
+     "9": [
+      "b01da87c",
+      "[Passive] [Uses SP]",
+      1
+     ]
+    },
+    "SKILL_ID_516": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "9ccb54a7",
+      "Gun Mod I",
+      1
+     ],
+     "8": [
+      "46e8c7b6",
+      "Ranged attack 5% up.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_517": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "952ceba6",
+      "Gun Mod II",
+      1
+     ],
+     "8": [
+      "cb2dad12",
+      "Ranged attack 10% up.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_518": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "7d2c1aef",
+      "Fast Reload",
+      1
+     ],
+     "8": [
+      "9acef1da",
+      "Your normal gun attacks get faster.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_519": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "a3cfd298",
+      "Mark of the Spriggan",
+      1
+     ],
+     "8": [
+      "43d5c9c6",
+      "You can equip heavy arms.",
+      1
+     ],
+     "9": [
+      "529fe96f",
+      "[Passive] [Gunner] Skill Master",
+      1
+     ]
+    },
+    "SKILL_ID_520": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "3e4f94da",
+      "Full Marking",
+      1
+     ],
+     "8": [
+      "567605e6",
+      "Makes all enemies target you.",
+      1
+     ],
+     "9": [
+      "37d191e6",
+      "[User] [Chant: 1]",
+      1
+     ]
+    },
+    "SKILL_ID_521": {
+     "13": [
+      "2218be73",
+      "1 Ally",
+      1
+     ],
+     "7": [
+      "6c876d78",
+      "Full Aid",
+      1
+     ],
+     "8": [
+      "e91e2fbd",
+      "Restores all HP.",
+      1
+     ],
+     "9": [
+      "a4e09102",
+      "[1 Ally] [Chant: 1]",
+      1
+     ]
+    },
+    "SKILL_ID_522": {
+     "13": [
+      "2218be73",
+      "1 Ally",
+      1
+     ],
+     "7": [
+      "086fcb3a",
+      "Return",
+      1
+     ],
+     "8": [
+      "4808e6f9",
+      "Revives the knocked out.",
+      1
+     ],
+     "9": [
+      "a4e09102",
+      "[1 Ally] [Chant: 1]",
+      1
+     ]
+    },
+    "SKILL_ID_523": {
+     "10": [
+      "b97ad280",
+      "[All Enemies] [Chant: 1]",
+      1
+     ],
+     "13": [
+      "9bded813",
+      "All Enemies",
+      1
+     ],
+     "7": [
+      "c0738ae4",
+      "Thunderbolt",
+      1
+     ],
+     "8": [
+      "5c11ca64",
+      "Lightning strikes all enemies for damage and",
+      1
+     ],
+     "9": [
+      "33ca580a",
+      "sometimes paralyzes.",
+      1
+     ]
+    },
+    "SKILL_ID_524": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "b98a05f5",
+      "Masochism",
+      1
+     ],
+     "8": [
+      "9476bea4",
+      "For a while, you take all the damage for allies.",
+      1
+     ],
+     "9": [
+      "37d191e6",
+      "[User] [Chant: 1]",
+      1
+     ]
+    },
+    "SKILL_ID_525": {
+     "10": [
+      "42125081",
+      "[Passive] [HP 15% or less]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "7e5b29cb",
+      "Life Passer",
+      1
+     ],
+     "8": [
+      "5e31411e",
+      "In exchange for your own life,",
+      1
+     ],
+     "9": [
+      "55c5db5b",
+      "restores HP and cures ailments of all allies.",
+      1
+     ]
+    },
+    "SKILL_ID_526": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "3263d558",
+      "Godsplitter",
+      1
+     ],
+     "8": [
+      "aafe7dd7",
+      "Fees at all facilities are 20% off.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_527": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "176e8d45",
+      "Healing Know-How",
+      1
+     ],
+     "8": [
+      "bd47004f",
+      "Healing for 1 ally now heals all allies.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_528": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "e4220240",
+      "High Speech",
+      1
+     ],
+     "8": [
+      "3891789f",
+      "Shortens the chanting time of magic.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_529": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "39f3713e",
+      "Glow of Life",
+      1
+     ],
+     "8": [
+      "f9bf2f22",
+      "The knocked out no longer come closer to death.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_530": {
+     "10": [
+      "8dcb110f",
+      "[Passive] [Saint] Skill Master",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "f104a0f8",
+      "Mark of the Angel",
+      1
+     ],
+     "8": [
+      "697385cb",
+      "Near death, physical defense up (L) and",
+      1
+     ],
+     "9": [
+      "060500ab",
+      "magic defense up (L) take effect.",
+      1
+     ]
+    },
+    "SKILL_ID_531": {
+     "10": [
+      "28a06fee",
+      "[Allies] [Enemies]",
+      1
+     ],
+     "13": [
+      "d4c4ee59",
+      "Multiple",
+      1
+     ],
+     "7": [
+      "a841ddf3",
+      "Taken Along",
+      1
+     ],
+     "8": [
+      "5e31411e",
+      "In exchange for your own life,",
+      1
+     ],
+     "9": [
+      "e8bc4b74",
+      "Massive damage to everyone around you.",
+      1
+     ]
+    },
+    "SKILL_ID_532": {
+     "10": [
+      "37d191e6",
+      "[User] [Chant: 1]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "2bab0d06",
+      "Hell Aid",
+      1
+     ],
+     "8": [
+      "eec4b1bc",
+      "Absorbs the HP of 1 ally",
+      1
+     ],
+     "9": [
+      "0b59c4bd",
+      "to restore your own HP.",
+      1
+     ]
+    },
+    "SKILL_ID_533": {
+     "10": [
+      "37d191e6",
+      "[User] [Chant: 1]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "1fca3ebe",
+      "Hell Aidos",
+      1
+     ],
+     "8": [
+      "a477e12e",
+      "Absorbs the HP of all allies",
+      1
+     ],
+     "9": [
+      "0b59c4bd",
+      "to restore your own HP.",
+      1
+     ]
+    },
+    "SKILL_ID_534": {
+     "10": [
+      "1225f79f",
+      "[User] [Allies] [Enemies]",
+      1
+     ],
+     "13": [
+      "d4c4ee59",
+      "Multiple",
+      1
+     ],
+     "7": [
+      "17b5c69d",
+      "Spreading Madness",
+      1
+     ],
+     "8": [
+      "77713bb2",
+      "To yourself and allies and enemies around you,",
+      1
+     ],
+     "9": [
+      "973c2fa3",
+      "gives melee and ranged attack up (M).",
+      1
+     ]
+    },
+    "SKILL_ID_535": {
+     "13": [
+      "2218be73",
+      "1 Ally",
+      1
+     ],
+     "7": [
+      "f7f4c013",
+      "Scapegoat",
+      1
+     ],
+     "8": [
+      "da576940",
+      "Makes all enemies target 1 ally.",
+      1
+     ],
+     "9": [
+      "c44b66a2",
+      "[1 Ally]",
+      1
+     ]
+    },
+    "SKILL_ID_536": {
+     "10": [
+      "28a06fee",
+      "[Allies] [Enemies]",
+      1
+     ],
+     "13": [
+      "d4c4ee59",
+      "Multiple",
+      1
+     ],
+     "8": [
+      "05cfff7d",
+      "To allies and enemies around you,",
+      1
+     ],
+     "9": [
+      "ed735ecc",
+      "Inflicts poison.",
+      1
+     ]
+    },
+    "SKILL_ID_537": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "e7e4c89f",
+      "Sadism",
+      1
+     ],
+     "8": [
+      "439fe673",
+      "When an ally dies, your HP is restored.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_538": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "b298626c",
+      "False Affection",
+      1
+     ],
+     "8": [
+      "33343d84",
+      "Controls hearts for a bonus to winning them.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_539": {
+     "10": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "250bbc3c",
+      "Dark Contract",
+      1
+     ],
+     "8": [
+      "afb7a9f1",
+      "Your melee and ranged attacks deal",
+      1
+     ],
+     "9": [
+      "55f394b8",
+      "either 0 damage or a critical hit.",
+      1
+     ]
+    },
+    "SKILL_ID_540": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "b31c9bf3",
+      "Death Smile",
+      1
+     ],
+     "8": [
+      "f1ad8fca",
+      "Sometimes bounces back the effects you take.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_541": {
+     "10": [
+      "9ed9f14a",
+      "[Passive] [Dark Lord] Skill Master",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "43ca3785",
+      "Mark of the Devil",
+      1
+     ],
+     "8": [
+      "72530d3e",
+      "Near death, melee and ranged attack up (L) and",
+      1
+     ],
+     "9": [
+      "6d598bf8",
+      "magic attack up (L) take effect.",
+      1
+     ]
+    },
+    "SKILL_ID_542": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "bbce7f33",
+      "Melee +10%",
+      1
+     ],
+     "8": [
+      "39ea9511",
+      "Melee attack 10% up.",
+      1
+     ]
+    },
+    "SKILL_ID_543": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "b7a3813c",
+      "Ranged +10%",
+      1
+     ],
+     "8": [
+      "52e63ade",
+      "Ranged attack 10% up.",
+      1
+     ]
+    },
+    "SKILL_ID_544": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "cdf0020e",
+      "Defense +10%",
+      1
+     ],
+     "8": [
+      "5420dba1",
+      "Physical defense 10% up.",
+      1
+     ]
+    },
+    "SKILL_ID_545": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "7edbc8a9",
+      "Magic Defense +10%",
+      1
+     ],
+     "8": [
+      "e5150740",
+      "Magic defense 10% up.",
+      1
+     ]
+    },
+    "SKILL_ID_546": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "8": [
+      "b4a68d7d",
+      "Max HP 10% up.",
+      1
+     ]
+    },
+    "SKILL_ID_547": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "8": [
+      "f5578ff7",
+      "Max SP 10% up.",
+      1
+     ]
+    },
+    "SKILL_ID_548": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "8": [
+      "6da9d6c2",
+      "Max HP 25% up.",
+      1
+     ]
+    },
+    "SKILL_ID_549": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "8": [
+      "2c58d448",
+      "Max SP 25% up.",
+      1
+     ]
+    },
+    "SKILL_ID_550": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "bd0eb65d",
+      "Physical Up",
+      1
+     ],
+     "8": [
+      "16e09f30",
+      "Raises physical stats",
+      1
+     ]
+    },
+    "SKILL_ID_551": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "8": [
+      "da9cfbd3",
+      "HP and SP Up",
+      1
+     ]
+    },
+    "SKILL_ID_552": {
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "5667bd14",
+      "Sit-Down",
+      1
+     ],
+     "8": [
+      "259257e7",
+      "Damage",
+      1
+     ],
+     "9": [
+      "310869d7",
+      "[Enemies] [Golems Only]",
+      1
+     ]
+    },
+    "SKILL_ID_553": {
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "2dbcc599",
+      "Two-Handed Smash",
+      1
+     ],
+     "8": [
+      "5a0a2a70",
+      "Critical move",
+      1
+     ],
+     "9": [
+      "310869d7",
+      "[Enemies] [Golems Only]",
+      1
+     ]
+    },
+    "SKILL_ID_554": {
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "fd330a4e",
+      "Spirit Blast",
+      1
+     ],
+     "8": [
+      "2eacb4b0",
+      "Damage and lowers the target's defense",
+      1
+     ],
+     "9": [
+      "310869d7",
+      "[Enemies] [Golems Only]",
+      1
+     ]
+    },
+    "SKILL_ID_555": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "27af2f8a",
+      "Taunt",
+      1
+     ],
+     "8": [
+      "f6f7f5d9",
+      "Raises your own attack",
+      1
+     ],
+     "9": [
+      "998edb8f",
+      "[User] [Golems Only]",
+      1
+     ]
+    },
+    "SKILL_ID_556": {
+     "13": [
+      "90144fed",
+      "All",
+      1
+     ],
+     "7": [
+      "c4afb684",
+      "Sit-Down G",
+      1
+     ],
+     "8": [
+      "259257e7",
+      "Damage",
+      1
+     ],
+     "9": [
+      "310869d7",
+      "[Enemies] [Golems Only]",
+      1
+     ]
+    },
+    "SKILL_ID_557": {
+     "13": [
+      "90144fed",
+      "All",
+      1
+     ],
+     "7": [
+      "dba5c68e",
+      "Two-Handed Smash G",
+      1
+     ],
+     "8": [
+      "5a0a2a70",
+      "Critical move",
+      1
+     ],
+     "9": [
+      "310869d7",
+      "[Enemies] [Golems Only]",
+      1
+     ]
+    },
+    "SKILL_ID_558": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "1f487485",
+      "One-Handed Critical",
+      1
+     ],
+     "8": [
+      "f59f6a5c",
+      "One-Handed Sword",
+      1
+     ],
+     "9": [
+      "0bc05e76",
+      "[Enemies]",
+      1
+     ]
+    },
+    "SKILL_ID_559": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "25dc75ee",
+      "Two-Handed Critical",
+      1
+     ],
+     "8": [
+      "291809dc",
+      "Two-Handed Sword",
+      1
+     ],
+     "9": [
+      "0bc05e76",
+      "[Enemies]",
+      1
+     ]
+    },
+    "SKILL_ID_560": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "57c27b68",
+      "Katana Critical",
+      1
+     ],
+     "8": [
+      "4e8a5a3a",
+      "Katana",
+      1
+     ],
+     "9": [
+      "0bc05e76",
+      "[Enemies]",
+      1
+     ]
+    },
+    "SKILL_ID_561": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "15e57ff6",
+      "Fist Critical",
+      1
+     ],
+     "8": [
+      "88fb4ec5",
+      "Knuckle",
+      1
+     ],
+     "9": [
+      "0bc05e76",
+      "[Enemies]",
+      1
+     ]
+    },
+    "SKILL_ID_562": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "7d94499e",
+      "Spear Critical",
+      1
+     ],
+     "8": [
+      "2061a0b3",
+      "Spear",
+      1
+     ],
+     "9": [
+      "0bc05e76",
+      "[Enemies]",
+      1
+     ]
+    },
+    "SKILL_ID_563": {
+     "10": [
+      "465b79f7",
+      "[Devil King Only]",
+      1
+     ],
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "77713643",
+      "Taken Along +",
+      1
+     ],
+     "8": [
+      "2297f6cc",
+      "Without dying yourself,",
+      1
+     ],
+     "9": [
+      "17b4c890",
+      "deals massive damage to enemies around you.",
+      1
+     ]
+    },
+    "SKILL_ID_564": {
+     "10": [
+      "465b79f7",
+      "[Devil King Only]",
+      1
+     ],
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "6ab3fdc9",
+      "Miasma +",
+      1
+     ],
+     "8": [
+      "64338670",
+      "To the enemies around you,",
+      1
+     ],
+     "9": [
+      "ed735ecc",
+      "Inflicts poison.",
+      1
+     ]
+    },
+    "SKILL_ID_565": {
+     "10": [
+      "465b79f7",
+      "[Devil King Only]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "000ad2e0",
+      "Hell Aidos +",
+      1
+     ],
+     "8": [
+      "e3482539",
+      "Absorbs the HP of all enemies",
+      1
+     ],
+     "9": [
+      "0b59c4bd",
+      "to restore your own HP.",
+      1
+     ]
+    },
+    "SKILL_ID_566": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "79fb424f",
+      "Dual-Wield Critical",
+      1
+     ],
+     "8": [
+      "5a0a2a70",
+      "Critical move",
+      1
+     ],
+     "9": [
+      "cac7d320",
+      "[Nether King Only]",
+      1
+     ]
+    },
+    "SKILL_ID_567": {
+     "10": [
+      "348d6af8",
+      "[Wanted 0 Only]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "9ff29ffb",
+      "Super Break",
+      1
+     ],
+     "8": [
+      "7757293d",
+      "Taking a break on any battlefield",
+      1
+     ],
+     "9": [
+      "a2369d96",
+      "restores everything and makes you stronger",
+      1
+     ]
+    },
+    "SKILL_ID_568": {
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "a56b9617",
+      "Bad Move",
+      1
+     ],
+     "8": [
+      "572fd9da",
+      "Absorbs the target's HP.",
+      1
+     ],
+     "9": [
+      "83dee965",
+      "[1 Enemy]",
+      1
+     ]
+    },
+    "SKILL_ID_569": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "6b411a3c",
+      "Pole Critical",
+      1
+     ],
+     "8": [
+      "6df818b1",
+      "Tutorial_For Paul only",
+      1
+     ],
+     "9": [
+      "0bc05e76",
+      "[Enemies]",
+      1
+     ]
+    },
+    "SKILL_ID_570": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "21149d12",
+      "One-Handed Critical +",
+      1
+     ],
+     "8": [
+      "f59f6a5c",
+      "One-Handed Sword",
+      1
+     ],
+     "9": [
+      "0bc05e76",
+      "[Enemies]",
+      1
+     ]
+    },
+    "SKILL_ID_571": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "8befdff5",
+      "Two-Handed Critical +",
+      1
+     ],
+     "8": [
+      "291809dc",
+      "Two-Handed Sword",
+      1
+     ],
+     "9": [
+      "0bc05e76",
+      "[Enemies]",
+      1
+     ]
+    },
+    "SKILL_ID_572": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "0adba858",
+      "Katana Critical +",
+      1
+     ],
+     "8": [
+      "4e8a5a3a",
+      "Katana",
+      1
+     ],
+     "9": [
+      "0bc05e76",
+      "[Enemies]",
+      1
+     ]
+    },
+    "SKILL_ID_573": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "3c304d8f",
+      "Fist Critical +",
+      1
+     ],
+     "8": [
+      "88fb4ec5",
+      "Knuckle",
+      1
+     ],
+     "9": [
+      "0bc05e76",
+      "[Enemies]",
+      1
+     ]
+    },
+    "SKILL_ID_574": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "d4ea07a0",
+      "Spear Critical +",
+      1
+     ],
+     "8": [
+      "2061a0b3",
+      "Spear",
+      1
+     ],
+     "9": [
+      "0bc05e76",
+      "[Enemies]",
+      1
+     ]
+    },
+    "SKILL_ID_575": {
+     "13": [
+      "e2430d13",
+      "All Allies",
+      1
+     ],
+     "7": [
+      "7d10b26f",
+      "Fire",
+      1
+     ],
+     "8": [
+      "0a43c45a",
+      "Deals damage to allies",
+      1
+     ],
+     "9": [
+      "51314a82",
+      "[Golem Hunter]",
+      1
+     ]
+    },
+    "SKILL_ID_576": {
+     "13": [
+      "90144fed",
+      "All",
+      1
+     ],
+     "7": [
+      "edcccb2a",
+      "Wind",
+      1
+     ],
+     "8": [
+      "368fa3a3",
+      "Deals damage to everyone",
+      1
+     ],
+     "9": [
+      "51314a82",
+      "[Golem Hunter]",
+      1
+     ]
+    },
+    "SKILL_ID_577": {
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "6206b0db",
+      "Spirit Blast G",
+      1
+     ],
+     "8": [
+      "2eacb4b0",
+      "Damage and lowers the target's defense",
+      1
+     ],
+     "9": [
+      "310869d7",
+      "[Enemies] [Golems Only]",
+      1
+     ]
+    },
+    "SKILL_ID_578": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "ec3744a3",
+      "Attack!",
+      1
+     ],
+     "8": [
+      "b6472ccd",
+      "Raises your own will to attack",
+      1
+     ],
+     "9": [
+      "67f0c78c",
+      "and focuses your attacks on 1 enemy.",
+      1
+     ]
+    },
+    "SKILL_ID_579": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "a56f00f6",
+      "Defend!",
+      1
+     ],
+     "8": [
+      "1b381897",
+      "Raises your own will to defend",
+      1
+     ],
+     "9": [
+      "7c921ab4",
+      "and keeps formation, with support first.",
+      1
+     ]
+    },
+    "SKILL_ID_580": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "dc18923b",
+      "Crush the leader!",
+      1
+     ],
+     "8": [
+      "63351dd4",
+      "Targets the leader of the enemy party",
+      1
+     ],
+     "9": [
+      "23da514f",
+      "to keep them from using Boost.",
+      1
+     ]
+    },
+    "SKILL_ID_581": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "a2171e1d",
+      "Finish them off!",
+      1
+     ],
+     "8": [
+      "a22e0d30",
+      "Targets enemies with little HP",
+      1
+     ],
+     "9": [
+      "e2f13e3b",
+      "to thin out the enemy party for sure.",
+      1
+     ]
+    },
+    "SKILL_ID_582": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "bb52c431",
+      "Don't use skills!",
+      1
+     ],
+     "8": [
+      "52f6c898",
+      "Raises your own will to save SP",
+      1
+     ],
+     "9": [
+      "ea6f2272",
+      "and has you attack with weapons, not skills.",
+      1
+     ]
+    },
+    "SKILL_ID_583": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "fbfbc864",
+      "Heal, quickly!",
+      1
+     ],
+     "8": [
+      "a752e1e3",
+      "Raises your own will to survive",
+      1
+     ],
+     "9": [
+      "b7e20ee0",
+      "and puts healing HP and ailments first.",
+      1
+     ]
+    },
+    "SKILL_ID_584": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "b9fa1a90",
+      "Crush Attackers",
+      1
+     ],
+     "8": [
+      "0ad06792",
+      "Targets enemies built for attack",
+      1
+     ],
+     "9": [
+      "2e00cae7",
+      "and strikes the enemy party's attackers first.",
+      1
+     ]
+    },
+    "SKILL_ID_585": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "a0de3caa",
+      "Crush Healers",
+      1
+     ],
+     "8": [
+      "a34d733e",
+      "Targets enemies built for healing",
+      1
+     ],
+     "9": [
+      "16a30201",
+      "and strikes the enemy party's healers first.",
+      1
+     ]
+    },
+    "SKILL_ID_586": {
+     "11": [
+      "def97f1f",
+      "[Defense Up]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "adf571f2",
+      "Mark of Decay",
+      1
+     ],
+     "8": [
+      "08ebf24b",
+      "Defense +20",
+      1
+     ]
+    },
+    "SKILL_ID_587": {
+     "11": [
+      "ae7044e1",
+      "[Defense Up] [Magic Def. Up]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "de87a88b",
+      "Light of Spirits",
+      1
+     ],
+     "8": [
+      "08c8fef4",
+      "Physical defense, magic defense +25",
+      1
+     ]
+    },
+    "SKILL_ID_588": {
+     "11": [
+      "aaa9820f",
+      "[HP Up] [SP Up]",
+      1
+     ],
+     "12": [
+      "a7171df8",
+      "[Magic Def. Up]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "815e47f5",
+      "Light of the Goddess",
+      1
+     ],
+     "8": [
+      "6c21df04",
+      "Max HP, SP +50, magic defense +25",
+      1
+     ]
+    },
+    "SKILL_ID_589": {
+     "11": [
+      "ea07bd29",
+      "[SP Up] [Magic Def. Up]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "94d11ac6",
+      "Power of the Abyss",
+      1
+     ],
+     "8": [
+      "6dbca800",
+      "Max SP +50, magic defense +30",
+      1
+     ]
+    },
+    "SKILL_ID_590": {
+     "11": [
+      "0d3e2832",
+      "[Magic Def. Up] [HP Up]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "1d323544",
+      "Magic Barrier",
+      1
+     ],
+     "8": [
+      "8995f552",
+      "Magic defense +30, max HP +30",
+      1
+     ]
+    },
+    "SKILL_ID_591": {
+     "11": [
+      "a7171df8",
+      "[Magic Def. Up]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "2c80149d",
+      "Light of Heat Haze",
+      1
+     ],
+     "8": [
+      "913da1d0",
+      "Magic defense +50",
+      1
+     ]
+    },
+    "SKILL_ID_592": {
+     "11": [
+      "6e9c9b55",
+      "[SP Up] [Magic Up]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "58528643",
+      "Mark of Magic",
+      1
+     ],
+     "8": [
+      "fe962eeb",
+      "Max SP +300, magic attack +100,",
+      1
+     ]
+    },
+    "SKILL_ID_593": {
+     "11": [
+      "6e9c9b55",
+      "[SP Up] [Magic Up]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "134f906c",
+      "Black Dragon's Power",
+      1
+     ],
+     "8": [
+      "13d9f6a6",
+      "Max SP +100, magic attack +150,",
+      1
+     ]
+    },
+    "SKILL_ID_594": {
+     "11": [
+      "c46b875f",
+      "[Melee Up] [VIT Up]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "f24a9454",
+      "Earth Dragon's Power",
+      1
+     ],
+     "8": [
+      "8cedd7cd",
+      "Melee attack +30, vitality +50",
+      1
+     ]
+    },
+    "SKILL_ID_595": {
+     "11": [
+      "238c3b84",
+      "[Magic Up]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "1d5e6ddf",
+      "Blessing of Stars",
+      1
+     ],
+     "8": [
+      "f3f01abb",
+      "Magic attack +100",
+      1
+     ]
+    },
+    "SKILL_ID_596": {
+     "11": [
+      "00004d51",
+      "[VIT Up]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "e5ecfe83",
+      "Blessing of the Sun",
+      1
+     ],
+     "8": [
+      "d802911b",
+      "Vitality +10",
+      1
+     ]
+    },
+    "SKILL_ID_597": {
+     "11": [
+      "0336788d",
+      "[Ranged Up]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "2f207877",
+      "Blessing of Wind",
+      1
+     ],
+     "8": [
+      "c6319fa9",
+      "Ranged attack +50",
+      1
+     ]
+    },
+    "SKILL_ID_598": {
+     "11": [
+      "ff0ac911",
+      "[No Poison]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "a36f106d",
+      "Mark of Poison Moth",
+      1
+     ],
+     "8": [
+      "c2175450",
+      "No Poison",
+      1
+     ]
+    },
+    "SKILL_ID_599": {
+     "11": [
+      "f36d5cf7",
+      "[No Paralysis]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "b80dda82",
+      "Mark of Thunderbird",
+      1
+     ],
+     "8": [
+      "b5ef8e1b",
+      "No paralysis",
+      1
+     ]
+    },
+    "SKILL_ID_600": {
+     "11": [
+      "2b42c003",
+      "[No Sleep]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "422c247b",
+      "Mark of the Ewe",
+      1
+     ],
+     "8": [
+      "141a45ec",
+      "No Sleep",
+      1
+     ]
+    },
+    "SKILL_ID_601": {
+     "11": [
+      "d131db1c",
+      "[No Confusion]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "ac946af2",
+      "Mark of Betrayal",
+      1
+     ],
+     "8": [
+      "888ee8f2",
+      "No Confusion",
+      1
+     ]
+    },
+    "SKILL_ID_602": {
+     "11": [
+      "c602d4dd",
+      "[Never Broke]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "e4a48a04",
+      "Mark of Gold Coins",
+      1
+     ],
+     "8": [
+      "4b37cfbb",
+      "Never Broke",
+      1
+     ]
+    },
+    "SKILL_ID_603": {
+     "11": [
+      "9c22fcc3",
+      "[No Instant Death]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "168c969a",
+      "Mark of Black Death",
+      1
+     ],
+     "8": [
+      "4e49c1f9",
+      "No Instant Death",
+      1
+     ]
+    },
+    "SKILL_ID_604": {
+     "11": [
+      "52176722",
+      "[Attack Up] [Magic Up]",
+      1
+     ],
+     "12": [
+      "ae7044e1",
+      "[Defense Up] [Magic Def. Up]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "e0feb0a8",
+      "Mark of Gold",
+      1
+     ],
+     "8": [
+      "befb89d0",
+      "Physical and magic attack and defense +200",
+      1
+     ]
+    },
+    "SKILL_ID_605": {
+     "11": [
+      "5b12c24c",
+      "[Stats Unleashed]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "cc4bfbcc",
+      "Ultimate Mark",
+      1
+     ],
+     "8": [
+      "4ee568a7",
+      "All basic stats +99",
+      1
+     ]
+    },
+    "SKILL_ID_606": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "3478e7d7",
+      "Flabby Body",
+      1
+     ],
+     "8": [
+      "657c63c0",
+      "Max HP +100, HP recovery 100% up.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_607": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "85e46264",
+      "Macho Body",
+      1
+     ],
+     "8": [
+      "8d0b2f09",
+      "Max HP +500.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_608": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "a9e7db1f",
+      "Stamina Body",
+      1
+     ],
+     "8": [
+      "99251116",
+      "Max SP +500.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_609": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "7406c562",
+      "Multi-Body",
+      1
+     ],
+     "8": [
+      "850c48ff",
+      "Max HP +500, max SP +500.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_610": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "7f2165d0",
+      "Miracle Body",
+      1
+     ],
+     "8": [
+      "90ef84cb",
+      "Get 2 times the consumables from chests.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_611": {
+     "10": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "cf91031d",
+      "Viking Body",
+      1
+     ],
+     "8": [
+      "0a41cf81",
+      "Melee and ranged attack 50% up,",
+      1
+     ],
+     "9": [
+      "51b41844",
+      "magic defense 50% down.",
+      1
+     ]
+    },
+    "SKILL_ID_612": {
+     "10": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "4cba1174",
+      "Spy Body",
+      1
+     ],
+     "8": [
+      "07a337f8",
+      "Halves physical damage from the side and back.",
+      1
+     ],
+     "9": [
+      "a9776d55",
+      "Enemies also notice you less.",
+      1
+     ]
+    },
+    "SKILL_ID_613": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "a793eb52",
+      "Magical Body",
+      1
+     ],
+     "8": [
+      "9b94dea5",
+      "Magic defense 50% up.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_614": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "5c73f428",
+      "Steel Body",
+      1
+     ],
+     "8": [
+      "78736590",
+      "Makes it easier to find chests enemies hide.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_615": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "96088dac",
+      "Dragon Body",
+      1
+     ],
+     "8": [
+      "80ecf063",
+      "Reduces damage from magic attacks to 1.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_616": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "e2af31c1",
+      "Ultra Masochist",
+      1
+     ],
+     "8": [
+      "39610a52",
+      "The damage you take is very likely to be 1.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_617": {
+     "10": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "9c4073da",
+      "Bursting Body",
+      1
+     ],
+     "8": [
+      "a362e1e4",
+      "Sometimes returns 2 times the damage you take",
+      1
+     ],
+     "9": [
+      "d4197f6a",
+      "to the one who attacked you.",
+      1
+     ]
+    },
+    "SKILL_ID_618": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "6586a6e0",
+      "Egregori",
+      1
+     ],
+     "8": [
+      "e10c6512",
+      "Skill for the Egregori Dress",
+      1
+     ],
+     "9": [
+      "f4bcd769",
+      "Causes slip when you take damage",
+      1
+     ]
+    },
+    "SKILL_ID_619": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "7791c045",
+      "Gaia",
+      1
+     ],
+     "8": [
+      "594dc8cf",
+      "Skill for the Gaia series",
+      1
+     ],
+     "9": [
+      "2459062e",
+      "Longer survival time near death",
+      1
+     ]
+    },
+    "SKILL_ID_620": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "5917564e",
+      "Glory Defense",
+      1
+     ],
+     "8": [
+      "794fc223",
+      "Skill for the Glory series",
+      1
+     ],
+     "9": [
+      "f14b2a0e",
+      "Physical defense boost",
+      1
+     ]
+    },
+    "SKILL_ID_621": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "551d9e86",
+      "Glory Magic Defense",
+      1
+     ],
+     "8": [
+      "794fc223",
+      "Skill for the Glory series",
+      1
+     ],
+     "9": [
+      "b3320ccd",
+      "Magic defense boost",
+      1
+     ]
+    },
+    "SKILL_ID_622": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "0d496898",
+      "Defense +50%",
+      1
+     ],
+     "8": [
+      "73ae9c27",
+      "Physical defense 50% up",
+      1
+     ],
+     "9": [
+      "cf769d35",
+      "For the Dragon series",
+      1
+     ]
+    },
+    "SKILL_ID_623": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "4b857c01",
+      "Defense +35%",
+      1
+     ],
+     "8": [
+      "3d1046d0",
+      "Physical defense 35% up",
+      1
+     ],
+     "9": [
+      "cf769d35",
+      "For the Dragon series",
+      1
+     ]
+    },
+    "SKILL_ID_624": {
+     "10": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "4b279830",
+      "Insight of Real Duels",
+      1
+     ],
+     "8": [
+      "f573055e",
+      "Turns all your abilities into one deadly blow.",
+      1
+     ],
+     "9": [
+      "0d8f4a98",
+      "You also avoid all status ailments.",
+      1
+     ]
+    },
+    "SKILL_ID_625": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "cedea0e1",
+      "Attack Down",
+      1
+     ],
+     "8": [
+      "d546e19f",
+      "Skill for weapons",
+      1
+     ]
+    },
+    "SKILL_ID_626": {
+     "11": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "1b0fb466",
+      "Max HP +100%",
+      1
+     ],
+     "8": [
+      "244d12bb",
+      "Max HP 100% up.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_627": {
+     "11": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "a2ba1440",
+      "Max SP +100%",
+      1
+     ],
+     "8": [
+      "30632ca4",
+      "Max SP 100% up.",
+      1
+     ],
+     "9": [
+      "2d995d79",
+      "[Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_628": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "cf4b6567",
+      "Platinum Star",
+      1
+     ],
+     "8": [
+      "e9f439f6",
+      "Critical move of the Platinum Slime",
+      1
+     ]
+    },
+    "SKILL_ID_629": {
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "5c9a654d",
+      "Flash",
+      1
+     ],
+     "8": [
+      "756ec212",
+      "[Enemies] [Dragons Only]",
+      1
+     ]
+    },
+    "SKILL_ID_630": {
+     "13": [
+      "df0e79a7",
+      "Enemies",
+      1
+     ],
+     "7": [
+      "159f37d3",
+      "Fire Burst",
+      1
+     ],
+     "8": [
+      "756ec212",
+      "[Enemies] [Dragons Only]",
+      1
+     ]
+    },
+    "SKILL_ID_631": {
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "c0738ae4",
+      "Thunderbolt",
+      1
+     ],
+     "8": [
+      "7fcc5866",
+      "Lightning strikes and damages enemies",
+      1
+     ],
+     "9": [
+      "1b8e084d",
+      "[Enemy Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_632": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "830dbad9",
+      "Ailment Resistance",
+      1
+     ],
+     "8": [
+      "c2030123",
+      "Immune to all status ailments",
+      1
+     ],
+     "9": [
+      "1b8e084d",
+      "[Enemy Passive]",
+      1
+     ]
+    },
+    "SKILL_ID_633": {
+     "13": [
+      "5b856b73",
+      "1 Enemy",
+      1
+     ],
+     "7": [
+      "192b2b85",
+      "Evil Crossroads",
+      1
+     ],
+     "8": [
+      "5e837e74",
+      "Fast swordplay damages enemies nearby.",
+      1
+     ],
+     "9": [
+      "ec088a18",
+      "For Devil Carlos only",
+      1
+     ]
+    },
+    "SKILL_ID_634": {
+     "13": [
+      "9bded813",
+      "All Enemies",
+      1
+     ],
+     "7": [
+      "9a61150d",
+      "Hellfire",
+      1
+     ],
+     "8": [
+      "d7cd1119",
+      "Hellfire damages all enemies.",
+      1
+     ],
+     "9": [
+      "ec088a18",
+      "For Devil Carlos only",
+      1
+     ]
+    },
+    "SKILL_ID_635": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "f86c8cf0",
+      "Future Sight",
+      1
+     ],
+     "8": [
+      "26023be9",
+      "Auto Guard, Auto HP",
+      1
+     ]
+    },
+    "SKILL_ID_636": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "6033f0cd",
+      "Light of Blue Skies",
+      1
+     ],
+     "8": [
+      "84765a9c",
+      "Max HP +500, SP +250",
+      1
+     ]
+    },
+    "SKILL_ID_637": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "fd8c8ff3",
+      "Light of the Pit",
+      1
+     ],
+     "8": [
+      "b0b03c09",
+      "Melee, ranged attack, physical defense +25%",
+      1
+     ]
+    },
+    "SKILL_ID_638": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "a651f21a",
+      "Attack 30% Up",
+      1
+     ],
+     "8": [
+      "3cf668fd",
+      "Attack 30% up",
+      1
+     ]
+    },
+    "SKILL_ID_639": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "a47e1836",
+      "Magic Attack 30% Up",
+      1
+     ],
+     "8": [
+      "b9c5023e",
+      "Magic attack 30% up",
+      1
+     ]
+    },
+    "SKILL_ID_640": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "ae2141a8",
+      "Defense 30% Up",
+      1
+     ],
+     "8": [
+      "82eaaa1a",
+      "Defense 30% up",
+      1
+     ]
+    },
+    "SKILL_ID_641": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "ac0eab84",
+      "Magic Defense 30% Up",
+      1
+     ],
+     "8": [
+      "07d9c0d9",
+      "Magic defense 30% up",
+      1
+     ]
+    },
+    "SKILL_ID_642": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "573cc37a",
+      "Max HP 30% Up",
+      1
+     ],
+     "8": [
+      "ee7082a9",
+      "Max HP 30% up",
+      1
+     ]
+    },
+    "SKILL_ID_643": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "79a91fd6",
+      "Max SP 30% Up",
+      1
+     ],
+     "8": [
+      "57c5228f",
+      "Max SP 30% up",
+      1
+     ]
+    },
+    "SKILL_ID_644": {
+     "13": [
+      "9bded813",
+      "All Enemies",
+      1
+     ],
+     "7": [
+      "58554ca9",
+      "Pride",
+      1
+     ],
+     "8": [
+      "3d6cb8a5",
+      "Attack very likely to kill instantly",
+      1
+     ],
+     "9": [
+      "cac7d320",
+      "[Nether King Only]",
+      1
+     ]
+    },
+    "SKILL_ID_645": {
+     "13": [
+      "9bded813",
+      "All Enemies",
+      1
+     ],
+     "7": [
+      "e8f99a43",
+      "Envy",
+      1
+     ],
+     "8": [
+      "3ef1e0f1",
+      "Cancels all of the enemies' boosts",
+      1
+     ],
+     "9": [
+      "cac7d320",
+      "[Nether King Only]",
+      1
+     ]
+    },
+    "SKILL_ID_646": {
+     "13": [
+      "9bded813",
+      "All Enemies",
+      1
+     ],
+     "7": [
+      "059d546d",
+      "Wrath",
+      1
+     ],
+     "8": [
+      "5fdc40f6",
+      "Huge explosion",
+      1
+     ],
+     "9": [
+      "cac7d320",
+      "[Nether King Only]",
+      1
+     ]
+    },
+    "SKILL_ID_647": {
+     "13": [
+      "9bded813",
+      "All Enemies",
+      1
+     ],
+     "7": [
+      "fbf224bd",
+      "Sloth",
+      1
+     ],
+     "8": [
+      "ab2d088f",
+      "Lowers enemies' stats massively",
+      1
+     ],
+     "9": [
+      "cac7d320",
+      "[Nether King Only]",
+      1
+     ]
+    },
+    "SKILL_ID_648": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ],
+     "7": [
+      "286b35f3",
+      "Greed",
+      1
+     ],
+     "8": [
+      "0da37c13",
+      "Raises your own stats massively",
+      1
+     ],
+     "9": [
+      "cac7d320",
+      "[Nether King Only]",
+      1
+     ]
+    },
+    "SKILL_ID_649": {
+     "13": [
+      "9bded813",
+      "All Enemies",
+      1
+     ],
+     "7": [
+      "3bd03590",
+      "Gluttony (Sin)",
+      1
+     ],
+     "8": [
+      "54dc1def",
+      "Absorbs HP and SP",
+      1
+     ],
+     "9": [
+      "cac7d320",
+      "[Nether King Only]",
+      1
+     ]
+    },
+    "SKILL_ID_650": {
+     "13": [
+      "9bded813",
+      "All Enemies",
+      1
+     ],
+     "7": [
+      "caeae1e9",
+      "Lust",
+      1
+     ],
+     "8": [
+      "c0c2b73f",
+      "Status ailments",
+      1
+     ],
+     "9": [
+      "cac7d320",
+      "[Nether King Only]",
+      1
+     ]
+    },
+    "SKILL_ID_651": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ]
+    },
+    "SKILL_ID_652": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ]
+    },
+    "SKILL_ID_653": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ]
+    },
+    "SKILL_ID_654": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ]
+    },
+    "SKILL_ID_655": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ]
+    },
+    "SKILL_ID_656": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ]
+    },
+    "SKILL_ID_657": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ]
+    },
+    "SKILL_ID_658": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ]
+    },
+    "SKILL_ID_659": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ]
+    },
+    "SKILL_ID_660": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ]
+    },
+    "SKILL_ID_661": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ]
+    },
+    "SKILL_ID_662": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ]
+    },
+    "SKILL_ID_663": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ]
+    },
+    "SKILL_ID_664": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ]
+    },
+    "SKILL_ID_665": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ]
+    },
+    "SKILL_ID_666": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ]
+    },
+    "SKILL_ID_667": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ]
+    },
+    "SKILL_ID_668": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ]
+    },
+    "SKILL_ID_669": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ]
+    },
+    "SKILL_ID_670": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ]
+    },
+    "SKILL_ID_671": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ]
+    },
+    "SKILL_ID_672": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ]
+    },
+    "SKILL_ID_673": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ]
+    },
+    "SKILL_ID_674": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ]
+    },
+    "SKILL_ID_675": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ]
+    },
+    "SKILL_ID_676": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ]
+    },
+    "SKILL_ID_677": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ]
+    },
+    "SKILL_ID_678": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ]
+    },
+    "SKILL_ID_679": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ]
+    },
+    "SKILL_ID_680": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ]
+    },
+    "SKILL_ID_681": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ]
+    },
+    "SKILL_ID_682": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ]
+    },
+    "SKILL_ID_683": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ]
+    },
+    "SKILL_ID_684": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ]
+    },
+    "SKILL_ID_685": {
+     "13": [
+      "bca5cd8a",
+      "User",
+      1
+     ]
+    }
+   }
+  }
+ }
+}

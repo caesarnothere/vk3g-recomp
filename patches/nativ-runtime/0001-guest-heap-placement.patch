@@ -1,0 +1,37 @@
+--- a/runtime/core/main.c
++++ b/runtime/core/main.c
+@@ -55,9 +55,23 @@
+ 
+ /* ---- the guest's memory: everything below GUEST_HEAP is the image's; above it, a bump
+  * allocator hands out memory blocks, thread stacks and host-made objects */
+-#define GUEST_HEAP 0x10000000u
+-#define GUEST_HEAP_END 0x80000000u
+-static uint32_t heap_top = GUEST_HEAP;
++#define GUEST_HEAP_DEFAULT 0x10000000u
++#define GUEST_HEAP_END_DEFAULT 0x80000000u
++/* RECOMP_GUEST_HEAP="lo-hi" (hex): where the bump allocator hands out memory. The default keeps it below 0x80000000;
++ * on the console a game's memory blocks sit above 0x81000000, and a game may lean on that: Valhalla Knights 3 (PCSG00307)
++ * returns ~pointer as an archive file handle and takes a negative one for "not found" -- with its heap down here no
++ * archived file ever opened and its first map load waited forever. Its pack sets 0xa0000000-0xf0000000 (above the
++ * loaded modules at 0x88000000 + 16 MB each; below 0xf0000000, the GPU's general heap's end) */
++static uint32_t GUEST_HEAP = GUEST_HEAP_DEFAULT, GUEST_HEAP_END = GUEST_HEAP_END_DEFAULT;
++static uint32_t heap_top = GUEST_HEAP_DEFAULT;
++static void guest_heap_init(void) {
++	const char *e = getenv("RECOMP_GUEST_HEAP");
++	if (!e || !*e) return;
++	char *end; unsigned long lo = strtoul(e, &end, 16), hi = *end == '-' ? strtoul(end + 1, 0, 16) : 0xf0000000ul;
++	if (lo < 0x10000000ul || hi <= lo || hi > 0xf0000000ul || (lo & 0xfff)) { fprintf(stderr, "RECOMP_GUEST_HEAP=%s: not lo-hi in 0x10000000..0xf0000000, ignored\n", e); return; }
++	GUEST_HEAP = heap_top = (uint32_t)lo; GUEST_HEAP_END = (uint32_t)hi;
++	fprintf(stderr, "guest heap %#x..%#x (RECOMP_GUEST_HEAP)\n", GUEST_HEAP, GUEST_HEAP_END);
++}
+ /* the guest memory in use: the loaded images' segments and the heap so far (gfx_capture.c snapshots these) */
+ #define MAX_SEGS 512   /* (64 before: a game with dozens of on-demand modules, 2-3 segments each, filled it) */
+ static uint32_t seg_lo[MAX_SEGS], seg_hi[MAX_SEGS]; static int nseg;
+@@ -920,6 +934,7 @@
+ 	if (getenv("RECOMP_LOG_FROM")) log_from = strtoull(getenv("RECOMP_LOG_FROM"), 0, 0);   /* and every call from #n on */
+ 	recomp_mem = plat_reserve(1ull << 32);
+ 	if (!recomp_mem) { fprintf(stderr, "can't reserve the 4 GiB guest address space\n"); return 1; }
++	guest_heap_init();
+ 	load_image(argv[1]);
+ 	if (getenv("RECOMP_MODULES")) {   /* "a.img,b.img": modules loaded with the program */
+ 		char list[4096]; snprintf(list, sizeof list, "%s", getenv("RECOMP_MODULES"));

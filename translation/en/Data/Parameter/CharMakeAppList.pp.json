@@ -1,0 +1,1268 @@
+{
+ "kind": "table",
+ "tables": {
+  "": {
+   "key": 2,
+   "records": {
+    "CHAR_MAKE_ID_BEARD_AGO000_HANA001": {
+     "3": [
+      "3ad4340d",
+      "Type 3"
+     ]
+    },
+    "CHAR_MAKE_ID_BEARD_AGO000_HANA002": {
+     "3": [
+      "a4b0a1ae",
+      "Type 4"
+     ]
+    },
+    "CHAR_MAKE_ID_BEARD_AGO000_HANA003": {
+     "3": [
+      "d3b79138",
+      "Type 5"
+     ]
+    },
+    "CHAR_MAKE_ID_BEARD_AGO000_HANA004": {
+     "3": [
+      "4abec082",
+      "Type 6"
+     ]
+    },
+    "CHAR_MAKE_ID_BEARD_AGO001_HANA000": {
+     "3": [
+      "d4da5521",
+      "Type 1"
+     ]
+    },
+    "CHAR_MAKE_ID_BEARD_AGO001_HANA001": {
+     "3": [
+      "3db9f014",
+      "Type 7"
+     ]
+    },
+    "CHAR_MAKE_ID_BEARD_AGO001_HANA002": {
+     "3": [
+      "da01dd13",
+      "Type 9"
+     ]
+    },
+    "CHAR_MAKE_ID_BEARD_AGO001_HANA003": {
+     "3": [
+      "cf6125bc",
+      "Type 11"
+     ]
+    },
+    "CHAR_MAKE_ID_BEARD_AGO001_HANA004": {
+     "3": [
+      "216f4490",
+      "Type 13"
+     ]
+    },
+    "CHAR_MAKE_ID_BEARD_AGO002_HANA000": {
+     "3": [
+      "4dd3049b",
+      "Type 2"
+     ]
+    },
+    "CHAR_MAKE_ID_BEARD_AGO002_HANA001": {
+     "3": [
+      "ad06ed85",
+      "Type 8"
+     ]
+    },
+    "CHAR_MAKE_ID_BEARD_AGO002_HANA002": {
+     "3": [
+      "b866152a",
+      "Type 10"
+     ]
+    },
+    "CHAR_MAKE_ID_BEARD_AGO002_HANA003": {
+     "3": [
+      "56687406",
+      "Type 12"
+     ]
+    },
+    "CHAR_MAKE_ID_BEARD_AGO002_HANA004": {
+     "3": [
+      "bf0bd133",
+      "Type 14"
+     ]
+    },
+    "CHAR_MAKE_ID_BEARD_NONE": {
+     "3": [
+      "681569d8",
+      "None"
+     ]
+    },
+    "CHAR_MAKE_ID_BODY_TATTO_ARM": {
+     "3": [
+      "35ee1d4a",
+      "Forearms"
+     ]
+    },
+    "CHAR_MAKE_ID_BODY_TATTO_ARM_RING": {
+     "3": [
+      "ff246760",
+      "Upper Arms"
+     ]
+    },
+    "CHAR_MAKE_ID_BODY_TATTO_ASUTEKA": {
+     "3": [
+      "c42ae6b5",
+      "Ritual"
+     ]
+    },
+    "CHAR_MAKE_ID_BODY_TATTO_BONE": {
+     "3": [
+      "ff4879f5",
+      "Demon"
+     ]
+    },
+    "CHAR_MAKE_ID_BODY_TATTO_BOSS_BARERIO": {
+     "3": [
+      "e520cec4",
+      "Valerio",
+      1
+     ]
+    },
+    "CHAR_MAKE_ID_BODY_TATTO_BOSS_TAKKANO": {
+     "3": [
+      "23623b07",
+      "Tuckerno"
+     ]
+    },
+    "CHAR_MAKE_ID_BODY_TATTO_BOSS_YASUCHIANO": {
+     "3": [
+      "77e1044f",
+      "Yasciano"
+     ]
+    },
+    "CHAR_MAKE_ID_BODY_TATTO_BUTTERFLY": {
+     "3": [
+      "08b3786c",
+      "Butterfly"
+     ]
+    },
+    "CHAR_MAKE_ID_BODY_TATTO_CREST": {
+     "3": [
+      "52141598",
+      "Emblem"
+     ]
+    },
+    "CHAR_MAKE_ID_BODY_TATTO_IVY": {
+     "3": [
+      "4ca0198c",
+      "Vines"
+     ]
+    },
+    "CHAR_MAKE_ID_BODY_TATTO_NONE": {
+     "3": [
+      "681569d8",
+      "None"
+     ]
+    },
+    "CHAR_MAKE_ID_BODY_TATTO_ONE_POINT": {
+     "3": [
+      "6528499d",
+      "Accent"
+     ]
+    },
+    "CHAR_MAKE_ID_BODY_TATTO_OTONA": {
+     "3": [
+      "392557a4",
+      "Adult"
+     ]
+    },
+    "CHAR_MAKE_ID_BODY_TATTO_SMALL_DEVIL": {
+     "3": [
+      "5d15006c",
+      "Wicked"
+     ]
+    },
+    "CHAR_MAKE_ID_BODY_TATTO_SPIDER": {
+     "3": [
+      "24bed37f",
+      "Spider"
+     ]
+    },
+    "CHAR_MAKE_ID_BODY_TATTO_STAR": {
+     "3": [
+      "267baf90",
+      "Star"
+     ]
+    },
+    "CHAR_MAKE_ID_BODY_TATTO_SWORD": {
+     "3": [
+      "f5f61a09",
+      "Sword"
+     ]
+    },
+    "CHAR_MAKE_ID_BODY_TATTO_SWORD_COLUMN": {
+     "3": [
+      "267b4975",
+      "Sword Line"
+     ]
+    },
+    "CHAR_MAKE_ID_BODY_TATTO_THORN": {
+     "3": [
+      "a6ed05f9",
+      "Rose"
+     ]
+    },
+    "CHAR_MAKE_ID_BODY_TATTO_TIGER": {
+     "3": [
+      "2b26c1db",
+      "Tiger Pattern"
+     ]
+    },
+    "CHAR_MAKE_ID_BODY_TATTO_TRIBAL_A": {
+     "3": [
+      "f2a6da28",
+      "Tribal B"
+     ]
+    },
+    "CHAR_MAKE_ID_BODY_TATTO_TRIBAL_B": {
+     "3": [
+      "85a1eabe",
+      "Tribal C"
+     ]
+    },
+    "CHAR_MAKE_ID_BODY_TATTO_TRIBAL_C": {
+     "3": [
+      "6baf8b92",
+      "Tribal A"
+     ]
+    },
+    "CHAR_MAKE_ID_BODY_TATTO_WING": {
+     "3": [
+      "f26652e7",
+      "Wings"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_EYESHADOW1": {
+     "3": [
+      "d8c6179f",
+      "Eye Shadow 1"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_EYESHADOW2": {
+     "3": [
+      "41cf4625",
+      "Eye Shadow 2"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_EYESHADOW3": {
+     "3": [
+      "36c876b3",
+      "Eye Shadow 3"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_EYE_LINE_01": {
+     "3": [
+      "5cabd645",
+      "Eyeliner 1"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_EYE_LINE_02": {
+     "3": [
+      "c5a287ff",
+      "Eyeliner 2"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_HOSTESS_BATARU": {
+     "3": [
+      "d8933a34",
+      "Natural 15"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_HOSTESS_BURIZIDA": {
+     "3": [
+      "46f7af97",
+      "Natural 12"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_HOSTESS_DIEDORITTO": {
+     "3": [
+      "1db008db",
+      "Natural 27",
+      1
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_HOSTESS_DIVA": {
+     "3": [
+      "84b95961",
+      "Natural 24",
+      1
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_HOSTESS_EDHITO": {
+     "3": [
+      "a6224689",
+      "Natural 18"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_HOSTESS_ERIDE": {
+     "3": [
+      "31f09f01",
+      "Natural 13"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_HOSTESS_HADE": {
+     "3": [
+      "dffefe2d",
+      "Natural 11"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_HOSTESS_IPPORITA": {
+     "3": [
+      "af940aa2",
+      "Natural 14"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_HOSTESS_ISABEL": {
+     "3": [
+      "a8f9cebb",
+      "Natural 10"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_HOSTESS_IZORUDE": {
+     "3": [
+      "83d49d78",
+      "Natural 20"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_HOSTESS_JEANNE": {
+     "3": [
+      "9fa01689",
+      "Natural 9"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_HOSTESS_MARUGARITA": {
+     "3": [
+      "f4d3adee",
+      "Natural 21"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_HOSTESS_MARUTHINA": {
+     "3": [
+      "d125761f",
+      "Natural 19"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_HOSTESS_MATHIRUDA": {
+     "3": [
+      "0f1f0b18",
+      "Natural 6"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_HOSTESS_MEI": {
+     "3": [
+      "f3be69f7",
+      "Natural 25",
+      1
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_HOSTESS_MONHU": {
+     "3": [
+      "419a6b8e",
+      "Natural 16"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_HOSTESS_NANASHI": {
+     "3": [
+      "8d0f154a",
+      "Natural 28",
+      1
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_HOSTESS_RANA": {
+     "3": [
+      "6ab7384d",
+      "Natural 26",
+      1
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_HOSTESS_SERIA": {
+     "3": [
+      "78183b8e",
+      "Natural 7"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_HOSTESS_SERSHA": {
+     "3": [
+      "1addccc2",
+      "Natural 23",
+      1
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_HOSTESS_SESHIRIA": {
+     "3": [
+      "6ddafc54",
+      "Natural 22",
+      1
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_HOSTESS_SINDY": {
+     "3": [
+      "96165aa2",
+      "Natural 5"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_HOSTESS_THINA": {
+     "3": [
+      "e1116a34",
+      "Natural 4"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_HOSTESS_TOGUSU": {
+     "3": [
+      "369d5b18",
+      "Natural 17"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_HOSTESS_ZIRUBERUTO": {
+     "3": [
+      "e8a7261f",
+      "Natural 8"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_NATURAL_01": {
+     "3": [
+      "917b9ebb",
+      "Natural 1"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_NATURAL_02": {
+     "3": [
+      "0872cf01",
+      "Natural 2"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_NATURAL_03": {
+     "3": [
+      "7f75ff97",
+      "Natural 3"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_NONE": {
+     "3": [
+      "681569d8",
+      "None"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_PANDA": {
+     "3": [
+      "b4cf1d08",
+      "Panda"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_PANDA_KISS": {
+     "3": [
+      "c82d010d",
+      "Heavy Metal"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_STUBBLE_01": {
+     "3": [
+      "d4da5521",
+      "Type 1"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_STUBBLE_02": {
+     "3": [
+      "4dd3049b",
+      "Type 2"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_STUBBLE_03": {
+     "3": [
+      "3ad4340d",
+      "Type 3"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_STUBBLE_04": {
+     "3": [
+      "a4b0a1ae",
+      "Type 4"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_STUBBLE_05": {
+     "3": [
+      "d3b79138",
+      "Type 5"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_STUBBLE_06": {
+     "3": [
+      "4abec082",
+      "Type 6"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_STUBBLE_07": {
+     "3": [
+      "3db9f014",
+      "Type 7"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_STUBBLE_08": {
+     "3": [
+      "ad06ed85",
+      "Type 8"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_STUBBLE_09": {
+     "3": [
+      "da01dd13",
+      "Type 9"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_STUBBLE_10": {
+     "3": [
+      "b866152a",
+      "Type 10"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_STUBBLE_11": {
+     "3": [
+      "cf6125bc",
+      "Type 11"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_STUBBLE_12": {
+     "3": [
+      "56687406",
+      "Type 12"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_STUBBLE_13": {
+     "3": [
+      "216f4490",
+      "Type 13"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_STUBBLE_14": {
+     "3": [
+      "bf0bd133",
+      "Type 14"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_STUBBLE_15": {
+     "3": [
+      "c80ce1a5",
+      "Type 15"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_MAKEUP_STUBBLE_16": {
+     "3": [
+      "5105b01f",
+      "Type 16"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_PAINT_ARABIA": {
+     "3": [
+      "4db0a225",
+      "Stigma"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_PAINT_BEAST": {
+     "3": [
+      "e9fef5e6",
+      "Raccoon"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_PAINT_BLACK_EYE": {
+     "3": [
+      "17d631ac",
+      "Eyeliner",
+      1
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_PAINT_BOSS_MARY": {
+     "3": [
+      "a6ed05f9",
+      "Rose"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_PAINT_CAMOUFLAGE": {
+     "3": [
+      "08af0858",
+      "Camo"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_PAINT_CAT": {
+     "3": [
+      "0fc7235c",
+      "Whiskers"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_PAINT_COLORFUL_LINE": {
+     "3": [
+      "20d1ae4c",
+      "Colorful"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_PAINT_EVIL_EYE": {
+     "3": [
+      "daf70dee",
+      "Evil Eye"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_PAINT_FLOUR": {
+     "3": [
+      "8b205e05",
+      "Flower"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_PAINT_GOAT": {
+     "3": [
+      "a4a40ce4",
+      "Goat"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_PAINT_INDIAN": {
+     "3": [
+      "ec2e2e7f",
+      "War Paint A"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_PAINT_KUMADORI": {
+     "3": [
+      "29364d5b",
+      "Kumadori",
+      1
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_PAINT_LINE": {
+     "3": [
+      "7bd87fc1",
+      "Nose Line"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_PAINT_MAKEUP_GAME_BLACK": {
+     "3": [
+      "d57b483c",
+      "Eye Mask"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_PAINT_MAKEUP_GAME_BROWN": {
+     "3": [
+      "75277fc5",
+      "War Paint B"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_PAINT_MAKEUP_GAME_WHITE": {
+     "3": [
+      "02204f53",
+      "War Paint C"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_PAINT_MUD_LINE": {
+     "3": [
+      "3b7adf1c",
+      "Mud"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_PAINT_NATASHA": {
+     "3": [
+      "51bfb3c9",
+      "Stubble"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_PAINT_NONE": {
+     "3": [
+      "681569d8",
+      "None"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_PAINT_SKULL": {
+     "3": [
+      "781b7d31",
+      "Skull"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_PAINT_TRIBAL": {
+     "3": [
+      "cbb01637",
+      "Tribal"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_PAINT_VALKYRIE": {
+     "3": [
+      "6c50f555",
+      "Valkyrie"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_SCAR_ALL": {
+     "3": [
+      "6fe52720",
+      "Face Scar"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_SCAR_BLEED": {
+     "3": [
+      "13075edf",
+      "Hemorrhage"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_SCAR_BOSS": {
+     "3": [
+      "5f17888a",
+      "Gaping Wound"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_SCAR_BURN": {
+     "3": [
+      "5ff64312",
+      "Burn"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_SCAR_CHIN": {
+     "3": [
+      "33d1526a",
+      "Jaw Scar"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_SCAR_EYE": {
+     "3": [
+      "42783c03",
+      "Eye Scar"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_SCAR_GRAZE": {
+     "3": [
+      "00daaba5",
+      "Scrape"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_SCAR_HITAI": {
+     "3": [
+      "2164fd84",
+      "Forehead Scar"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_SCAR_HOHO": {
+     "3": [
+      "048a1c6f",
+      "Cheek Scar"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_SCAR_MOUTH": {
+     "3": [
+      "5d034239",
+      "Mouth Wound"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_SCAR_NANAME": {
+     "3": [
+      "ef5c30cf",
+      "Cross Scar"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_SCAR_NONE": {
+     "3": [
+      "681569d8",
+      "None"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_SCAR_NOSE": {
+     "3": [
+      "6c5409ca",
+      "Nose Scar"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_SCAR_RATHER_HOHO": {
+     "3": [
+      "8431053d",
+      "Light Scar"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_SCAR_RATHER_NOSE": {
+     "3": [
+      "e0c7baa7",
+      "Horizontal Scar"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_SCAR_RATHER_TEMPLE": {
+     "3": [
+      "a12f4b46",
+      "Light Scratch"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_SCAR_SCRATCH": {
+     "3": [
+      "ea5a4606",
+      "Scratch"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_SCAR_SUTURE_EYE": {
+     "3": [
+      "31f0553c",
+      "Sewn (Across)",
+      1
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_SCAR_SUTURE_LEFT": {
+     "3": [
+      "d09aaea3",
+      "Sewn (Down)",
+      1
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_TATTO_ACUTE_ANGLE": {
+     "3": [
+      "a108f2ec",
+      "Sharp Angle"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_TATTO_ASUTEKA": {
+     "3": [
+      "c42ae6b5",
+      "Ritual"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_TATTO_BOSS_BARUDESU": {
+     "3": [
+      "f023d47c",
+      "God of War"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_TATTO_BOSS_ROJE": {
+     "3": [
+      "80c7ae74",
+      "Wizard"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_TATTO_BOSS_TAKKANO": {
+     "3": [
+      "d5a9ca67",
+      "Blood Cry"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_TATTO_CURSE": {
+     "3": [
+      "d39e9b92",
+      "Curse Mark"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_TATTO_IRREGULARITY": {
+     "3": [
+      "5f521cc6",
+      "Meander"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_TATTO_IVY": {
+     "3": [
+      "4ca0198c",
+      "Vine"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_TATTO_LINE": {
+     "3": [
+      "7bd87fc1",
+      "Nose Line"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_TATTO_NET": {
+     "3": [
+      "24bed37f",
+      "Spider"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_TATTO_NONE": {
+     "3": [
+      "681569d8",
+      "None"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_TATTO_ONE_POINT": {
+     "3": [
+      "57b884e7",
+      "Charm"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_TATTO_PRISONER": {
+     "3": [
+      "bd49932d",
+      "Prisoner Mask"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_TATTO_SMALL_DEVIL": {
+     "3": [
+      "5d15006c",
+      "Wicked"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_TATTO_SNAKE": {
+     "3": [
+      "fb34f7fa",
+      "Snake"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_TATTO_STAR": {
+     "3": [
+      "267baf90",
+      "Star"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_TATTO_SWORD": {
+     "3": [
+      "69c5c649",
+      "Dual Blade"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_TATTO_SWORD_COLUMN": {
+     "3": [
+      "267b4975",
+      "Sword Line"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_TATTO_TARGET": {
+     "3": [
+      "d2a23a39",
+      "Target"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_TATTO_TEAR": {
+     "3": [
+      "8ac31b8c",
+      "Tear Drop"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_TATTO_TRIBAL_A": {
+     "3": [
+      "a7b2ba58",
+      "Tribal: Left"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_TATTO_TRIBAL_B": {
+     "3": [
+      "a5c7828d",
+      "Tribal: Red"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_TATTO_TRIBAL_C": {
+     "3": [
+      "807d238b",
+      "Tribal: Right"
+     ]
+    },
+    "CHAR_MAKE_ID_FACE_TATTO_TUSK": {
+     "3": [
+      "9079f5dc",
+      "Tiger"
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_HOSTESS_NATURAL": {
+     "3": [
+      "10985c59",
+      "Straight"
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_HOSTESS_PONYTAIL": {
+     "3": [
+      "777f3b5b",
+      "Ponytail"
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_HOSTESS_SHORT": {
+     "3": [
+      "9b0209fc",
+      "Very Short"
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_HOSTESS_SIDE": {
+     "3": [
+      "e4a82f05",
+      "Side Ponytail"
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_HOSTESS_STRAIGHT": {
+     "3": [
+      "9b098408",
+      "Straight Short"
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_HOSTESS_TWINTAILS": {
+     "3": [
+      "43af22c5",
+      "Pigtails"
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_MAN_5BU": {
+     "3": [
+      "214bf12e",
+      "Shaved"
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_MAN_AFURO": {
+     "3": [
+      "de1448d3",
+      "Afro"
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_MAN_ALLBACK": {
+     "3": [
+      "06f685d6",
+      "Sweptback"
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_MAN_BEAUTYWIDE": {
+     "3": [
+      "89867be0",
+      "Beauty Wide",
+      1
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_MAN_BOSA": {
+     "3": [
+      "99b85d41",
+      "Messy Hair"
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_MAN_COOL": {
+     "3": [
+      "2abd834f",
+      "Cool Short",
+      1
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_MAN_DREAD": {
+     "3": [
+      "58ddc461",
+      "Dreads",
+      1
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_MAN_EDGE": {
+     "3": [
+      "8bb301bf",
+      "Edgy Short",
+      1
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_MAN_FRONTKILLLONG": {
+     "3": [
+      "31e735d1",
+      "Front Kill L",
+      1
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_MAN_FRONTKILLSHORT": {
+     "3": [
+      "bcef3824",
+      "Front Kill S",
+      1
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_MAN_MARRON": {
+     "3": [
+      "0bb5aff7",
+      "Maroon Short",
+      1
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_MAN_MOHI": {
+     "3": [
+      "72eb1d5b",
+      "Short Mohawk"
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_MAN_MOHITYON": {
+     "3": [
+      "0db5d2ca",
+      "Topknot"
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_MAN_SAMURAI": {
+     "3": [
+      "bf77310d",
+      "Samurai"
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_MAN_SHORT": {
+     "3": [
+      "28d2e485",
+      "Tower"
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_MAN_SKIN": {
+     "3": [
+      "f107aa54",
+      "Bald"
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_MAN_STRAIGHTLONG": {
+     "3": [
+      "90cb76da",
+      "Straight Long",
+      1
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_MAN_SUPER": {
+     "3": [
+      "5252347a",
+      "Super Hair",
+      1
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_MAN_TATI": {
+     "3": [
+      "007dd27a",
+      "Spike Hair"
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_WOMAN_5BU": {
+     "3": [
+      "214bf12e",
+      "Shaved"
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_WOMAN_AFURO": {
+     "3": [
+      "de1448d3",
+      "Afro"
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_WOMAN_ALLBACK": {
+     "3": [
+      "06f685d6",
+      "Sweptback"
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_WOMAN_BEAUTYWIDE": {
+     "3": [
+      "89867be0",
+      "Beauty Wide",
+      1
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_WOMAN_BOSA": {
+     "3": [
+      "012415fa",
+      "Pineapple",
+      1
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_WOMAN_BOSATWIN": {
+     "3": [
+      "3f3f4a14",
+      "Rough Pigtails"
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_WOMAN_BRAID": {
+     "3": [
+      "134b2bd8",
+      "Braids",
+      1
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_WOMAN_COOL": {
+     "3": [
+      "2abd834f",
+      "Cool Short",
+      1
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_WOMAN_DREAD": {
+     "3": [
+      "58ddc461",
+      "Dreads",
+      1
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_WOMAN_DREADLOCKS": {
+     "3": [
+      "b83c16a9",
+      "Dreadlocks"
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_WOMAN_EDGE": {
+     "3": [
+      "322125b1",
+      "Short"
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_WOMAN_ELEGANTLONG": {
+     "3": [
+      "412e3ddb",
+      "Elegant Long",
+      1
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_WOMAN_FRONTKILLLONG": {
+     "3": [
+      "31e735d1",
+      "Front Kill L",
+      1
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_WOMAN_FRONTKILLSHORT": {
+     "3": [
+      "bcef3824",
+      "Front Kill S",
+      1
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_WOMAN_MARRON": {
+     "3": [
+      "0bb5aff7",
+      "Maroon Short",
+      1
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_WOMAN_PURERIBBON": {
+     "3": [
+      "57b0753e",
+      "Pure Ribbon",
+      1
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_WOMAN_SHORT": {
+     "3": [
+      "28d2e485",
+      "Tower"
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_WOMAN_SKIN": {
+     "3": [
+      "f107aa54",
+      "Bald"
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_WOMAN_SOFT": {
+     "3": [
+      "62ed3c6b",
+      "Pompadour"
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_WOMAN_SOROE": {
+     "3": [
+      "953225b9",
+      "Fringe"
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_WOMAN_STRAIGHTLONG": {
+     "3": [
+      "90cb76da",
+      "Straight Long",
+      1
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_WOMAN_SUPER": {
+     "3": [
+      "5252347a",
+      "Super Hair",
+      1
+     ]
+    },
+    "CHAR_MAKE_ID_HAIR_WOMAN_TWINDRILL": {
+     "3": [
+      "c0955a6f",
+      "Twin Drills",
+      1
+     ]
+    }
+   }
+  }
+ }
+}

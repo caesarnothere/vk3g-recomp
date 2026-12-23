@@ -1,0 +1,70 @@
+diff --git a/runtime/ui/overlay.cpp b/runtime/ui/overlay.cpp
+--- a/runtime/ui/overlay.cpp
++++ b/runtime/ui/overlay.cpp
+@@ -723,11 +723,12 @@
+ 	}
+ 	ImGui::EndTable();
+ }
++static const char *speed_key_shown(const char *kn) { return !std::strcmp(kn, "`") ? "` (left of 1)" : kn; }   /* (VK3 patch 0030: a lone ` is a speck) */
+ static int shortcuts_count(void) { return (int)(sizeof g_shortcuts / sizeof g_shortcuts[0]) + 1; }   /* (+1: VK3 patch 0005's fast-forward, last) */
+ static void shortcuts_row(int i, const char **a, const char **k, const char **p) {
+ 	if (i == (int)(sizeof g_shortcuts / sizeof g_shortcuts[0])) {   /* (VK3 patch 0005) the fast-forward, on whatever key the keyboard table gave it */
+-		static char kn[32]; settings_str("speed_key", "F6", kn, sizeof kn);
+-		*a = "Fast-forward (x2/x3/x4: Game page)"; *k = *kn ? kn : "-"; *p = "-"; return;
++		static char kn[32]; settings_str("speed_key", "`", kn, sizeof kn);
++		*a = "Fast-forward (x2/x3/x4: Game page)"; *k = *kn ? speed_key_shown(kn) : "-"; *p = "-"; return;
+ 	}
+ 	*a = ui_tr(g_shortcuts[i][0]); *k = ui_tr(g_shortcuts[i][1]); *p = ui_tr(g_shortcuts[i][2]);
+ }   /* (U12b) key names fall through ui_tr */
+@@ -939,12 +940,12 @@
+ 			int v = settings_int("speed_mult", 2) - 2; if (v < 0 || v > 2) v = 0;
+ 			if (ui::segmented(names, 3, &v)) { settings_set_int("speed_mult", v + 2); settings_save(); window_speed_apply(); } }
+ 		ui::row("Key", "Switches the fast-forward. It wins over a game button on the same key. Escape cancels a change.");
+-		{	char kn[32]; settings_str("speed_key", "F6", kn, sizeof kn);
++		{	char kn[32]; settings_str("speed_key", "`", kn, sizeof kn);
+ 			ImGui::AlignTextToFramePadding();
+-			if (g_speed_rebind) ImGui::TextColored(ui::accent, "%s", ui_tr("ctrl.press_key")); else ui::chip(*kn ? kn : ui_tr("ctrl.none"), ui::text);
++			if (g_speed_rebind) ImGui::TextColored(ui::accent, "%s", ui_tr("ctrl.press_key")); else ui::chip(*kn ? speed_key_shown(kn) : ui_tr("ctrl.none"), ui::text);
+ 			ImGui::SameLine(); ImGui::PushID("ffk");
+ 			if (ImGui::Button(ui_tr("ctrl.change"))) { g_speed_rebind = true; g_rebind = -1; g_game_rebind = -1; }
+-			ImGui::SameLine(); if (ImGui::Button("Default")) { settings_set_str("speed_key", "F6"); settings_save(); g_speed_rebind = false; }
++			ImGui::SameLine(); if (ImGui::Button("Default")) { settings_set_str("speed_key", "`"); settings_save(); g_speed_rebind = false; }
+ 			ImGui::PopID();
+ 			const SDL_Keycode fk = SDL_GetKeyFromName(kn);
+ 			for (int i = 0, n = window_kb_count(); fk != SDLK_UNKNOWN && i < n; i++)
+diff --git a/runtime/ui/window.c b/runtime/ui/window.c
+--- a/runtime/ui/window.c
++++ b/runtime/ui/window.c
+@@ -497,11 +497,12 @@
+ }
+ void window_set_raw_look(int on) { raw_look = on != 0; settings_set_int("raw_look", raw_look); settings_save(); }
+ /* (Valhalla Knights 3 patch 0005) the fast-forward: the game speed (display.c) at "speed_mult" (2..4) while it is on.
+- * "speed_key": an SDL key name (default F6; the menu's Game page rebinds it); "speed_mode": "toggle" (a press turns it on
++ * "speed_key": an SDL key name (default `, the key left of 1 on any layout; the menu's Game page rebinds it); "speed_mode": "toggle" (a press turns it on
+  * and off, the default) or "hold" (on while held); "speed_audio": "fast" (the sound plays as fast, higher) or "mute".
+  * The key reaches nothing else. */
+ static int ff_on;
+-static SDL_Keycode ff_key(void) { char kn[32]; return SDL_GetKeyFromName(settings_str("speed_key", "F6", kn, sizeof kn)); }
++static SDL_Keycode ff_key(void) { char kn[32]; return SDL_GetKeyFromName(settings_str("speed_key", "`", kn, sizeof kn)); }
++static SDL_Scancode ff_sc(void) { const SDL_Keycode k = ff_key(); return k == SDLK_GRAVE ? SDL_SCANCODE_GRAVE : SDL_GetScancodeFromKey(k, NULL); }   /* (VK3 patch 0030: by its place, a German or a French layout has no such key) */
+ static int ff_hold(void) { char m[8]; return !strcmp(settings_str("speed_mode", "toggle", m, sizeof m), "hold"); }
+ static int ff_mult(void) { int k = settings_int("speed_mult", 2); return k < 2 ? 2 : k > 4 ? 4 : k; }
+ void window_speed_apply(void) { display_set_speed(ff_on ? ff_mult() : 1); }   /* (overlay.cpp: after the menu changes the multiplier) */
+@@ -513,7 +514,7 @@
+ }
+ static void ff_poll(void) {   /* hold mode: off once the key is up (a release the menu or a lost focus swallowed) */
+ 	if (!ff_on || !ff_hold()) return;
+-	const SDL_Scancode sc = SDL_GetScancodeFromKey(ff_key(), NULL);
++	const SDL_Scancode sc = ff_sc();
+ 	const bool *ks = SDL_GetKeyboardState(NULL);
+ 	if (sc == SDL_SCANCODE_UNKNOWN || !ks[sc] || overlay_is_open()) ff_set(0, 0);
+ }
+@@ -1617,7 +1618,7 @@
+ 			 * the input to keyboard + mouse */
+ 			if (e.type == SDL_EVENT_FINGER_DOWN || e.type == SDL_EVENT_FINGER_MOTION || e.type == SDL_EVENT_FINGER_UP || e.type == SDL_EVENT_FINGER_CANCELED) { screen_finger(&e); continue; }
+ 			if ((e.type == SDL_EVENT_MOUSE_MOTION && e.motion.which == SDL_TOUCH_MOUSEID) || ((e.type == SDL_EVENT_MOUSE_BUTTON_DOWN || e.type == SDL_EVENT_MOUSE_BUTTON_UP) && e.button.which == SDL_TOUCH_MOUSEID)) continue;
+-			if ((e.type == SDL_EVENT_KEY_DOWN || e.type == SDL_EVENT_KEY_UP) && e.key.key == ff_key() && e.key.key != SDLK_UNKNOWN) {   /* (VK3 patch 0005) the fast-forward key */
++			if ((e.type == SDL_EVENT_KEY_DOWN || e.type == SDL_EVENT_KEY_UP) && (e.key.key == ff_key() || e.key.scancode == ff_sc()) && ff_key() != SDLK_UNKNOWN && e.key.scancode != SDL_SCANCODE_UNKNOWN) {   /* (VK3 patch 0005) the fast-forward key */
+ 				if (!e.key.repeat) { if (ff_hold()) ff_set(e.type == SDL_EVENT_KEY_DOWN, 0); else if (e.type == SDL_EVENT_KEY_DOWN) ff_set(!ff_on, 1); }
+ 				continue;
+ 			}

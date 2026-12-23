@@ -1,0 +1,63 @@
+# Valhalla Knights 3 GOLD (PCSG00307, Japan). Our pack: the source of truth is <project>\packs\PCSG00307,
+# mirrored into the Nativ install by tools\nv.ps1. Started from `vitarecomp pack-init` (2026-12-11).
+NAME = "Valhalla Knights 3 GOLD"
+REGION = "Japan"
+ELF = "eboot.bin.elf"
+MODULES = "libc libgxm_es4 libgpu_es4 libfios2 libsceavplayer libscemp4"
+# note: shipped in sce_module/ but not loaded: libult (add to MODULES if the run stubs their imports)
+TEST_FRAMES = 2400        # how far the intro gets with no input (TEST_FRAMES=<n> for one run)
+# The game's memory above 0x80000000, as on the console: its archive layer (FUN_81058dd2) returns ~pointer as a file
+# handle and FUN_81059012 takes a negative one for "not archived" -- with Nativ's default heap (0x10000000 up) every
+# archived file (Data/Map/Map~/... in Data/xbb/Map/Map.xbb) failed and the first map load after NEW GAME hung.
+# Needs our runtime patch: patches/nativ-runtime/0001-guest-heap-placement.patch (RECOMP_GUEST_HEAP).
+# RECOMP_GPU_FRAG_LDST_MEM=1: ~20 draws a frame in the 3D scenes have fragment shaders that read guest memory (LDST)
+# outside a colour target; without it they are drawn in software: 2 fps in the first scene (throne room, frame ~3100 on),
+# 60 fps with it, picture checked (logs/scene-3400-*.png, 2026-12-11)
+# RECOMP_GPU_READ_SYNC=1 (our runtime patch 0003): the game composes each character's face, hair and eyes into small
+# targets (512x256), reads them on the CPU once and keeps the result; Nativ's read watch only marked the target at that
+# first read and read it back from the next scene on, so the game kept stale memory: black skin with garbage stripes,
+# garbage hair (2026-12-11, character creation, logs/test-face-*.log). Now the first read waits for the GPU's pixels.
+# RECOMP_GPU_NOSKIP_MAXPX=131072 (our runtime patch 0006): those face/skin/hair layers are drawn over a few frames, once;
+# in play (a window: shaders build in the background) a layer whose shader was still building was skipped and lost --
+# black face and arms after a load (2026-12-14, the user's play; tests build synchronously and never showed it). Draws
+# into targets of at most 512x256 now wait for their shader; the world's larger targets still skip.
+# RECOMP_FRAME_RATES: 30 (the console's pace, hooks.c vk3_pace), 60, 100, 120, 144 and 1000 (unlocked: our runtime patch 0019);
+# the "frame_rate" setting picks. The game runs on time; what counted frames is corrected in hooks.c (vk3_frame, IHOOKS below).
+# RECOMP_TARGET_SCALE: the game draws its 3D world into a 640x384 target (the console's 640x384 internal resolution,
+# VitaGrafix 0:0xC5840) and its 2D into the 960x544 frame; 640x384 at 1.5x the render scale draws the world at the
+# screen's texel density (render scale 1: 1280x768 world in a 960x544 frame; F2 / the menu: 2x..6x)
+# English (translation/en, applied by tools/vk3/translation.py): the data files and the pictures are the mod
+# "english" (vitarecomp add-mod; fs/repatch/english), the pictures read by RECOMP_TEXTURE_PACK from there; the program's
+# own strings are written by hooks.c (tr_eboot.h). Off: vitarecomp mod-off PCSG00307 english, RECOMP_VK3_ENGLISH=0.
+RUN_ENV = "RECOMP_GUEST_HEAP=a0000000-f0000000 RECOMP_GPU_FRAG_LDST_MEM=1 RECOMP_GPU_READ_SYNC=1 RECOMP_GPU_NOSKIP_MAXPX=131072 RECOMP_FRAME_RATES=30,60,100,120,144,1000 RECOMP_TARGET_SCALE=640x384:1.5 RECOMP_TEXTURE_PACK=fs/repatch/english/textures"
+TEST_ENV = "RECOMP_GUEST_HEAP=a0000000-f0000000 RECOMP_GPU_FRAG_LDST_MEM=1 RECOMP_GPU_READ_SYNC=1 RECOMP_GPU_NOSKIP_MAXPX=131072 RECOMP_FRAME_RATES=30,60,100,120,144,1000 RECOMP_TARGET_SCALE=640x384:1.5 RECOMP_TEXTURE_PACK=fs/repatch/english/textures"
+
+# 1.05, the game with its update (ux0:patch eboot): what we target; VitaGrafix addresses are for it.
+[versions."1.05"]
+sha256 = "1c2171e428bb2390e7354f84f4b06e90908bf1a4625b2ec918b03bc056aa52be"
+status = "recommended"
+# vk3_pace (hooks.c): fn_812705fe, the renderer's once-a-frame pacing before it queues the frame -- 30 fps as on the
+# console, or the setting's rate; vk3_frame: fn_8125be7c, the frame's time
+# vk3_player_ctl (hooks.c, the PC controls): fn_81030f94, the player controller, runs each frame the player is in play
+# (field, town, battle) -- the keyboard+mouse layer's "in play" vs "in a menu" (runtime patch 0007: game_kbm_input)
+# vk3_list_key (hooks.c, the menu pointer): fn_8119d9f0, the shared list base's key handler -- called only on the list that takes
+# the keys, so the pointer knows which of the open lists is in front
+# vk3_menu_pad (hooks.c, the menu pointer): fn_8112b780 copies the pad for the menus -- the pointer's arrow is put in just before it
+# vk3_msgroom (hooks.c): fn_811adba8 makes a message window's letters, 128 a page -- twice that for English
+# vk3_settext (hooks.c): fn_810082fc gives a text node its text -- words stored short for lack of bytes are put in whole
+# vk3_tutorial (hooks.c): fn_8121f56a opens a tutorial by its id -- its pictures are drawn in English first (vk3_tutorial.h)
+# vk3_card_text (hooks.c): fn_811a754a fills the quest card -- a long English quest name is squeezed to end before the stars
+HOOKS = "0x812705fe:vk3_pace 0x8125be7c:vk3_frame 0x81001cce:vk3_lay_step 0x8100fac6:vk3_camera 0x811dfefa:vk3_hero_pick 0x811ac21c:vk3_choice_up 0x811ac260:vk3_choice_down 0x811b2d50:vk3_talk_choice 0x81168ac4:vk3_tab_next 0x81030f94:vk3_player_ctl 0x8118eebe:vk3_helpbar 0x811b2f90:vk3_msgtext 0x81209c9a:vk3_skip_event 0x81209cc4:vk3_skip_map 0x81209c78:vk3_skip_state 0x811e2d26:vk3_title 0x811628ac:vk3_short_open 0x8104bcbe:vk3_hud_cross 0x8119d9f0:vk3_list_key 0x8112b780:vk3_menu_pad 0x8112b7aa:vk3_menu_nokeys 0x8136ae74:vk3_menu_ctl 0x8120b1e0:vk3_sound 0x811a754a:vk3_card_text 0x8121f56a:vk3_tutorial 0x810082fc:vk3_settext 0x811adba8:vk3_msgroom 0x8120b7ce:vk3_voice 0x8120b58a:vk3_voice_own"
+# vk3_voice / vk3_voice_own / vk3_voice_on (hooks.c): fn_8120b7ce, fn_8120b58a start voice lines -- only logged, for test runs
+# vk3_text_width / vk3_text_center (hooks.c): English letters in the message windows measured by the font, not given a
+# kana-wide cell each (fn_8105a01e's character count, fn_811ade78's strlen)
+# vk3_t* / vk3_k* (hooks.c vk3_frame): the counts of frames that the game itself keeps, right at the count, at 60 fps and above
+IHOOKS = "0x8127c690:vk3_tnever 0x8127c6a2:vk3_tinc 0x81041268:vk3_tinc 0x810555a0:vk3_tinc 0x810d0e62:vk3_tinc 0x810f4696:vk3_tinc 0x811b849c:vk3_tinc 0x811cbbb0:vk3_tinc 0x811cbcde:vk3_tinc 0x811cbd62:vk3_tinc 0x811cbf84:vk3_tinc 0x811bc2c4:vk3_tinc 0x811bc606:vk3_tinc 0x811e335c:vk3_tinc 0x811e3404:vk3_tinc 0x811e3470:vk3_tinc 0x811e3902:vk3_tinc 0x811e349c:vk3_tinc 0x8104129a:vk3_tdec 0x8104425c:vk3_tdec 0x810f3e56:vk3_tdec 0x810f413e:vk3_tdec 0x810f4702:vk3_tdec 0x81172fca:vk3_tdec 0x81212686:vk3_tdec 0x81212690:vk3_tdec 0x81171652:vk3_tinc8 0x810d0d6a:vk3_tonce 0x810d0ba2:vk3_ks0 0x810d0bcc:vk3_ks0 0x810d0bfa:vk3_ks0 0x811e3242:vk3_ks0 0x8121e146:vk3_ks0 0x8104652c:vk3_ks1 0x81046602:vk3_ks1 0x811e339c:vk3_ks1 0x81041290:vk3_ts0 0x810f412e:vk3_ts0 0x810f3e6c:vk3_ts5 0x810f3ea0:vk3_ts4 0x810f3ebc:vk3_ts1 0x81288da2:vk3_fx_step 0x8105a044:vk3_text_width 0x811aded2:vk3_text_center 0x8104c254:vk3_hud_after 0x8120b89a:vk3_voice_on"
+
+# 1.00, the game as installed
+[versions."1.00"]
+sha256 = "a65781c6f100ca4f0911f65fb25a17b655eedc7f024825e9d98bbb61b6b67460"
+status = "supported"
+# hook candidates from hooks-scan on 1.00 (UNVERIFIED; addresses are 1.00's, not 1.05's):
+# frame_dt: 58 site(s), 1/30 (s per frame at 30 fps), in 40 function(s), first 0x8100f6c0 .. last 0x812227bc
+# aspect: no site found; hints (4): 1/60 (the game may have a 60 fps path)

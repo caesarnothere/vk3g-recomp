@@ -1,0 +1,65 @@
+VK3 patch 0020: the frame rate row also on the F10 page Extras, marked "(Experimental)" there and on the page Game.
+diff --git a/runtime/ui/overlay.cpp b/runtime/ui/overlay.cpp
+index 3e22e73..fea270c 100644
+--- a/runtime/ui/overlay.cpp
++++ b/runtime/ui/overlay.cpp
+@@ -601,10 +601,8 @@ static void page_performance(void) {
+ 	ui::rows_end();
+ }
+ extern "C" int cheats_count(void); extern "C" void cheats_get(int i, char *name, int nn, char *note, int nnote, int *is_on); extern "C" void cheats_set(int i, int is_on);   /* (CHEAT-01: cheats.c) */
+-static void page_game(void) {
+-	prefs_load();
+-	if (!ui::rows_begin("game")) return;
+-	ui::row(ui_tr("game.fps"), ui_tr("game.fps_help"), note_flt("frame_rate", P.fr));
++static void frame_rate_row(void) {   /* (VK3 patch 0020) one row for the pages Game and Extras */
++	ui::row(ui_tr("game.fps_exp"), ui_tr("game.fps_help"), note_flt("frame_rate", P.fr));
+ 	{	/* only the rates this game's pack allows (RECOMP_FRAME_RATES; frame_rates.h), the one it runs at selected */
+ 		int l[FR_N], n = fr_list(display_frame_rates_allowed(), l), cur = fr_effective(P.fr, display_frame_rates_allowed()), v = 0;
+ 		const char *names[FR_N]; for (int i = 0; i < n; i++) { names[i] = l[i] >= FR_UNLOCKED_RATE ? ui_tr("game.fps_unlocked") : fr_name(l[i]); if (l[i] == cur) v = i; }
+@@ -614,6 +612,11 @@ static void page_game(void) {
+ 			char h[160]; std::snprintf(h, sizeof h, ui_tr("game.fps_fast"), w);
+ 			ImGui::PushTextWrapPos(0.0f); ImGui::TextColored(ui::warn, "%s", h); ImGui::PopTextWrapPos();
+ 		} }
++}
++static void page_game(void) {
++	prefs_load();
++	if (!ui::rows_begin("game")) return;
++	frame_rate_row();
+ 	{	/* (GAME-LANG) the Vita system language games see (game_lang.h; apputil.c reads it once, at the game's start) */
+ 		char cur[16]; settings_str("game_lang", "auto", cur, sizeof cur);
+ 		ui::row(ui_tr("game.lang"), ui_tr("game.lang_help"), note_s("game_lang", ui_tr("mark.after_restart")));
+@@ -904,8 +907,10 @@ static void version_line(char *out, size_t n) {
+ 	if (right[0]) snprintf(out + strlen(out), n - strlen(out), "%s%s", out[0] ? " · " : "", right);
+ }
+ static void page_extras(void) {   /* (VK3 patch 0017) what the PC version adds, in one place: the game's own options and sliders (its hooks), the fast-forward */
++	prefs_load();
+ 	section_label("Game");
+ 	if (ui::rows_begin("extras-g")) {
++		frame_rate_row();
+ 		if (game_kbm_slider_count) for (int i = 0, n = game_kbm_slider_count(); i < n; i++) {
+ 			const char *key = ""; float lo = 0, hi = 1, def = 0; const char *label = game_kbm_slider(i, &key, &lo, &hi, &def);
+ 			float v = (float)settings_float(key, def);
+diff --git a/runtime/ui/ui_text.c b/runtime/ui/ui_text.c
+index 75c3671..f3acd6a 100644
+--- a/runtime/ui/ui_text.c
++++ b/runtime/ui/ui_text.c
+@@ -33,7 +33,7 @@ static const Str catalog[] = {
+ 	{"blurb.performance", "Frame rate and on-screen stats", "Bildrate und Statistiken auf dem Bildschirm"},
+ 	{"blurb.game", "Frame rate, view and detail options, volume", "Bildrate, Sicht und Detailoptionen, Lautstärke"},
+ 	{"blurb.controls", "Keyboard, mouse, controller, gyro and camera", "Tastatur, Maus, Controller, Gyroskop und Kamera"},
+-	{"blurb.extras", "What the PC version adds: camera, combat, fast-forward", "Was die PC-Version hinzufügt: Kamera, Kampf, Zeitraffer"},
++	{"blurb.extras", "What the PC version adds: frame rate, camera, combat, fast-forward", "Was die PC-Version hinzufügt: Bildrate, Kamera, Kampf, Zeitraffer"},
+ 	{"blurb.help", "Shortcuts and about", "Tastenkürzel und Über"},
+ 	{"header.paused", "Paused", "Pausiert"},
+ 	{"header.resume", "Resume", "Weiter"},
+@@ -189,8 +189,9 @@ static const Str catalog[] = {
+ 	{"ctrl.shortcuts", "Keyboard shortcuts", "Tastenkürzel"},
+ 	/* the Game page */
+ 	{"game.fps", "Frame rate", "Bildrate"},
++	{"game.fps_exp", "Frame rate (Experimental)", "Bildrate (Experimentell)"},   /* (VK3 patch 0020) */
+ 	{"game.fps_unlocked", "Unlocked", "Unbegrenzt"},
+-	{"game.fps_help", "How many frames a second the game draws. Above 30 the picture moves more smoothly; the best choice is your screen's own rate. Unlocked: as many as the PC manages.", "Wie viele Bilder pro Sekunde das Spiel zeichnet. Über 30 bewegt sich das Bild flüssiger; am besten passt die Bildrate des Bildschirms. Unbegrenzt: so viele, wie der PC schafft."},
++	{"game.fps_help", "How many frames a second the game draws. 30 is the game's own rate. Above 30 is experimental: the picture moves more smoothly, but something in the game may misbehave; if it does, go back to 30. Unlocked: as many as the PC manages.", "Wie viele Bilder pro Sekunde das Spiel zeichnet. 30 ist die eigene Bildrate des Spiels. Mehr als 30 ist experimentell: das Bild bewegt sich flüssiger, aber im Spiel kann etwas nicht stimmen; dann zurück auf 30. Unbegrenzt: so viele, wie der PC schafft."},
+ 	{"game.fov", "Field of view", "Sichtfeld"},
+ 	{"game.fov_help", "A wider view. 1.00× is the game's original.", "Ein weiteres Sichtfeld. 1,00× ist das Original des Spiels."},
+ 	{"game.view", "View distance", "Sichtweite"},

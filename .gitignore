@@ -1,0 +1,31 @@
+# Only our own code, packs, patches, translation text and documents are kept here.
+# Nothing from the game or the firmware: never add game files, dumps, saves or screenshots.
+
+# third-party tools, Nativ and its library (decrypted game, firmware, builds)
+/external/
+# our working data: Ghidra project (game code), saves, extracted archives, frame dumps
+/work/
+# run logs and screenshots of the game
+/logs/
+
+# game files that must never land here by accident
+*.elf
+*.self
+*.bin
+*.vpk
+*.pkg
+*.psarc
+*.xbb
+*.pp
+*.tex
+*.csh
+*.ppm
+*.rdc
+*.sav
+
+# Python caches
+__pycache__/
+*.pyc
+
+# local Claude settings
+.claude/settings.local.json

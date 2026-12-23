@@ -1,0 +1,44 @@
+--- a/runtime/ui/window.c
++++ b/runtime/ui/window.c
+@@ -1534,7 +1534,6 @@
+ 				continue;
+ 			}
+ 			if (e.type == SDL_EVENT_KEY_DOWN && !e.key.repeat && e.key.key == SDLK_F12) { extern void gfxcap_request(void); gfxcap_request(); fprintf(stderr, "capture requested (F12)\n"); }
+-			if (e.type == SDL_EVENT_KEY_DOWN && !e.key.repeat && e.key.key == SDLK_F1) metrics_osd_cycle();
+ 			if (e.type == SDL_EVENT_KEY_DOWN && !e.key.repeat && e.key.key == SDLK_F5) {   /* a marker in the log: "that just happened" for a bug report (a doubled voice line, a glitch) */
+ 				static int n; n++; extern uint64_t display_frames(void);
+ 				fprintf(stderr, "user mark %d at frame %llu\n", n, (unsigned long long)display_frames());
+@@ -1548,9 +1547,9 @@
+ 				if (window_f9) window_f9(); else fprintf(stderr, "F9: count windows need the verify build (vitarecomp build <title> verify)\n");
+ 			}
+ 			if (e.type == SDL_EVENT_KEY_DOWN && !e.key.repeat && e.key.key == SDLK_F8) raw_look_toggle();   /* the experimental raw mouse look (hooks.c) */
+-			if (e.type == SDL_EVENT_KEY_DOWN && !e.key.repeat && e.key.key == SDLK_F4) { extern void gfx_gpu_fsr_toggle(void); gfx_gpu_fsr_toggle(); }   /* FSR 3.1 anti-aliasing off and on, live (RECOMP_FSR: gfx_gpu.c) */
+ 			if (e.type == SDL_EVENT_KEY_DOWN && !e.key.repeat && e.key.key == SDLK_F7) { extern void camera_light_toggle(void); camera_light_toggle(); }   /* the rear camera's lamp (camera.c: Uncharted's hold-it-to-the-light puzzles) */
+-			if (e.type == SDL_EVENT_KEY_DOWN && !e.key.repeat && e.key.key == SDLK_F2) { extern void gfx_gpu_render_scale_cycle(void); gfx_gpu_render_scale_cycle(); }   /* the GPU backend's internal resolution, 1x -> 2x -> ... -> 6x, from the next frame */
++			/* (VK3 patch 0009) no F1 / F2 / F4 shortcuts (the frame counter, the render scale, FSR): the F10 menu has them, and
++			 * F1-F4 are the game's (the second command set) */
+ 			if ((e.type == SDL_EVENT_KEY_DOWN && !e.key.repeat) || e.type == SDL_EVENT_KEY_UP) {   /* the bound keys (kb_binds) */
+ 				int i = kb_find(e.key.key), dn = e.type == SDL_EVENT_KEY_DOWN;
+ 				if (i >= 0) {
+--- a/runtime/ui/ui_text.c
++++ b/runtime/ui/ui_text.c
+@@ -228,7 +228,7 @@
+ 	{"game.volume", "Volume", "Lautstärke"},
+ 	/* the Performance page */
+ 	{"perf.osd", "On-screen stats", "Statistiken im Bild"},
+-	{"perf.osd_help", "Frame rate and timings shown over the game. F1 switches through them.", "Bildrate und Zeiten über dem Spiel. F1 schaltet durch."},
++	{"perf.osd_help", "Frame rate and timings shown over the game.", "Bildrate und Zeiten über dem Spiel."},
+ 	{"perf.osd_full", "All", "Alle"},
+ 	{"perf.fps_now", "Frame rate now", "Bildrate jetzt"},
+ 	/* the Display page */
+@@ -260,8 +260,8 @@
+ 	{"display.window_size", "Window size", "Fenstergröße"},
+ 	{"display.window_size_help", "The window at a multiple of the Vita's 960 × 544.", "Das Fenster in einem Vielfachen der 960 × 544 der Vita."},
+ 	{"display.aa", "Anti-aliasing", "Kantenglättung"},
+-	{"display.aa_fsr_help", "Smooths jagged edges. FXAA: a light pass on the finished frame. FSR 3.1 (experimental): AMD's temporal anti-aliasing on the 3D world, steadier and cleaner, at a GPU cost; some surfaces may still shimmer (F4 compares it live).",
+-	 "Glättet gezackte Kanten. FXAA: ein leichter Durchlauf über das fertige Bild. FSR 3.1 (experimentell): AMDs zeitliche Kantenglättung für die 3D-Welt, ruhiger und sauberer, auf Kosten der GPU; manche Flächen können noch flimmern (F4 vergleicht live)."},
++	{"display.aa_fsr_help", "Smooths jagged edges. FXAA: a light pass on the finished frame. FSR 3.1 (experimental): AMD's temporal anti-aliasing on the 3D world, steadier and cleaner, at a GPU cost; some surfaces may still shimmer.",
++	 "Glättet gezackte Kanten. FXAA: ein leichter Durchlauf über das fertige Bild. FSR 3.1 (experimentell): AMDs zeitliche Kantenglättung für die 3D-Welt, ruhiger und sauberer, auf Kosten der GPU; manche Flächen können noch flimmern."},
+ 	{"display.aa_help", "Smooths jagged edges (FXAA).", "Glättet gezackte Kanten (FXAA)."},
+ 	{"display.aa_fsr", "FSR 3.1 (experimental)", "FSR 3.1 (experimentell)"},
+ 	{"display.sharpening", "Sharpening", "Schärfung"},

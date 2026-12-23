@@ -1,0 +1,61 @@
+VK3 patch 0027: a folder with a comma in its name: RECOMP_MODULES is a list by ";" now, as RECOMP_LOAD_MODULES is; by "," the path was cut and the game did not start.
+diff --git a/pipeline/appimage.py b/pipeline/appimage.py
+--- a/pipeline/appimage.py
++++ b/pipeline/appimage.py
+@@ -44,7 +44,7 @@
+              'mkdir -p "$D/fs" "$D/captures" && ln -sfn "$G/app0" "$D/fs/app0" && cd "$D" || exit 1',
+              '[ -f session.log ] && mv -f session.log session.prev.log']
+     for k, v in env: lines.append(f"export {k}={val(v)}")
+-    if modules: lines.append('export RECOMP_MODULES="' + ",".join("$G/" + m for m in modules) + '"')
++    if modules: lines.append('export RECOMP_MODULES="' + ";".join("$G/" + m for m in modules) + '"')
+     if load_modules: lines.append('export RECOMP_LOAD_MODULES="' + ";".join(f"{p}=$G/{m}" for p, m in load_modules) + '"')
+     lines.append(f'exec "$G/{exe}" "$G/{image}" {entry} "${{NATIV_IMPORT_BUDGET:-{budget}}}" 2>session.log')
+     return "\n".join(lines) + "\n"
+diff --git a/pipeline/portable.py b/pipeline/portable.py
+--- a/pipeline/portable.py
++++ b/pipeline/portable.py
+@@ -48,7 +48,7 @@
+              'if exist "%D%\\session.log" move /Y "%D%\\session.log" "%D%\\session.prev.log" >nul',
+              'set "PATH=%G%;%PATH%"']
+     for k, v in env: lines.append(f'set "{k}={v}"')
+-    if modules: lines.append('set "RECOMP_MODULES=' + ",".join("%G%\\" + m for m in modules) + '"')
++    if modules: lines.append('set "RECOMP_MODULES=' + ";".join("%G%\\" + m for m in modules) + '"')
+     if load_modules: lines.append('set "RECOMP_LOAD_MODULES=' + ";".join(f"{p}=%G%\\{m}" for p, m in load_modules) + '"')
+     lines += ['set "F=%~1"', f'if "%F%"=="" set "F={budget}"',
+               'cd /d "%D%"', f'"%G%\\{exe}" "%G%\\{image}" {entry} %F% 2>session.log', "endlocal"]
+diff --git a/pipeline/vitarecomp.py b/pipeline/vitarecomp.py
+--- a/pipeline/vitarecomp.py
++++ b/pipeline/vitarecomp.py
+@@ -614,7 +614,7 @@
+         self.ALL = self.MODS + self.LMODS
+         if self.MODS:
+             ENV["RECOMP_MODULE_BASES"] = " ".join(os.path.join(self.OUT, "mod_" + m) for m in self.ALL)
+-            ENV["RECOMP_MODULES"] = ",".join(os.path.join(self.OUT, m + ".img") for m in self.MODS)
++            ENV["RECOMP_MODULES"] = ";".join(os.path.join(self.OUT, m + ".img") for m in self.MODS)
+         else:
+             ENV.pop("RECOMP_MODULE_BASES", None); ENV.pop("RECOMP_MODULES", None)
+         if self.LMODS:
+@@ -1564,7 +1564,7 @@
+     if os.path.isfile(shipped): assets.append((shipped, "shaders.txt"))
+     env = [tuple(w.partition("=")[::2]) for w in g.RUN_ENV.split() if "=" in w]
+     env += [(k, v) for k, v in play_fixed_env(g, "$FILES/shaders.txt") if k != "RECOMP_ICON"]
+-    if g.MODS: env.append(("RECOMP_MODULES", ",".join(f"$FILES/{m}.img" for m in g.MODS)))
++    if g.MODS: env.append(("RECOMP_MODULES", ";".join(f"$FILES/{m}.img" for m in g.MODS)))
+     if g.LMODS: env.append(("RECOMP_LOAD_MODULES", ";".join(f"{g.LPATH[m]}=$FILES/{m}.img" for m in g.LMODS)))
+     env += extra_env
+     work = tempfile.mkdtemp(prefix="nativ-apk-")
+diff --git a/runtime/core/main.c b/runtime/core/main.c
+--- a/runtime/core/main.c
++++ b/runtime/core/main.c
+@@ -936,9 +936,9 @@
+ 	if (!recomp_mem) { fprintf(stderr, "can't reserve the 4 GiB guest address space\n"); return 1; }
+ 	guest_heap_init();
+ 	load_image(argv[1]);
+-	if (getenv("RECOMP_MODULES")) {   /* "a.img,b.img": modules loaded with the program */
++	if (getenv("RECOMP_MODULES")) {   /* "a.img;b.img" (a folder may have a comma in its name): modules loaded with the program */
+ 		char list[4096]; snprintf(list, sizeof list, "%s", getenv("RECOMP_MODULES"));
+-		for (char *p = strtok(list, ","); p; p = strtok(0, ",")) load_image(p);
++		for (char *p = strtok(list, ";"); p; p = strtok(0, ";")) load_image(p);
+ 	}
+ 	{ extern void recomp_watch_fixed_arm(void); recomp_watch_fixed_arm(); }   /* RECOMP_WATCH_FIXED=<addr>,<len> (kernel.c) */
+ 	game_entry = strtoul(argv[2], 0, 16);

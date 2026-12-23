@@ -1,0 +1,1864 @@
+{
+ "kind": "table",
+ "tables": {
+  "": {
+   "key": 1,
+   "records": {
+    "1": {
+     "2": [
+      "81c5c727",
+      "The main job affects [Status \nParameters], [Equipment], and\n[Skills]. The sub job affects\n[Skills].",
+      1
+     ]
+    },
+    "10": {
+     "2": [
+      "a6d394d8",
+      "You can avoid battles by moving\nwhile crouched. To explore\nwithout being dragged into battle,\ntry crouching as you walk."
+     ]
+    },
+    "100": {
+     "2": [
+      "3d6b093d",
+      "A Fairy Lamp uses nectar of a Spirit\nFlower for fuel. It was named by a\npoet who saw the illuminated nectar\nfalling at night. -From Bataar's diary"
+     ]
+    },
+    "101": {
+     "2": [
+      "b324e978",
+      "Have you ever seen an Orb of Spirits?\nI heard it heals a specific disease, but\nno one knows which one. Isn't that\ninteresting? -A letter from Bataar"
+     ]
+    },
+    "102": {
+     "2": [
+      "191680a3",
+      "The vial I mistakenly opened the\nother day was a Madness Aroma.\nOh my... It's so addictive... \n-A memo from Bataar"
+     ]
+    },
+    "103": {
+     "2": [
+      "a8149ee3",
+      "We deeply apologize for the\nproblems we may have caused you.\nAbout your compensation... \n-An old letter sent to Bataar"
+     ]
+    },
+    "104": {
+     "2": [
+      "823ebe88",
+      "When I think about that person, I feel\nmy heart ache. Should I tell them how\nI feel? Me, half one thing and half\nanother? -A memo from Bataar",
+      1
+     ]
+    },
+    "105": {
+     "2": [
+      "6d530a13",
+      "Martina: A Halfling clerk with a\nround face. Due to her well-mannered\nspeech, she is thought to have been\na maid for a noble house.",
+      1
+     ]
+    },
+    "106": {
+     "2": [
+      "fa46ab56",
+      "A maid must be light and graceful.\nBut she must also laugh naturally\nand easily. That is what my master\ntold me. -A letter from Martina."
+     ]
+    },
+    "107": {
+     "2": [
+      "cf8fd47d",
+      "I am good at making tea. If it is all\nright with you, shall I prepare you a\ncup of tea for your next visit?\n-A letter from Martina"
+     ]
+    },
+    "108": {
+     "2": [
+      "827ec523",
+      "I used to clean rooms regularly in my\nhomeland. The chief maid would\nscold me if I left any dust on the\nfurniture. -A letter from Martina"
+     ]
+    },
+    "109": {
+     "2": [
+      "66097294",
+      "We have returned your letter because\nthe country on the address does not\nexist. Please confirm the address and\nresend. -A letter addressed to Martina"
+     ]
+    },
+    "11": {
+     "2": [
+      "afcfede7",
+      "Provoking enemies will draw their\nattention. Provoking an enemy can\nsave a party member from danger."
+     ]
+    },
+    "110": {
+     "2": [
+      "46723905",
+      "Am I a doll? Or am I a human? \n-An unfinished letter on a clerk's\ndesk.",
+      1
+     ]
+    },
+    "111": {
+     "2": [
+      "9bedf3e3",
+      "Some customers at the clinic want to\nchange their faces because they got\ninto trouble with a Family, some are\njust rich and perverted."
+     ]
+    },
+    "112": {
+     "2": [
+      "a24556c9",
+      "Think about a clerk's hobbies when\ngiving her a present. The right one\nis sure to make her smile, although\nsome girls have no expression..."
+     ]
+    },
+    "113": {
+     "2": [
+      "eaf7d582",
+      "Changing one's face or sex isn't done\nby medicine. There is no cutting or\nsewing. It's over before you know it.\nRumor calls it ancient witchcraft.",
+      1
+     ]
+    },
+    "114": {
+     "2": [
+      "08296afa",
+      "At Happy Anatomy Clinic, one can\nchange faces, increase abilities, or\nchange gender."
+     ]
+    },
+    "115": {
+     "2": [
+      "0ca3e231",
+      "Isabelle: A human clerk who is\ninterested in people's bodies. She is\npolite and loves her job, but there is\nsomething a little strange about her."
+     ]
+    },
+    "116": {
+     "2": [
+      "604a1c0e",
+      "When injured, please do not recklessly\ntend to your own wounds. Not only\nwill it get worse, it can also leave a\npermanent scar. -A letter from Isabelle"
+     ]
+    },
+    "117": {
+     "2": [
+      "8e5a031c",
+      "We often use Foreign Boxes in the\nclinic...as a box in which we preserve\nbody parts in formaldehyde.\n-A letter from Isabelle"
+     ]
+    },
+    "118": {
+     "2": [
+      "c865c6e8",
+      "You haven't changed your mind yet?\nPlease let me examine your body. I'm\nworried about you... \n-A letter from Isabelle"
+     ]
+    },
+    "119": {
+     "2": [
+      "2974a113",
+      "Have you heard of an After-Life Kit?\nIt's useful for taxidermy.\n-A letter from Isabelle"
+     ]
+    },
+    "12": {
+     "2": [
+      "e8af930f",
+      "To use [Skills], [Items], or [Sub\nActions] during combat, set them\nto Command Slots in the Slots\nsubscreen of the Camp Menu."
+     ]
+    },
+    "120": {
+     "2": [
+      "5c17c9ec",
+      "...I cannot forget that color. A world\ncolored in deep crimson... It melts my\nheart and body... \n-A memo from Isabelle"
+     ]
+    },
+    "121": {
+     "2": [
+      "9c75e1d5",
+      "Monfu: A typical Dwarf clerk. She's\ngot a very twisted mind, and there\nis no match for her laziness."
+     ]
+    },
+    "122": {
+     "2": [
+      "a765ad5f",
+      "Serving customers sucks! Go, like, talk\nto another clerk. Later. \n-A crumpled letter from Monfu"
+     ]
+    },
+    "123": {
+     "2": [
+      "c0eb4809",
+      "You got, like, nothing to do? I don't\nhave time to talk with you. I got a\nlot of things to do. \n-A crumpled letter from Monfu"
+     ]
+    },
+    "124": {
+     "2": [
+      "4405cd26",
+      "My disease has got, like, nothing to\ndo with you, so don't be so down.\nI'm fine.\n-A crumpled letter from Monfu"
+     ]
+    },
+    "125": {
+     "2": [
+      "f2532932",
+      "I'm not, like, expecting this medicine\nto work. But the owner said it would,\nso maybe I'll get lucky this time.\n-A crumpled letter from Monfu"
+     ]
+    },
+    "126": {
+     "2": [
+      "0a8ea803",
+      "You're so strong. Every time I look\nat you, I feel, like, encouraged...\nWhat am I writing?\n-A crumpled letter from Monfu"
+     ]
+    },
+    "127": {
+     "2": [
+      "2a0784dd",
+      "Lisa: A human clerk with a mature\nattitude. She may treat you like a\nchild, but if you like being pampered,\ndon't hesitate to request her."
+     ]
+    },
+    "128": {
+     "2": [
+      "f78c3678",
+      "Thank you for choosing me. I was\nso happy to see you. Please come\nagain. Promise me you will.\n-A letter from Lisa"
+     ]
+    },
+    "129": {
+     "2": [
+      "b99458db",
+      "Sorry about earlier. That was my\nfault, wasn't it? I'd be so happy if you\ncame to see me again.\n-A letter from Lisa",
+      1
+     ]
+    },
+    "13": {
+     "2": [
+      "0d714474",
+      "When there are multiple members in\nyour clan, switch between the\ncharacter you control with the Select\nbutton."
+     ]
+    },
+    "130": {
+     "2": [
+      "00fe01eb",
+      "You are so sweet. I almost cried.\nNext time you come, I will do my\nbest to serve you. \n-A letter from Lisa"
+     ]
+    },
+    "131": {
+     "2": [
+      "9eeffeb1",
+      "I am sorry about the gloomy story.\nI just wanted you to know. I will be\nso happy if you come see me again.\n-A letter from Lisa"
+     ]
+    },
+    "132": {
+     "2": [
+      "8140a9a9",
+      "It is time to stop being dragged\nabout by my memories, right...?\nI should put an end to this.\n-A letter from Lisa"
+     ]
+    },
+    "133": {
+     "2": [
+      "1ae7e37f",
+      "Edith: A Halfling clerk with no\nconfidence in herself. Some people\nfind that adorable and really want\ninjections from her."
+     ]
+    },
+    "134": {
+     "2": [
+      "020426c4",
+      "Um...did I burn your face? I am\nterribly sorry. I will be more careful\nnext time.\n-A letter from Edith"
+     ]
+    },
+    "135": {
+     "2": [
+      "4ebb0330",
+      "I am sorry I screamed so suddenly.\nI have caused you trouble again.\nI am terribly sorry.\n-A letter from Edith"
+     ]
+    },
+    "136": {
+     "2": [
+      "b239d12a",
+      "You are the first one I told about\nmy true feelings. I just wanted\nyou to know how I think. That is all.\n-A letter from Edith"
+     ]
+    },
+    "137": {
+     "2": [
+      "c7229bd0",
+      "When I think of you, I cannot stop\nworrying. Please do not go anywhere\nwithout telling me.\n-A letter from Edith"
+     ]
+    },
+    "138": {
+     "2": [
+      "6643edb4",
+      "I have decided. I must change as well.\n-A letter from Edith"
+     ]
+    },
+    "139": {
+     "2": [
+      "ee8137ea",
+      "Hippolyta: A rare Nightmare clerk. Be\ncareful not to get taken in by her\ndark blue skin."
+     ]
+    },
+    "14": {
+     "2": [
+      "1155e238",
+      "Do not forget to boost your stats after\nleveling up. Increase abilities in the\nStats subscreen of the Camp Menu."
+     ]
+    },
+    "140": {
+     "2": [
+      "7e95ee91",
+      "Ms. Hippolyta will conduct an\nexperiment today. Please do not go\nnear the laboratory. -A letter from the\nclinic director to all nurses"
+     ]
+    },
+    "141": {
+     "2": [
+      "97728f11",
+      "People don't drastically change their\nfaces these days. They only do parts,\nleaving something to remind them of\nthemselves. -A letter from Hippolyta"
+     ]
+    },
+    "142": {
+     "2": [
+      "c1634846",
+      "For my experiments, I need some\ncatalysts. It'll help tremendously if\nyou bring me some Fairy Tears.\n-A letter from Hippolyta"
+     ]
+    },
+    "143": {
+     "2": [
+      "dfa15e1c",
+      "Robots are literally made of\niron parts, but blood circulates in\ntheir bodies, just like us. I wonder\nwhy? -A letter from Hippolyta.",
+      1
+     ]
+    },
+    "144": {
+     "2": [
+      "c88bd607",
+      "Among all races, humans have the\nmost complicated soul. They're the\nmost fragile, too.\n-Letter from Hippolyta"
+     ]
+    },
+    "145": {
+     "2": [
+      "b7d8a031",
+      "Jeanne: Even though she is an Elf,\nshe is humble and easy to get along\nwith."
+     ]
+    },
+    "146": {
+     "2": [
+      "a13ba4a4",
+      "I, Jeanne, hereby confess to having\nintimate relations with a married\nman when I worked at a hospital.\n-Carefully written letter from Jeanne"
+     ]
+    },
+    "147": {
+     "2": [
+      "c04c8ef9",
+      "I, Jeanne, hereby confess to\nmistakenly _____ a patient in surgery\nwhen I worked at the hospital.\n-Partially erased letter from Jeanne"
+     ]
+    },
+    "148": {
+     "2": [
+      "3ef48ac2",
+      "I, Jeanne, hereby confess that I have\ngotten into dark magic and performed\nnumerous illegal medical experiments.\n-Carefully written letter from Jeanne"
+     ]
+    },
+    "149": {
+     "2": [
+      "a302f079",
+      "I, Jeanne, hereby confess that a\ncolleague from the clinic I work at\nand I --\n-Torn letter from Jeanne"
+     ]
+    },
+    "15": {
+     "2": [
+      "6a997cd5",
+      "Skill Bonus Points are earned by\ndefeating enemies. These points are\nused to learn new skills."
+     ]
+    },
+    "150": {
+     "2": [
+      "8911ba86",
+      "I, Jeanne, hereby confess my heart\nis leaning more toward you than my\ngoddess, Artina. Forgive me, my lady.\n-Carefully written letter from Jeanne"
+     ]
+    },
+    "151": {
+     "2": [
+      "9d4271d3",
+      "The Nobles' Hall is the most peaceful\npart of the prison, due to the presence\nof private guards. Many in the Lower\nSlums are eager to do such work.",
+      1
+     ]
+    },
+    "152": {
+     "2": [
+      "13b4a9f5",
+      "Not everyone on the Nobles' Hall is\na nobleman. Many bought their\nstatus with money or shady dealings.\nNo one in Carceron is innocent."
+     ]
+    },
+    "153": {
+     "2": [
+      "046ac514",
+      "Murders and robberies occur in the\nLower Slums every day. Your life and\nproperty are yours alone to protect.\nThat is the law you must live by."
+     ]
+    },
+    "154": {
+     "2": [
+      "ff97881c",
+      "To gather information, check the\nLower Slums first. They always pay\nattention to the latest news down\nthere. They need it to survive."
+     ]
+    },
+    "155": {
+     "2": [
+      "bae31493",
+      "Some of the items sold at the stores\nin the Lower Slums are stolen. But\nthat also means there are some\nitems you cannot get anywhere else."
+     ]
+    },
+    "156": {
+     "2": [
+      "5843b8d9",
+      "The Families run many underground\noperations in the Lower Slums. They\ntrade not just with imperial nobles,\nbut with the Alliance forces as well."
+     ]
+    },
+    "157": {
+     "2": [
+      "12daf69f",
+      "In the Lower Slums, one can take\nquests, buy items, and increase status.\nHowever, the quality is poor compared\nto the Light District."
+     ]
+    },
+    "158": {
+     "2": [
+      "205d1033",
+      "The Good Talent Agency deals in\nhuman trafficking under the Marcello\nFamily. Be careful on the back streets,\nor you may also wind up for sale."
+     ]
+    },
+    "159": {
+     "2": [
+      "40332281",
+      "The Mark of Death is a black magic\nused against those who defy orders.\nOnce active, pain spreads throughout\nthe victim's body until they die."
+     ]
+    },
+    "16": {
+     "2": [
+      "aa90e5a5",
+      "To learn new skills, go to the Learn\nSkill screen in the Camp Menu. When\nyou build up Skill Bonus Points, don't\nforget to use them."
+     ]
+    },
+    "160": {
+     "2": [
+      "ec67886f",
+      "The Mark of Death looks like a\nnormal tattoo, but when activated, a\nmagic circle floats above the body and\na strange glow is emitted."
+     ]
+    },
+    "161": {
+     "2": [
+      "9c842f98",
+      "The Mark of Death can also erase a\nperson's mind. The caster can choose\nmemories to delete or even take full\ncontrol. It is truly a fearsome curse."
+     ]
+    },
+    "162": {
+     "2": [
+      "2fe4aee6",
+      "W. Flockhart's race and appearance is\nunknown. It is said that Flockhart\ncommitted all of mankind's crimes in\norder to obtain a secret treasure."
+     ]
+    },
+    "163": {
+     "2": [
+      "2f6205f6",
+      "The crimes of W. Flockhart are still\npassed down as lore in each land.\nRobbery, fraud, adultery and murder:\neach sin is inscribed in history."
+     ]
+    },
+    "164": {
+     "2": [
+      "3e0f8ebf",
+      "W. Flockhart's first crime was the\npetty theft of an apple. This\ninsignificant act was his first step\ntoward an unfathomable treasure."
+     ]
+    },
+    "165": {
+     "2": [
+      "a1d1ad3c",
+      "Many tales of W. Flockhart are likely\nuntrue. One claims Flockhart cavorted\nwith all the women of a village, from\nyoung to old, in one night."
+     ]
+    },
+    "166": {
+     "2": [
+      "a59b28b1",
+      "W. Flockhart's biggest crime was\nburning down a city with thousands\ntrapped inside its walls. Centuries\nlater, nothing grows in that place."
+     ]
+    },
+    "167": {
+     "2": [
+      "cd6c5977",
+      "Emperor Alesandro Garvanni is\nfamous as a warmonger. He is said\nto destroy entire nations in search\nof single treasures."
+     ]
+    },
+    "168": {
+     "2": [
+      "96fcd060",
+      "One story about the Emperor claims\nhe went to the frontline and killed\nover 1000 soldiers by himself to break\na stalemate in the war."
+     ]
+    },
+    "169": {
+     "2": [
+      "8a487660",
+      "Another story of the Emperor says he\nsuddenly retreated from sure victory\nduring a castle siege when he learned\nthe castle held nothing of value."
+     ]
+    },
+    "17": {
+     "2": [
+      "73572834",
+      "The Boost Gauge will reset after\nevery battle, so don't hesitate to\nuse it as much as you can."
+     ]
+    },
+    "170": {
+     "2": [
+      "b57b6181",
+      "For a few years, the Empire has been\nsending spies to Carceron. Only some\nhave been found and eliminated. One\ncan only guess the Empire's motives.",
+      1
+     ]
+    },
+    "171": {
+     "2": [
+      "f1f9aa17",
+      "Paul Dedieu came to Carceron Prison\ntwo years ago. He is an honest person\nfor a prisoner, perhaps too honest.\nNo one knows who he really is."
+     ]
+    },
+    "172": {
+     "2": [
+      "1c02c01c",
+      "The Alliance is a union of countries\nwho oppose the Beigen Empire, but\nthat is all they have in common.\nThe war will not settle their rivalries."
+     ]
+    },
+    "173": {
+     "2": [
+      "d821c981",
+      "Gaib was one of the nations destroyed\nby the Empire. Perhaps it irked the\nEmperor that such a small country\nstood up to him. No trace is left of it.",
+      1
+     ]
+    },
+    "174": {
+     "2": [
+      "400b99aa",
+      "The Marcello Family is the second\nbiggest in the prison. They recruit\nfrom other Families, so their members\noften brag about their \"chosen\" status."
+     ]
+    },
+    "175": {
+     "2": [
+      "a57fc61e",
+      "The Bartess Family is the biggest\nFamily in Carceron Prison. They\nexpanded their turf by pummeling\nall who opposed them."
+     ]
+    },
+    "176": {
+     "2": [
+      "400c08b8",
+      "Their leaders aside, the Bartess Family\nis made of the weak underlings from\ngroups they have defeated. It's their\nnumbers that make them strong."
+     ]
+    },
+    "177": {
+     "2": [
+      "461e7b44",
+      "Pal's Droplet, the Gem of Love, was a\ntreasure of the Northern Empire. But\nwhen the Emperor took his general's\nwife, the Empress disappeared with it."
+     ]
+    },
+    "178": {
+     "2": [
+      "410e8bf9",
+      "Besides Pal's Droplet, other legendary\ngems are hidden in Carceron Prison.\nMost are stored in Family vaults, so\ndon't even think about stealing them."
+     ]
+    },
+    "179": {
+     "2": [
+      "ef41e380",
+      "Veronica's demanding nature makes\nher bodyguards want to quit at first.\nOnce they see the true kindness in\nher heart, however, they are hers."
+     ]
+    },
+    "18": {
+     "2": [
+      "b9126d3a",
+      "A successful parry fills the Boost\nGauge a lot. Don't be afraid to miss.\nMake good use of parries and Boost\nto defeat your enemies.",
+      1
+     ]
+    },
+    "180": {
+     "2": [
+      "c27ce3f7",
+      "Rumors claim W. Flockhart's Legacy\nis somewhere in Carceron Prison.\nMany have searched, but no one\neven knows what it looks like."
+     ]
+    },
+    "181": {
+     "2": [
+      "391de0d7",
+      "Some have tried to gather information\non Flockhart's Legacy to sell to\nnobles or Families. They end up dead\nwhen their info turns out to be false."
+     ]
+    },
+    "182": {
+     "2": [
+      "079e416e",
+      "Veronica's guards have all passed her\ntrials. She tells the gatekeeper not\nto kill the candidates and hires those\nthat can beat the Bartess guards."
+     ]
+    },
+    "183": {
+     "2": [
+      "2f5c4bb1",
+      "Human trafficking takes place often\nin the Lower Slums. You can go there\nfor cheap clan members, but the guild\nis the place for higher-skilled warriors."
+     ]
+    },
+    "184": {
+     "2": [
+      "bc98fb14",
+      "Carceron Prison was once a castle. Its\nmaster, James Austin, was ousted in a\nprisoner revolt some decades ago.\nSome say he died, and yet...",
+      1
+     ]
+    },
+    "185": {
+     "2": [
+      "1ad6a7e8",
+      "Carceron's castellan James Austin\nruled prisoners with an iron fist.\nWhen the Beigen Empire invaded this\nland, the prisoners cheered for joy."
+     ]
+    },
+    "186": {
+     "2": [
+      "b99956d7",
+      "The Cave of Anomaly is built like a\nmaze. Going there without proper\npreparation has led more than one\nexplorer to their death."
+     ]
+    },
+    "187": {
+     "2": [
+      "225514cb",
+      "Castellan James Austin's loyalty to\nthe Emperor may have come from\nhis passion for dark magic. Austin\nkept books on magic in his room."
+     ]
+    },
+    "188": {
+     "2": [
+      "005b82c4",
+      "The Bauer Family is unique in that\nit's made up entirely of Dwarves.\nFor that reason, they are loyal and\nnot prone to information leaks."
+     ]
+    },
+    "189": {
+     "2": [
+      "71d0f5f8",
+      "Five years ago, Henchibisi Holzing\nbegan the Holzing Family. His\nmotives are shrouded in mystery."
+     ]
+    },
+    "19": {
+     "2": [
+      "17b20333",
+      "While boosting, you can easily chain\n10 weak attacks together without\nworrying about timing."
+     ]
+    },
+    "190": {
+     "2": [
+      "80e73c63",
+      "The reason for the Bartess Family's\npower is Valerio Bartess himself. Few\ncan oppose a man strong enough\nto strangle a bear with one hand.",
+      1
+     ]
+    },
+    "191": {
+     "2": [
+      "12f0b94f",
+      "The great mage Roger Moreau has\nlived for over a thousand years. The\nreincarnation he uses to transcend\ndeath is a very rare form of magic.",
+      1
+     ]
+    },
+    "192": {
+     "2": [
+      "3dc1dc71",
+      "It is said that Roger Moreau spoke\nwith an Ancient Dragon and made its\nwisdom his own."
+     ]
+    },
+    "193": {
+     "2": [
+      "6a529491",
+      "Roger Moreau played several roles\nbehind historic events by using his\nreincarnation spell. He may have\nsupported several ancient dynasties.",
+      1
+     ]
+    },
+    "194": {
+     "2": [
+      "34c11cb3",
+      "Dragons are almost extinct. Though\nintelligent and powerful, they were\nno match for those who would sell\ntheir horns and livers for high prices."
+     ]
+    },
+    "195": {
+     "2": [
+      "a3d09aa7",
+      "Dragon horns and bones make weapons\nand tools, scales make armor, wings\nmake sails. The liver is a tonic that\ntired men crave.",
+      1
+     ]
+    },
+    "196": {
+     "2": [
+      "75a7c8bf",
+      "The Mark of Death is such a strong\nspell that only a few wizards can\ncast it. It takes many lives, or\na strong soul, to break it.",
+      1
+     ]
+    },
+    "197": {
+     "2": [
+      "7ce05217",
+      "Some ancient dragons were descended\ndirectly from the gods and more\nintelligent than men. But no dragons\nleft today are of that pure lineage."
+     ]
+    },
+    "198": {
+     "2": [
+      "4214cd1d",
+      "Valerio Bartess led the rebellion\nagainst the tyranny of the castellan,\nJames Austin. But it seems he had\nanother purpose in starting the riot.",
+      1
+     ]
+    },
+    "199": {
+     "2": [
+      "adf191fc",
+      "Valerio Bartess paid a visit to Roger\nMoreau in order to break the Mark of\nDeath. Their partnership was born\nfrom that encounter.",
+      1
+     ]
+    },
+    "2": {
+     "2": [
+      "34320f54",
+      "Some commands become much more\neffective if set to multiple Command\nSlots at once."
+     ]
+    },
+    "20": {
+     "2": [
+      "887316ba",
+      "Arena Points can be obtained through\nOnline Multiplayer Battles. Exchange\nthese points with the receptionist\nfor prizes."
+     ]
+    },
+    "200": {
+     "2": [
+      "520a0ed6",
+      "Paul Dedieu's family escaped their\nhomeland during the war. His only\ndream as a prisoner is to return to\nhis family. He is a truly honest man."
+     ]
+    },
+    "201": {
+     "2": [
+      "c8f3f0a6",
+      "\"I shall await your return with our\nchildren. The landlord, ______, is so\nkind, and Mr. ______ is...\" \n-A letter blurred by Paul's tears"
+     ]
+    },
+    "202": {
+     "2": [
+      "217d70ce",
+      "Julio and Susan were sent to Carceron\nPrison because they were actual\ncriminals. Because of that, they are\nnot cursed with the Mark of Death."
+     ]
+    },
+    "203": {
+     "2": [
+      "73518027",
+      "Carlos Sanchez is the heir to an\nimpoverished noble family. His lust\nfor fame comes from trying to\nrestore his family's reputation."
+     ]
+    },
+    "204": {
+     "2": [
+      "3c261f76",
+      "The wealthy Sanchez family was\ntoo good to survive in the war-torn\nera. A servant wasted their fortune,\nand thus Carlos trusts only himself."
+     ]
+    },
+    "205": {
+     "2": [
+      "67ffbffa",
+      "Emperor Alesandro Garvanni is a\nwarrior and a wizard who wields dark\nmagic. His improved Mark of Death\ncannot be broken, even by him."
+     ]
+    },
+    "206": {
+     "2": [
+      "22230f64",
+      "The Emperor was a student of Roger\nMoreau, but they parted ways. It is\nunknown what happened, but some\nsay Flockhart's Legacy was involved."
+     ]
+    },
+    "207": {
+     "2": [
+      "a536de66",
+      "The Emperor uses any means\nnecessary to accomplish his goals.\nHis spies are cursed with the Mark of\nDeath to prevent betrayal.",
+      1
+     ]
+    },
+    "208": {
+     "2": [
+      "e6ad48ac",
+      "Reincarnation is not easy. It is the\npeak of ordinary magic, as the Mark of\nDeath is of dark magic. Yet both toy\nwith life itself.",
+      1
+     ]
+    },
+    "209": {
+     "2": [
+      "86f9140a",
+      "Roger Moreau and his followers were\nreincarnated again and again. Each\ntime cost the lives of others. How\nmany were sacrificed?",
+      1
+     ]
+    },
+    "21": {
+     "2": [
+      "32cc8c41",
+      "There are many races in this world,\nand all live separately, but Carceron\nPrison is a unique place where all\nraces live together in close proximity."
+     ]
+    },
+    "210": {
+     "2": [
+      "dd7dbd25",
+      "The Primordial Arbor is a colossal tree\ndivided into many layers and filled\nwith monsters. Something is hidden at\nthe top, but none have reached it yet."
+     ]
+    },
+    "211": {
+     "2": [
+      "6ed64ff4",
+      "Kevin betrayed everyone, even\nRoger Moreau. He stole treasures from\nRoger's vault and disappeared without\na trace."
+     ]
+    },
+    "212": {
+     "2": [
+      "5adb8261",
+      "No one has seen Kevin for several\nyears. There is no way to know what\ngoal he was actually working toward."
+     ]
+    },
+    "213": {
+     "2": [
+      "59b456c6",
+      "Now that I've quit being a thief,\nthe guilt is finally gone. I can look\nthe kids in the eye.\n--A letter Cindy slipped you",
+      1
+     ]
+    },
+    "214": {
+     "2": [
+      "66bf3687",
+      "They say he got into trouble with the\none he was guarding and went\nmissing. ...I wonder where he went...\n--A letter Jade slipped you",
+      1
+     ]
+    },
+    "215": {
+     "2": [
+      "ae989efe",
+      "I've already chosen you.\nYou have to take responsibility...\nYou do know that, don't you?\n--A letter from Brigida",
+      1
+     ]
+    },
+    "216": {
+     "2": [
+      "8f1ccae5",
+      "We'll always be together from now on.\nI'll follow you even if you say no.\nThat's okay, right?\n--A letter from Togus",
+      1
+     ]
+    },
+    "217": {
+     "2": [
+      "f41f883b",
+      "I don't have enough to open my shop.\nI have to save much, much more.\nPlease help me.\n--A letter from Celia",
+      1
+     ]
+    },
+    "218": {
+     "2": [
+      "f3e490b9",
+      "...Life with you...\n...is so much fun...\n......\n--A letter from Isolde",
+      1
+     ]
+    },
+    "219": {
+     "2": [
+      "1f34d3d2",
+      "You're the best cover I could ask for.\nAs long as I'm around, I'll give you\nthe best time of your life!\n--A letter from Gilberte",
+      1
+     ]
+    },
+    "22": {
+     "2": [
+      "b02f4841",
+      "Elves and Nightmares are said to\nshare a common ancestor. They have\nsimilar ears, similar isolated lifestyles...\nand a similar hatred for one another."
+     ]
+    },
+    "220": {
+     "2": [
+      "86bef855",
+      "Since I went to that place with you,\nI feel something in me has changed.\nI'm counting on you from now on, too.\n--A letter from Elide",
+      1
+     ]
+    },
+    "221": {
+     "2": [
+      "3a7389b8",
+      "I no longer have anything that I could\ncall a fortune, but in return......\nI got to meet you.\n--A letter Margarita slipped you",
+      1
+     ]
+    },
+    "222": {
+     "2": [
+      "f6108fe1",
+      "From now on, you'll be with me.\nI'll follow you anywhere.\nYes... anywhere......\n--A letter from Tina",
+      1
+     ]
+    },
+    "223": {
+     "2": [
+      "76806eac",
+      "I feel better now that I've told you.\nThank you for accepting me.\nLet's stay good to each other.\n--A letter from Bataar",
+      1
+     ]
+    },
+    "224": {
+     "2": [
+      "0a937d4b",
+      "Even a doll is happy to be of use to\nyou. That is how I feel now.\nI will always be by your side.\n--A letter from Martina",
+      1
+     ]
+    },
+    "225": {
+     "2": [
+      "34f4c6a6",
+      "Just admiring your body fulfills\nmy desires...\nShow me more... and more...\n--A letter from Isabelle",
+      1
+     ]
+    },
+    "226": {
+     "2": [
+      "9cb6f87b",
+      "I'm, like, so glad I joined you.\nIt's so much fun.\nI never wanna go back to the shop.\n--A crumpled letter from Monfu",
+      1
+     ]
+    },
+    "227": {
+     "2": [
+      "dd39f86f",
+      "Every day's been fun since I fell for\nyou. You're what your big sister lives\nfor, so don't you go and die, okay?\n--A letter from Lisa",
+      1
+     ]
+    },
+    "228": {
+     "2": [
+      "5bc9ed76",
+      "I can go on living because you\nare here...\nLately I've come to think so.\n--A letter from Edith",
+      1
+     ]
+    },
+    "229": {
+     "2": [
+      "a9bf43ce",
+      "The new specimen is wonderful... More\nthan anything I've ever seen... I must\nspend my whole life studying it. --A\nscrap of paper Hippolyta dropped",
+      1
+     ]
+    },
+    "23": {
+     "2": [
+      "423dbd20",
+      "Size aside, Halflings and Dwarves are\nquite different. Halflings are cheerful\nand Dwarves cranky. Females of\nboth races are popular as clerks."
+     ]
+    },
+    "230": {
+     "2": [
+      "c806e3ed",
+      "The goddess has given me leave\nto be with you.\nWe will always be together now.\n--A neatly written letter from Jeanne",
+      1
+     ]
+    },
+    "231": {
+     "2": [
+      "24ce04f2",
+      "Cecilia: for those who want a proud\nangel. She may say no with her lips,\nbut she has the skill to satisfy you.",
+      1
+     ]
+    },
+    "232": {
+     "2": [
+      "c8b2f7e0",
+      "To frequent a shop like this...\nWhat a filthy human you are.\nYou need not come anymore!\n--A letter from Cecilia",
+      1
+     ]
+    },
+    "233": {
+     "2": [
+      "354cb295",
+      "Have you no pride? To touch my body\nin such a way... How filthy.\nYou need never come again.\n--A letter from Cecilia",
+      1
+     ]
+    },
+    "234": {
+     "2": [
+      "15b4fa27",
+      "Would you come to the shop again?\nDo not get the wrong idea. I merely\nhave no one to talk to.\n--A letter from Cecilia",
+      1
+     ]
+    },
+    "235": {
+     "2": [
+      "d4d90999",
+      "When you do not request me,\nI am... terribly bored. Would you\ncome as soon as you can?\n--A letter from Cecilia",
+      1
+     ]
+    },
+    "236": {
+     "2": [
+      "593c78a9",
+      "I am your partner.\nI will not give you up to anyone.\nWe shall always be together.\n--A letter from Cecilia",
+      1
+     ]
+    },
+    "237": {
+     "2": [
+      "24c23140",
+      "I can no longer...\nlive without you...\nWhat will you do about it?\n--A letter from Cecilia",
+      1
+     ]
+    },
+    "238": {
+     "2": [
+      "fefd0cc1",
+      "Sasha: a human girl with a mysterious\ngaze. Guests love her for her\nfortune-telling, too.",
+      1
+     ]
+    },
+    "239": {
+     "2": [
+      "8b15dc24",
+      "Thank you for requesting me.\nIf you keep coming, I'll tell your\nfortune, just as I promised.\n--A letter from Sasha",
+      1
+     ]
+    },
+    "24": {
+     "2": [
+      "3fe3706e",
+      "Beasts are a strange race of humans\nwith animal-like features and quick\nreflexes. Rumor has it they were\ncreated in a magical experiment."
+     ]
+    },
+    "240": {
+     "2": [
+      "51efeb86",
+      "I'm sorry I stopped in the middle.\nMy head suddenly started to hurt...\nI'd be happy if you came again.\n--A letter from Sasha",
+      1
+     ]
+    },
+    "241": {
+     "2": [
+      "998947a8",
+      "...That never happened before...\nWho are you?\n--A letter from Sasha",
+      1
+     ]
+    },
+    "242": {
+     "2": [
+      "4e7d9870",
+      "Thanks to you, all my memories are\nback. But I regret it... If I had known...\n--A letter from Sasha",
+      1
+     ]
+    },
+    "243": {
+     "2": [
+      "715d2bd1",
+      "Do you remember your promise?\nIf you break it......I'll take your soul.\nHeheheh... Just kidding.\n--A letter from Sasha",
+      1
+     ]
+    },
+    "244": {
+     "2": [
+      "87004185",
+      "Haah... When I'm in your arms,\nI stop caring about the past.\nYou're a sinful one...\n--A letter from Sasha",
+      1
+     ]
+    },
+    "245": {
+     "2": [
+      "f63cc091",
+      "Diva: for those who want a friendly\nangel. But be careful: if she likes you\ntoo much, she will wring you dry.",
+      1
+     ]
+    },
+    "246": {
+     "2": [
+      "706cc746",
+      "You look so delicious...\nJust touching you drives me wild.\n--A suspicious letter from Diva",
+      1
+     ]
+    },
+    "247": {
+     "2": [
+      "14e6843a",
+      "Thanks for the treat today. It was so\ngood. Come right back when you've\nsaved up! --A suspicious letter from\nDiva",
+      1
+     ]
+    },
+    "248": {
+     "2": [
+      "26ad89a0",
+      "Sorry I lost control.\nBut... when I remember how you taste,\nI could go crazy... all over again.\n--A suspicious letter from Diva",
+      1
+     ]
+    },
+    "249": {
+     "2": [
+      "c75526f8",
+      "Please...\nCome soon... I want to sip...\nHurry... Come...\n--A suspicious letter from Diva",
+      1
+     ]
+    },
+    "25": {
+     "2": [
+      "1691a197",
+      "Robots are the strangest race. A lump\nof iron that moves and talks is hard to\naccept at first, but you get used to\nthem. That's how human they are.",
+      1
+     ]
+    },
+    "250": {
+     "2": [
+      "99249ada",
+      "You can't get away from me anymore.\nHeheheh... So be ready.\nI'm gonna love you good and plenty.\n--A suspicious letter from Diva",
+      1
+     ]
+    },
+    "251": {
+     "2": [
+      "676b7688",
+      "Did you know?\nAt night, when you're asleep,\nI sneak a little taste of you...\n--A suspicious letter from Diva",
+      1
+     ]
+    },
+    "252": {
+     "2": [
+      "b9bd2cda",
+      "Mei: a human who usually works at\nthe reception, but now serves guests,\ntoo. She calls them \"Master,\" and she is\ngetting more and more popular.",
+      1
+     ]
+    },
+    "253": {
+     "2": [
+      "fc7f18fb",
+      "My name is Mei.\nI have many shortcomings,\nbut I am at your service.\n--A formal letter from Mei",
+      1
+     ]
+    },
+    "254": {
+     "2": [
+      "03c5302c",
+      "Thank you very much for today.\nPlease take good care of Cecilia,\nSasha, and Diva.\n--A formal letter from Mei",
+      1
+     ]
+    },
+    "255": {
+     "2": [
+      "f9b1d489",
+      "I will keep working hard so that\nyou are satisfied, Master.\nPlease guide me.\n--A formal letter from Mei",
+      1
+     ]
+    },
+    "256": {
+     "2": [
+      "9d0aec1a",
+      "When you praised my service, I felt\njoy for the first time.\nI am at your service.\n--A formal letter from Mei",
+      1
+     ]
+    },
+    "257": {
+     "2": [
+      "35875a3c",
+      "Please keep visiting the shop.\nI will serve you as best I can.\nI look forward to it.\n--A formal letter from Mei",
+      1
+     ]
+    },
+    "258": {
+     "2": [
+      "73b55196",
+      "...Living together with you, Master,\nI think I have learned what it means\nto devote oneself.\n--A formal letter from Mei",
+      1
+     ]
+    },
+    "259": {
+     "2": [
+      "39e7ff76",
+      "Rana: the best choice for a beating\nfrom a queen, a Nightmare. The way\nshe talks down to people is a big hit\nwith some enthusiasts.",
+      1
+     ]
+    },
+    "26": {
+     "2": [
+      "b779081a",
+      "There are several groups in the\nprison known as Families. Knowing\ntheir members and rules is a key to\nsurviving in this place."
+     ]
+    },
+    "260": {
+     "2": [
+      "db30397e",
+      "It's been a while since I found\nsomebody who could amuse me.\nCome to the shop often.\n--A letter from Rana",
+      1
+     ]
+    },
+    "261": {
+     "2": [
+      "eae58090",
+      "To withstand all of my torment...\nYou're no ordinary one.\nNext time, I'll be serious, too!\n--A letter from Rana",
+      1
+     ]
+    },
+    "262": {
+     "2": [
+      "9dc852d1",
+      "You really scared me! Never do that\nagain. Is that clear? Next time I'll\nlet you listen to my troubles.\n--A cute letter from Rana",
+      1
+     ]
+    },
+    "263": {
+     "2": [
+      "7965e135",
+      "I think I'll hit you lots next time,\nbut tell me if it hurts.\nI'll get it over with quickly.\n--A cute letter from Rana",
+      1
+     ]
+    },
+    "264": {
+     "2": [
+      "1ef7a7f0",
+      "Just holding my whip and thinking of\nyou... drives me wild...\nIt's so embarrassing...\n--A cute letter from Rana",
+      1
+     ]
+    },
+    "265": {
+     "2": [
+      "e09150db",
+      "Just your scent makes me want\nto whip you.\nAah... Let me hit you soon...\n--A cute letter from Rana",
+      1
+     ]
+    },
+    "266": {
+     "2": [
+      "7a6a42ba",
+      "Diedlit: if you long to be tormented,\nthis human is just right for you.\nThey say she makes anyone weep\nand wail.",
+      1
+     ]
+    },
+    "267": {
+     "2": [
+      "e505dfa7",
+      "I can't wait to see how long you\nwithstand my torment. Let me take a\nnice long look at what you can do.\n--A letter from Diedlit",
+      1
+     ]
+    },
+    "268": {
+     "2": [
+      "efc96921",
+      "You pass.\nWhen I think of what's to come,\nI can hardly wait...\n--A letter from Diedlit",
+      1
+     ]
+    },
+    "269": {
+     "2": [
+      "5e316017",
+      "Your body holds\ntremendous power.\nI'll make it mine, no matter what...\n--A letter from Diedlit",
+      1
+     ]
+    },
+    "27": {
+     "2": [
+      "8f927951",
+      "Do not try to start a business within\na Family's territory without their\npermission. That's a good way to get\nyourself killed."
+     ]
+    },
+    "270": {
+     "2": [
+      "067ff666",
+      "To think my power couldn't reach\nyou... What is your body made of? I\nwas scared for the first time in my\nlife. --A letter from Diedlit",
+      1
+     ]
+    },
+    "271": {
+     "2": [
+      "cd6179cc",
+      "I've decided to go with you.\nIt's already settled.\nI won't hear any objections.\n--A letter from Diedlit",
+      1
+     ]
+    },
+    "272": {
+     "2": [
+      "63f8394f",
+      "Your life energy is tremendous.\nI can tell, now that we live together.\nI look forward to what's ahead.\n--A letter from Diedlit",
+      1
+     ]
+    },
+    "273": {
+     "2": [
+      "648edeb7",
+      "Nanashi: usually at the reception, she\nnow serves guests, too. Her honest way\nof talking makes her popular.",
+      1
+     ]
+    },
+    "274": {
+     "2": [
+      "e910a2fa",
+      "I look forward to your visit.\nI am at your service.\n--A letter from Nanashi",
+      1
+     ]
+    },
+    "275": {
+     "2": [
+      "90c7f19e",
+      "Veronica's way of talking is difficult.\nBut it is starting to be a little fun.\n--A letter from Nanashi",
+      1
+     ]
+    },
+    "276": {
+     "2": [
+      "8d27abf0",
+      "Did I torment you well today?\nI will practice more.\n--A letter from Nanashi",
+      1
+     ]
+    },
+    "277": {
+     "2": [
+      "aa808d9a",
+      "Veronica's way of talking is so...\nfree-spirited. I like it.\n--A letter from Nanashi",
+      1
+     ]
+    },
+    "278": {
+     "2": [
+      "dfde0d5d",
+      "I hope that we will know each other\nfor a very long time.\n--A letter from Nanashi",
+      1
+     ]
+    },
+    "279": {
+     "2": [
+      "dbd769bc",
+      "I'll keep you as my servant for life.\nBe grateful!\n...I am at your service...\n--A letter from Nanashi",
+      1
+     ]
+    },
+    "28": {
+     "2": [
+      "805963fd",
+      "Don't casually approach someone you\nfind attractive. Ask the informant,\nSikiken Kudo, about them first. If they\nhave ties to a Family, back off.",
+      1
+     ]
+    },
+    "280": {
+     "2": [
+      "5ff2a03f",
+      "Some tough enemies have attacks so\npowerful they are sure to kill. If you\nfeel one coming, try crouching and\nwaiting it out.",
+      1
+     ]
+    },
+    "281": {
+     "2": [
+      "d6b6be60",
+      "At some point red rain began to fall.\nNobody knows who said it first, but\nthey whisper that it is the blood of\nangels and devils fighting in the sky.",
+      1
+     ]
+    },
+    "282": {
+     "2": [
+      "9866655e",
+      "Some of the shining items dropped in\nthe field can only be found in the\nrain or the bloody rain.",
+      1
+     ]
+    },
+    "283": {
+     "2": [
+      "be3d3e7d",
+      "When fog makes it hard to see, the\nland fills with people out to attack\nothers under its cover. Watch out for\nthe bandits most of all.",
+      1
+     ]
+    },
+    "284": {
+     "2": [
+      "8840d63f",
+      "Defeated enemies and fallen allies\ncharge the rift gauge. When it is full,\na rift that leads to Heaven or Earth\nappears in the field.",
+      1
+     ]
+    },
+    "285": {
+     "2": [
+      "b1e0c0fc",
+      "A mysterious power beyond human\nunderstanding is at work in the rifts.\nWhere in Heaven or Earth you come\nout changes each time.",
+      1
+     ]
+    },
+    "286": {
+     "2": [
+      "446fc117",
+      "Set a sub-action command in a passive\nslot, and only the ally who has it will\nalways fight by that command.",
+      1
+     ]
+    },
+    "287": {
+     "2": [
+      "6cc1cd9c",
+      "Talk to Kudo, the informant in the\nCastle Front Plaza, for all sorts of\nuseful tips. Try him at least once if\nyou are thinking of changing jobs.",
+      1
+     ]
+    },
+    "288": {
+     "2": [
+      "9e5a0718",
+      "If you get tired of crossing the field,\ntry holding down the Square button.\nYour legs will carry you on and on.",
+      1
+     ]
+    },
+    "289": {
+     "2": [
+      "ecb24676",
+      "The item shop in the Light District\nnot only has girls to serve you, it also\ngets new goods sooner than the one in\nthe Lower Slums.",
+      1
+     ]
+    },
+    "29": {
+     "2": [
+      "8d702cae",
+      "It is said this prison is built on top of\na network of ancient ruins. A man\nonce claimed to have found a shrine\nunderground, but he died soon after."
+     ]
+    },
+    "290": {
+     "2": [
+      "2902131b",
+      "Rosanna of the clinic says the bloody\nrain is nothing like water. Indeed, it\nneither wets your clothes nor soaks\ninto the ground.",
+      1
+     ]
+    },
+    "3": {
+     "2": [
+      "a8b05dcf",
+      "Keep using weapons of the same type\nto raise your proficiency with that\ntype. The higher it is, the greater the\nbenefits that type of weapon gives.",
+      1
+     ]
+    },
+    "30": {
+     "2": [
+      "19666baf",
+      "Since the prison was expanded with\nno central plan, it has a complicated\nstructure. After the Empire took over,\nit has only gotten more confounding."
+     ]
+    },
+    "31": {
+     "2": [
+      "fef3a248",
+      "It may be quiet now, but the Families\nwere once embroiled in a violent and\ncostly struggle. Some believe they're\nbusy preparing for the next conflict."
+     ]
+    },
+    "32": {
+     "2": [
+      "ccbb6e3f",
+      "People come to guilds to recruit new\nmembers. Guilds are also an important\nsource for informants. Information is\nalways plentiful where people gather."
+     ]
+    },
+    "33": {
+     "2": [
+      "23dd6eb4",
+      "Even if you get friendly with a clerk,\ndo not get carried away at the shop.\nStore bodyguards do NOT believe\nthat the customer is always right."
+     ]
+    },
+    "34": {
+     "2": [
+      "d0412399",
+      "The guild's only rule: the past is the\npast. Members are worth as much\nas their skill in battle, and only\nimperial spies are looked down on."
+     ]
+    },
+    "35": {
+     "2": [
+      "cf10c381",
+      "Go to the guilds in order to recruit\nnew members and accept quests.\nKeep in mind that it isn't free to do\nso at Guild \"Star Kiss.\""
+     ]
+    },
+    "36": {
+     "2": [
+      "7f015b2b",
+      "Cindy: A mature and lively human.\nHighly recommended as a clerk. She\nmay be distant at times, but getting\nfriendly might melt her cold exterior."
+     ]
+    },
+    "37": {
+     "2": [
+      "065da225",
+      "You've got weird taste, picking me.\nI'm glad to have someone I can speak\nopenly with. Let's talk again soon.\n-A secret letter from Cindy"
+     ]
+    },
+    "38": {
+     "2": [
+      "eab348af",
+      "By the way, I found a tear in your\nwallet, so I repaired it while we were\ntalking. I doubt you noticed, but now\nyou know. -A secret letter from Cindy"
+     ]
+    },
+    "39": {
+     "2": [
+      "062e4454",
+      "Honestly, I'm terrible at cooking. If\nyou have time, can you practice with\nme? I wanna surprise the kids.\n-A secret letter from Cindy"
+     ]
+    },
+    "4": {
+     "2": [
+      "06a02b2e",
+      "When you change jobs, your weapons\nand armor come off. Your weight limit\nchanges too, so some armor may no\nlonger fit you.",
+      1
+     ]
+    },
+    "40": {
+     "2": [
+      "b51a49ac",
+      "Lately, I can't help but feel like\nsomeone's following me. I've done\nnothing wrong, so I wonder what it's\nabout. -A secret letter from Cindy"
+     ]
+    },
+    "41": {
+     "2": [
+      "b7abd7c8",
+      "Hey, if I... \n-A letter thrown away at the guild"
+     ]
+    },
+    "42": {
+     "2": [
+      "b19e6330",
+      "Jade: A human who is a bit quiet and\nserious. She is difficult to approach,\nbut once she gets used to you, she's\neasy to get along with."
+     ]
+    },
+    "43": {
+     "2": [
+      "b1a0db13",
+      "What I can't do with weapons I make\nup for with magic. If I leave the\nguild, please invite me to your party.\n-A secret letter from Jade"
+     ]
+    },
+    "44": {
+     "2": [
+      "3a80f58e",
+      "Why are most explorers always\nbragging? I feel people who brag\nabout themselves tend to be all talk.\n-A secret letter from Jade"
+     ]
+    },
+    "45": {
+     "2": [
+      "476d8993",
+      "Once, my brother could slay monsters\neasily, swinging his large bastard\nsword with both hands. But now...\n-A secret letter from Jade"
+     ]
+    },
+    "46": {
+     "2": [
+      "cacd07f8",
+      "I live in the Lower Slums. After I\ntake care of some things, I will invite\nyou to my house. Please wait for me.\n-A secret letter from Jade"
+     ]
+    },
+    "47": {
+     "2": [
+      "95fc835e",
+      "Regarding the job he screwed up... He\nswung his sword and accidentally hit\nthe person he was hired to protect.\nAnd then... -A secret letter from Jade",
+      1
+     ]
+    },
+    "48": {
+     "2": [
+      "5b190c3b",
+      "Brigida: A silver-haired Elf with a lot\nof pride. If you like being ordered\naround by a total princess, she is the\none you should talk to."
+     ]
+    },
+    "49": {
+     "2": [
+      "cccfeeae",
+      "You said you had something for me,\nbut I only accept items I can use, like\nperfume. My life's pursuit is beauty,\nyou know? -A letter from Brigida."
+     ]
+    },
+    "5": {
+     "2": [
+      "a94e5a00",
+      "A few enemy clans carry job cards.\nChallenge all sorts of clans, again and\nagain, to get your hands on them.",
+      1
+     ]
+    },
+    "50": {
+     "2": [
+      "c5669605",
+      "You said you had something for me,\nbut I only accept important items, like\naromas. My life's pursuit is beauty,\nyou know? -A letter from Brigida."
+     ]
+    },
+    "51": {
+     "2": [
+      "0e652dcb",
+      "Do you ever have silly fantasies? I do.\nI imagine myself walking the Light\nDistrict with nothing on. Keep that\nbetween us. -A letter from Brigida."
+     ]
+    },
+    "52": {
+     "2": [
+      "66847b16",
+      "To be honest, your gaze really turns\nme on. Whenever I think I'm being\nlooked at by you, my body gets so...\n-A letter from Brigida."
+     ]
+    },
+    "53": {
+     "2": [
+      "b0cf0392",
+      "If one man became more precious\nthan 100 customers to me, it would be\ntime to take things to the next level,\nright? -A letter from Brigida."
+     ]
+    },
+    "54": {
+     "2": [
+      "14aaa54a",
+      "Togus: An adorable Halfling clerk\nwith a small body. Her shyness makes\npeople want to take care of her. A\ngood choice if you want a little sister."
+     ]
+    },
+    "55": {
+     "2": [
+      "66dc8ffa",
+      "Teehee. It was nice meeting you.\nThank you for coming. I'll be so\nhappy if you choose me again next\ntime. -A letter from Togus"
+     ]
+    },
+    "56": {
+     "2": [
+      "294b8b49",
+      "I'm sorry that I called you \"big\nbrother\" today. I'll be more careful\nnext time.\n-A letter from Togus"
+     ]
+    },
+    "57": {
+     "2": [
+      "4d8d0051",
+      "My mind always goes blank when I\ntalk about my big brother. I'm sorry\nI got mad at you. \n-A letter from Togus"
+     ]
+    },
+    "58": {
+     "2": [
+      "93b2b4e7",
+      "I was so happy when you said you\nwant to meet my brother.\nYou're...really okay with that, right...?\n-A letter from Togus"
+     ]
+    },
+    "59": {
+     "2": [
+      "df366aa7",
+      "You won't leave me, right? ...Um...\nNever mind... Don't worry about it.\n-A letter from Togus"
+     ]
+    },
+    "6": {
+     "2": [
+      "387cccab",
+      "Every clan has a leader who gives\nout orders. If the clan seems too\nstrong for you, you can try taking\nout their leader first."
+     ]
+    },
+    "60": {
+     "2": [
+      "d46d98cd",
+      "Celia: A blonde human clerk. She has\na sweet face and a sharp tongue, if\nyou're into that sort of thing."
+     ]
+    },
+    "61": {
+     "2": [
+      "a1a0eaae",
+      "Thank you for choosing me today.\nNext time we meet, please try to\nlook like less of a slob.\n-A letter from Celia"
+     ]
+    },
+    "62": {
+     "2": [
+      "7acb0709",
+      "Honestly, I am appalled at you.\nHeh heh... You are quite hopeless.\nI eagerly await your next visit.\n-A letter from Celia",
+      1
+     ]
+    },
+    "63": {
+     "2": [
+      "6bc72ddb",
+      "I cannot believe I told you about\nthat... I am so embarrassed.\nPlease forget everything.\n-A letter from Celia"
+     ]
+    },
+    "64": {
+     "2": [
+      "d589b5cb",
+      "Just a little more, just a little more...\nBy any means, I will... Please wish me\nluck.\n-A letter from Celia"
+     ]
+    },
+    "65": {
+     "2": [
+      "fccdec2b",
+      "...I must prepare myself...\n-A letter from Celia",
+      1
+     ]
+    },
+    "66": {
+     "2": [
+      "95e96236",
+      "Isolde: A Dwarf with a skinny body\nand large eyes who recently became\na clerk. Her awkward and nervous\ndemeanor is her biggest selling point."
+     ]
+    },
+    "67": {
+     "2": [
+      "2ebef7a8",
+      "...It was...nice meeting you.\n-A letter from Isolde"
+     ]
+    },
+    "68": {
+     "2": [
+      "5e339b06",
+      "...Please...come see me again...\n-A letter from Isolde"
+     ]
+    },
+    "69": {
+     "2": [
+      "ffe78fb7",
+      "...I'm glad to...have met you... \n-A letter from Isolde."
+     ]
+    },
+    "7": {
+     "2": [
+      "14442427",
+      "Defeating a clan leader first will\ndecrease experience gained from the\nremaining enemies, but increase the\ntreasure chest drop rate."
+     ]
+    },
+    "70": {
+     "2": [
+      "19739dc1",
+      "...Please come again...I will be waiting\nfor you... \n-A letter from Isolde"
+     ]
+    },
+    "71": {
+     "2": [
+      "bbfa0e0b",
+      "...With you...together...we can...\n-A letter from Isolde"
+     ]
+    },
+    "72": {
+     "2": [
+      "79258480",
+      "Prisoners and nobles alike come to the\nBennett Trade Market. They say a\nnoblewoman was recently seen\nthere buying some poison."
+     ]
+    },
+    "73": {
+     "2": [
+      "5f4495ce",
+      "Clerks like some customers more than\nothers. If you don't like one, just talk\nto another. But don't be too pushy, or\nthey'll gladly have you removed."
+     ]
+    },
+    "74": {
+     "2": [
+      "bde670d4",
+      "You can buy weapons, armor, and\nitems at the Bennett Trade Market."
+     ]
+    },
+    "75": {
+     "2": [
+      "b554e388",
+      "Gilberte: Unlike other Elves, she is\nvery bright and easy to talk to. Please\ndo not hesitate to request her. She's\nfull of interesting stories."
+     ]
+    },
+    "76": {
+     "2": [
+      "08191e48",
+      "Thank you for choosing me. Please\ndon't tell anyone about what I told\nyou today... You've been warned.\n-A letter from Gilberte"
+     ]
+    },
+    "77": {
+     "2": [
+      "c4d242db",
+      "How should I make the Dudd Family\nsuffer? Heh, I'm getting excited!\n-A letter from Gilberte",
+      1
+     ]
+    },
+    "78": {
+     "2": [
+      "f2415eb3",
+      "Phew, I'm so relieved. Their screaming\nsent chills down my spine. Keep this\na secret, okay?\n-A letter from Gilberte"
+     ]
+    },
+    "79": {
+     "2": [
+      "98349d8b",
+      "No matter the location, those in power\nare always up to no good. Well, it's\ntime to do some research.\n-A letter from Gilberte"
+     ]
+    },
+    "8": {
+     "2": [
+      "cf505c69",
+      "Keep running toward the edge of the\nbattle area to escape. It does not\nalways work, however.",
+      1
+     ]
+    },
+    "80": {
+     "2": [
+      "f1d60562",
+      "Since I've told you this much, we're\nin it together, sink or swim. I'm\ncounting on you! Heheh. \n-A letter from Gilberte"
+     ]
+    },
+    "81": {
+     "2": [
+      "01a02cf9",
+      "Elide: An Elf clerk with the character\nof a warrior, making her different\nfrom her coworkers. Speaking to her\ncan feel like a fight to the death."
+     ]
+    },
+    "82": {
+     "2": [
+      "d8f7459d",
+      "I appreciate that you chose me.\nI'll do my best to give you some\nuseful tips.\n-A letter from Elide"
+     ]
+    },
+    "83": {
+     "2": [
+      "55a4c6e0",
+      "Do you know about a Fairy Lamp? It\ndoesn't need coal or oil but creates\nlight with magic. It's a very useful\nitem. -A letter from Elide"
+     ]
+    },
+    "84": {
+     "2": [
+      "a0dbbe67",
+      "I'll tell you about a useful treatise\ncalled \"Useful Battle Techniques.\" My\nmaster back home wrote it.\n-A letter from Elide"
+     ]
+    },
+    "85": {
+     "2": [
+      "1ad143d0",
+      "The timing of a parry differs for each\nweapon. Don't choose by attack power\nalone. Know your weapon's traits well.\n-A letter from Elide",
+      1
+     ]
+    },
+    "86": {
+     "2": [
+      "67e1f43a",
+      "I fear nothing when I'm with you.\nWhen the time comes, will you come\nwith me to a certain place? I'll be\ncounting on you... -A letter from Elide"
+     ]
+    },
+    "87": {
+     "2": [
+      "b6692bfa",
+      "Margarita: A well-bred human clerk\nwith excellent diction and posture.\nShe might originally have come from\na noble family."
+     ]
+    },
+    "88": {
+     "2": [
+      "42447792",
+      "Expensive items have a different\naura. You can tell real quality when\nyou see it. They are worth the extra\ncost. -A letter from Margarita"
+     ]
+    },
+    "89": {
+     "2": [
+      "326690a9",
+      "I am just asking, but what kind of\nguild quests are safe and pay big\nrewards?\n-A secret letter from Margarita"
+     ]
+    },
+    "9": {
+     "2": [
+      "2bd9ec02",
+      "The level difference between your\nclan and the enemy clan determines\nhow long it takes to escape."
+     ]
+    },
+    "90": {
+     "2": [
+      "dd6e0b5d",
+      "Princess' Perfume, Demon Grass\nCream, and Dazzling Aroma. I used to\nlove those cosmetics.\n-A secret letter from Margarita",
+      1
+     ]
+    },
+    "91": {
+     "2": [
+      "d8c66e37",
+      "My father gave me a gem called the\nStar Tear. It's named so because it\nshines like starlight in the darkness.\n-A secret letter from Margarita"
+     ]
+    },
+    "92": {
+     "2": [
+      "13aeebda",
+      "I'll send you the girl I told you about.\nShe's a bit naive, but her body is no\njoke. She's worth every penny.\n-A letter from Margarita's knight"
+     ]
+    },
+    "93": {
+     "2": [
+      "6f6e4b59",
+      "Tina: A human clerk with a timid\nnature. She might not be used to\nher job yet, or perhaps she's hung\nup on something from her past."
+     ]
+    },
+    "94": {
+     "2": [
+      "a41c366e",
+      "I'm waiting...for you. Until you come\nback...I'll always... \n-A letter from Tina"
+     ]
+    },
+    "95": {
+     "2": [
+      "b84f3d5e",
+      "My hobby is medicine. I'll make some\nif I can get the ingredients. If only I\nhad Objects of Evil Eyes or Bloody\nRoses. -A letter delivered from Tina"
+     ]
+    },
+    "96": {
+     "2": [
+      "d3ea7d1b",
+      "Today, in the Light District, you stared\nat a woman on the street. She's a\nwell-known swindler. You'd better stay\naway from her. -A letter from Tina",
+      1
+     ]
+    },
+    "97": {
+     "2": [
+      "f1c461e1",
+      "I heard you were charming the other\ngirls at the guild and clinic... Why...?\nAm I not good enough...? \n-A letter delivered from Tina"
+     ]
+    },
+    "98": {
+     "2": [
+      "31b0efc6",
+      "How can I rid you of your poison? You\nhave no need of it, yet it clings to you\nforever... Maybe I'll kill it.\n-A memo picked up near Tina",
+      1
+     ]
+    },
+    "99": {
+     "2": [
+      "d0503434",
+      "Bataar: Dwarves are usually cranky,\nbut she is surprisingly talkative. If\nyou feel like having a casual\nconversation, choose her."
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,43 @@
+VK3 patch 0024: the game's window says the game's name (RECOMP_WINDOW_TITLE: the installer adds its version), not frame figures (RECOMP_TITLE_STATS=1 brings them back); the program's icon is RECOMP_ICON_FILE (the installer: the game's own, from the player's copy) or the pack's icon.ico.
+diff --git a/runtime/build.py b/runtime/build.py
+--- a/runtime/build.py
++++ b/runtime/build.py
+@@ -369,8 +369,14 @@
+     # needs (RECOMP_CFLAGS' -flto) and the libraries' link words
+     if WIN:   # the game's manifest: UTF-8 as its code page (Windows 10 1903+), so a folder with any letters in its name works
+         res, wd = os.path.join(HOSTOBJ, "game_res.o"), os.path.join(RT, "platform", "win")
+-        if not os.path.isfile(res) or newer(os.path.join(wd, "game.manifest"), res):
+-            if subprocess.run([os.path.join(os.path.dirname(CC), "x86_64-w64-mingw32-windres" + exe), "game.rc", "-O", "coff", "-o", res], cwd=wd).returncode: die("build: game.rc did not compile")
++        # RECOMP_ICON_FILE (the installer: the game's own, from the player's copy), else the pack's icon.ico: the program's and, through SDL, the window's
++        ico = ENV.get("RECOMP_ICON_FILE") or next((i for f in (ENV.get("RECOMP_PACK_SOURCES") or "").split(os.pathsep) if f for i in [os.path.join(os.path.dirname(f), "icon.ico")] if os.path.isfile(i)), None)
++        if not os.path.isfile(res) or newer(os.path.join(wd, "game.manifest"), res) or (ico and newer(ico, res)):
++            for f in ("game.rc", "game.manifest"): shutil.copyfile(os.path.join(wd, f), os.path.join(HOSTOBJ, f))
++            if ico:
++                shutil.copyfile(ico, os.path.join(HOSTOBJ, "icon.ico"))
++                with open(os.path.join(HOSTOBJ, "game.rc"), "a", newline="\n") as f: f.write('\n1 ICON "icon.ico"\n')
++            if subprocess.run([os.path.join(os.path.dirname(CC), "x86_64-w64-mingw32-windres" + exe), "game.rc", "-O", "coff", "-o", "game_res.o"], cwd=HOSTOBJ).returncode: die("build: game.rc did not compile")
+         hobjs.append(res)
+     link = [CXX if ANDROID else CC] + CPUFLAGS + extra + ["-w"] + hobjs + lwords + objs + sdl_libs + CXXLIB + LIBS + ["-o", OUT]
+     if sum(len(a) + 3 for a in link) > 30000:   # (Windows' command line holds 32 KiB: a game with its on-demand modules --
+diff --git a/runtime/ui/window.c b/runtime/ui/window.c
+--- a/runtime/ui/window.c
++++ b/runtime/ui/window.c
+@@ -1448,7 +1448,7 @@
+ 	}
+ 	int scale = getenv("RECOMP_SCALE") ? atoi(getenv("RECOMP_SCALE")) : 1;
+ 	if (scale < 1) scale = 1;
+-	{ const char *name = getenv("RECOMP_GAME_NAME"); win = SDL_CreateWindow(name && *name ? name : "Project Nativ", 960 * scale, 544 * scale, SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY); }
++	{ const char *name = getenv("RECOMP_WINDOW_TITLE"); if (!name || !*name) name = getenv("RECOMP_GAME_NAME"); win = SDL_CreateWindow(name && *name ? name : "Project Nativ", 960 * scale, 544 * scale, SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY); }
+ 	if (!win) fprintf(stderr, "    window: SDL window creation failed: %s\n", SDL_GetError());
+ 	{	/* the app icon (assets/brand): the install's, as vitarecomp run names it (an AppImage's moves on every start), else
+ 		 * the one the build saw */
+@@ -2149,7 +2149,8 @@
+ 		metrics_window_frame((t_blit1 - t_blit0) + (t_blit3 - t_blit2));   /* upload + blit/submit; (t_blit2 - t_blit1) is the vsync wait, excluded */
+ 
+ 		char title[160];
+-		if (metrics_title(title, sizeof title)) SDL_SetWindowTitle(win, title);
++		static int stats = -1; if (stats < 0) stats = getenv("RECOMP_TITLE_STATS") != NULL;   /* frame figures over the game's name: only when asked for */
++		if (stats && metrics_title(title, sizeof title)) SDL_SetWindowTitle(win, title);
+ 	}
+ }
+ 

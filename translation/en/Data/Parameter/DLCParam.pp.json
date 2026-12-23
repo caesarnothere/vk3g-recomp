@@ -1,0 +1,759 @@
+{
+ "kind": "table",
+ "tables": {
+  "": {
+   "key": 1,
+   "records": {
+    "CLASSIC_DLC_GUILD_MEMBER": {
+     "2": [
+      "f84d4ee8",
+      "Strong Fighters Set",
+      1
+     ]
+    },
+    "CLASSIC_DLC_SHOP_ASSISTANT": {
+     "2": [
+      "0bff1e79",
+      "Shop Girls Set",
+      1
+     ]
+    },
+    "DLC_CAST_MEMBER_000": {
+     "2": [
+      "f680c354",
+      "Mei Is Now in Service",
+      1
+     ]
+    },
+    "DLC_CAST_MEMBER_001": {
+     "2": [
+      "45ec1af2",
+      "Nanashi Is Now in Service",
+      1
+     ]
+    },
+    "DLC_GUILD_MEMBER_000": {
+     "2": [
+      "868a2315",
+      "Heroic Spirit Visit: Carlos",
+      1
+     ]
+    },
+    "DLC_GUILD_MEMBER_001": {
+     "2": [
+      "dff2ebdb",
+      "Heroic Spirit Visit: Paul",
+      1
+     ]
+    },
+    "DLC_GUILD_MEMBER_002": {
+     "2": [
+      "c1ceffa5",
+      "Heroic Spirit Visit: Veronica",
+      1
+     ]
+    },
+    "DLC_GUILD_MEMBER_003": {
+     "2": [
+      "f5fde3b2",
+      "Heroic Spirit Visit: Bartess",
+      1
+     ]
+    },
+    "DLC_GUILD_MEMBER_004": {
+     "2": [
+      "63c46ffb",
+      "Heroic Spirit Visit: Yasciano",
+      1
+     ]
+    },
+    "DLC_GUILD_MEMBER_005": {
+     "2": [
+      "f3c55ca0",
+      "Heroic Spirit Visit: Tuckerno",
+      1
+     ]
+    },
+    "DLC_GUILD_MEMBER_006": {
+     "2": [
+      "27aabcbf",
+      "Heroic Spirit Visit: Mary",
+      1
+     ]
+    },
+    "DLC_GUILD_MEMBER_007": {
+     "2": [
+      "7e59a04c",
+      "Heroic Spirit Visit: Vladimir",
+      1
+     ]
+    },
+    "DLC_GUILD_MEMBER_008": {
+     "2": [
+      "70ab8cdc",
+      "Heroic Spirit Visit: Garvanni",
+      1
+     ]
+    },
+    "DLC_GUILD_MEMBER_009": {
+     "2": [
+      "a8ee1a96",
+      "Heroic Spirit Visit: Roger",
+      1
+     ]
+    },
+    "DLC_GUILD_MEMBER_010": {
+     "2": [
+      "483ed7f1",
+      "Heroic Spirit Visit: Kevin",
+      1
+     ]
+    },
+    "DLC_ITEM_000": {
+     "2": [
+      "9472f5d2",
+      "First Knights Set",
+      1
+     ]
+    },
+    "DLC_ITEM_001": {
+     "2": [
+      "ecb8c65c",
+      "Animani Money",
+      1
+     ]
+    },
+    "DLC_ITEM_002": {
+     "2": [
+      "a4e93528",
+      "Weiss Armor Set",
+      1
+     ]
+    },
+    "DLC_ITEM_003": {
+     "2": [
+      "97a48141",
+      "Hyena Card",
+      1
+     ]
+    },
+    "DLC_ITEM_004": {
+     "2": [
+      "c0a9aaa5",
+      "Gunner Card",
+      1
+     ]
+    },
+    "DLC_ITEM_005": {
+     "2": [
+      "2c9e6942",
+      "Bug Master Card",
+      1
+     ]
+    },
+    "DLC_ITEM_006": {
+     "2": [
+      "d289e349",
+      "Dark Lord Card",
+      1
+     ]
+    },
+    "DLC_ITEM_007": {
+     "2": [
+      "e459d2c9",
+      "Saint Card",
+      1
+     ]
+    },
+    "DLC_ITEM_008": {
+     "2": [
+      "37efb45a",
+      "Night Fever Card",
+      1
+     ]
+    },
+    "DLC_ITEM_009": {
+     "2": [
+      "0a6c6ad0",
+      "Hero of Legend Card",
+      1
+     ]
+    },
+    "DLC_ITEM_010": {
+     "2": [
+      "762743de",
+      "Berserker Card",
+      1
+     ]
+    },
+    "DLC_ITEM_011": {
+     "2": [
+      "ccc7ca3e",
+      "Freeman Card",
+      1
+     ]
+    },
+    "DLC_ITEM_012": {
+     "2": [
+      "47972d19",
+      "Alchemist Card",
+      1
+     ]
+    },
+    "DLC_ITEM_013": {
+     "2": [
+      "ff1c396b",
+      "Not-So-Moe Girl Costume",
+      1
+     ]
+    },
+    "DLC_ITEM_014": {
+     "2": [
+      "c4325dec",
+      "Magical Lunch Box",
+      1
+     ]
+    },
+    "DLC_ITEM_015": {
+     "2": [
+      "84f4fce5",
+      "Mythical Hero Costume",
+      1
+     ]
+    },
+    "DLC_ITEM_016": {
+     "2": [
+      "84f4fce5",
+      "Mythical Hero Costume",
+      1
+     ]
+    },
+    "DLC_ITEM_017": {
+     "2": [
+      "badc74d1",
+      "Super Sonico Costume \"Hoodie\"",
+      1
+     ]
+    },
+    "DLC_ITEM_018": {
+     "2": [
+      "351262ef",
+      "No-Rin Costume",
+      1
+     ]
+    },
+    "DLC_ITEM_019": {
+     "2": [
+      "04ed0f2b",
+      "Super Sonico Costume \"Nurse\"",
+      1
+     ]
+    },
+    "DLC_ITEM_020": {
+     "2": [
+      "351262ef",
+      "No-Rin Costume",
+      1
+     ]
+    },
+    "DLC_ITEM_900": {
+     "2": [
+      "1e43b8b6",
+      "Body Paint Armor \"White\"",
+      1
+     ]
+    },
+    "DLC_ITEM_901": {
+     "2": [
+      "96523d3d",
+      "Body Paint Armor \"Blue\"",
+      1
+     ]
+    },
+    "DLC_ITEM_902": {
+     "2": [
+      "a66c8fd8",
+      "Body Paint Armor \"Yellow\"",
+      1
+     ]
+    },
+    "DLC_ITEM_903": {
+     "2": [
+      "b95aee68",
+      "Body Paint Armor \"Pink\"",
+      1
+     ]
+    },
+    "DLC_ITEM_904": {
+     "2": [
+      "92441134",
+      "Body Paint Armor \"Black\"",
+      1
+     ]
+    },
+    "DLC_ITEM_905": {
+     "2": [
+      "0f235bfa",
+      "Body Paint Armor \"Purple\"",
+      1
+     ]
+    },
+    "DLC_ITEM_906": {
+     "2": [
+      "4776457c",
+      "Body Paint Armor \"7\"",
+      1
+     ]
+    },
+    "DLC_ITEM_907": {
+     "2": [
+      "1f15552a",
+      "Body Paint Armor \"8\"",
+      1
+     ]
+    },
+    "DLC_ITEM_908": {
+     "2": [
+      "a7a9324f",
+      "Body Paint Armor \"9\"",
+      1
+     ]
+    },
+    "DLC_ITEM_909": {
+     "2": [
+      "c06cffea",
+      "Body Paint Armor \"10\"",
+      1
+     ]
+    },
+    "DLC_ITEM_910": {
+     "2": [
+      "78d0988f",
+      "Body Paint Armor \"11\"",
+      1
+     ]
+    },
+    "DLC_QUEST_000": {
+     "2": [
+      "49bcd3c5",
+      "Treasure of the Outer Field",
+      1
+     ]
+    },
+    "DLC_QUEST_001": {
+     "2": [
+      "c8d4a95a",
+      "To a Sinful Future",
+      1
+     ]
+    },
+    "DLC_QUEST_002": {
+     "2": [
+      "69edf6a1",
+      "Treasure of the Grassland",
+      1
+     ]
+    },
+    "DLC_QUEST_003": {
+     "2": [
+      "a43d8968",
+      "To My Dear Friend in Heaven",
+      1
+     ]
+    },
+    "DLC_QUEST_004": {
+     "2": [
+      "fe54fc65",
+      "Treasure of the Canyon",
+      1
+     ]
+    },
+    "DLC_QUEST_005": {
+     "2": [
+      "46e8fab1",
+      "Platinum Slime",
+      1
+     ]
+    },
+    "DLC_QUEST_006": {
+     "2": [
+      "ed2f8913",
+      "To My Dear Friend on Earth",
+      1
+     ]
+    },
+    "DLC_QUEST_007": {
+     "2": [
+      "8986740e",
+      "Man of the Sea",
+      1
+     ]
+    },
+    "DLC_QUEST_008": {
+     "2": [
+      "1601971c",
+      "Man of the Sea, Again",
+      1
+     ]
+    },
+    "DLC_QUEST_009": {
+     "2": [
+      "62ed6347",
+      "Pirate's Pride",
+      1
+     ]
+    },
+    "DLC_QUEST_010": {
+     "2": [
+      "b45db77e",
+      "Requiem for the Pirate King",
+      1
+     ]
+    },
+    "DLC_QUEST_011": {
+     "2": [
+      "5a2dd9a2",
+      "Colette's Road of Brawls",
+      1
+     ]
+    },
+    "DLC_QUEST_012": {
+     "2": [
+      "7b45d74a",
+      "Treasure of Hope",
+      1
+     ]
+    },
+    "DLC_QUEST_013": {
+     "2": [
+      "8a9b67b5",
+      "Envoy of the Sun Emperor",
+      1
+     ]
+    },
+    "DLC_QUEST_014": {
+     "2": [
+      "a47015df",
+      "Uranus, the Sun Emperor",
+      1
+     ]
+    },
+    "DLC_QUEST_015": {
+     "2": [
+      "a4b045a0",
+      "Good Business in Heaven",
+      1
+     ]
+    },
+    "DLC_QUEST_016": {
+     "2": [
+      "a00284d3",
+      "Good Business on Earth",
+      1
+     ]
+    },
+    "DLC_QUEST_999": {
+     "2": [
+      "2abe3b45",
+      "JAIL \"Heaven & Hell Tour\" Ticket",
+      1
+     ]
+    },
+    "VK3G_CLASSIC_DLC_COIN_000": {
+     "2": [
+      "e33b885b",
+      "Val Shard",
+      1
+     ]
+    },
+    "VK3G_CLASSIC_DLC_ITEM_000": {
+     "2": [
+      "d91aee4a",
+      "Platinum Lump",
+      1
+     ]
+    },
+    "VK3G_CLASSIC_DLC_ITEM_002": {
+     "2": [
+      "53434569",
+      "Soldier Card",
+      1
+     ]
+    },
+    "VK3G_CLASSIC_DLC_ITEM_003": {
+     "2": [
+      "2f38e674",
+      "Shaman Card",
+      1
+     ]
+    },
+    "VK3G_CLASSIC_DLC_ITEM_004": {
+     "2": [
+      "8b36792a",
+      "Samurai Card",
+      1
+     ]
+    },
+    "VK3G_CLASSIC_DLC_ITEM_005": {
+     "2": [
+      "edb880d7",
+      "Ninja Card",
+      1
+     ]
+    },
+    "VK3G_CLASSIC_DLC_ITEM_006": {
+     "2": [
+      "70cd206b",
+      "Calavera Armor Set",
+      1
+     ]
+    },
+    "VK3G_CLASSIC_DLC_ITEM_007": {
+     "2": [
+      "35a5118a",
+      "LV Up Elixir (S)",
+      1
+     ]
+    },
+    "VK3G_CLASSIC_DLC_ITEM_008": {
+     "2": [
+      "c543a719",
+      "LV Up Elixir (L)",
+      1
+     ]
+    },
+    "VK3G_CLASSIC_DLC_ITEM_009": {
+     "2": [
+      "657a795d",
+      "SBP Up Elixir (S)",
+      1
+     ]
+    },
+    "VK3G_CLASSIC_DLC_ITEM_010": {
+     "2": [
+      "959ccfce",
+      "SBP Up Elixir (L)",
+      1
+     ]
+    },
+    "VK3G_CLASSIC_DLC_ITEM_011": {
+     "2": [
+      "6b667dca",
+      "Enhanced Weapon Set 1",
+      1
+     ]
+    },
+    "VK3G_CLASSIC_DLC_ITEM_012": {
+     "2": [
+      "43151a9b",
+      "Merchant Card",
+      1
+     ]
+    },
+    "VK3G_CLASSIC_DLC_ITEM_013": {
+     "2": [
+      "10ccede9",
+      "Amazon Card",
+      1
+     ]
+    },
+    "VK3G_CLASSIC_DLC_ITEM_014": {
+     "2": [
+      "5ebea6ba",
+      "Job Card Set",
+      1
+     ]
+    },
+    "VK3G_CLASSIC_DLC_ITEM_015": {
+     "2": [
+      "bf5d2a1e",
+      "BP Reset Medicine",
+      1
+     ]
+    },
+    "VK3G_CLASSIC_DLC_ITEM_016": {
+     "2": [
+      "f26f2c70",
+      "Enhanced Weapon Set 2",
+      1
+     ]
+    },
+    "VK3G_CLASSIC_DLC_ITEM_017": {
+     "2": [
+      "478ecbf3",
+      "High Witch Armor Set",
+      1
+     ]
+    },
+    "VK3G_CLASSIC_DLC_ITEM_018": {
+     "2": [
+      "af99e146",
+      "Congratulotion",
+      1
+     ]
+    },
+    "VK3G_CLASSIC_DLC_ITEM_019": {
+     "2": [
+      "d846105a",
+      "Survibration",
+      1
+     ]
+    },
+    "VK3G_CLASSIC_DLC_ITEM_020": {
+     "2": [
+      "e3909d97",
+      "Micro Bikini Armor",
+      1
+     ]
+    },
+    "VK3O_CLASSIC_DLC_COIN_000": {
+     "2": [
+      "e33b885b",
+      "Val Shard",
+      1
+     ]
+    },
+    "VK3O_CLASSIC_DLC_ITEM_000": {
+     "2": [
+      "d91aee4a",
+      "Platinum Lump",
+      1
+     ]
+    },
+    "VK3O_CLASSIC_DLC_ITEM_002": {
+     "2": [
+      "53434569",
+      "Soldier Card",
+      1
+     ]
+    },
+    "VK3O_CLASSIC_DLC_ITEM_003": {
+     "2": [
+      "2f38e674",
+      "Shaman Card",
+      1
+     ]
+    },
+    "VK3O_CLASSIC_DLC_ITEM_004": {
+     "2": [
+      "8b36792a",
+      "Samurai Card",
+      1
+     ]
+    },
+    "VK3O_CLASSIC_DLC_ITEM_005": {
+     "2": [
+      "edb880d7",
+      "Ninja Card",
+      1
+     ]
+    },
+    "VK3O_CLASSIC_DLC_ITEM_006": {
+     "2": [
+      "70cd206b",
+      "Calavera Armor Set",
+      1
+     ]
+    },
+    "VK3O_CLASSIC_DLC_ITEM_007": {
+     "2": [
+      "35a5118a",
+      "LV Up Elixir (S)",
+      1
+     ]
+    },
+    "VK3O_CLASSIC_DLC_ITEM_008": {
+     "2": [
+      "c543a719",
+      "LV Up Elixir (L)",
+      1
+     ]
+    },
+    "VK3O_CLASSIC_DLC_ITEM_009": {
+     "2": [
+      "657a795d",
+      "SBP Up Elixir (S)",
+      1
+     ]
+    },
+    "VK3O_CLASSIC_DLC_ITEM_010": {
+     "2": [
+      "959ccfce",
+      "SBP Up Elixir (L)",
+      1
+     ]
+    },
+    "VK3O_CLASSIC_DLC_ITEM_011": {
+     "2": [
+      "6b667dca",
+      "Enhanced Weapon Set 1",
+      1
+     ]
+    },
+    "VK3O_CLASSIC_DLC_ITEM_012": {
+     "2": [
+      "43151a9b",
+      "Merchant Card",
+      1
+     ]
+    },
+    "VK3O_CLASSIC_DLC_ITEM_013": {
+     "2": [
+      "10ccede9",
+      "Amazon Card",
+      1
+     ]
+    },
+    "VK3O_CLASSIC_DLC_ITEM_014": {
+     "2": [
+      "5ebea6ba",
+      "Job Card Set",
+      1
+     ]
+    },
+    "VK3O_CLASSIC_DLC_ITEM_015": {
+     "2": [
+      "bf5d2a1e",
+      "BP Reset Medicine",
+      1
+     ]
+    },
+    "VK3O_CLASSIC_DLC_ITEM_016": {
+     "2": [
+      "f26f2c70",
+      "Enhanced Weapon Set 2",
+      1
+     ]
+    },
+    "VK3O_CLASSIC_DLC_ITEM_017": {
+     "2": [
+      "478ecbf3",
+      "High Witch Armor Set",
+      1
+     ]
+    },
+    "VK3O_CLASSIC_DLC_ITEM_018": {
+     "2": [
+      "af99e146",
+      "Congratulotion",
+      1
+     ]
+    },
+    "VK3O_CLASSIC_DLC_ITEM_019": {
+     "2": [
+      "d846105a",
+      "Survibration",
+      1
+     ]
+    },
+    "VK3O_CLASSIC_DLC_ITEM_020": {
+     "2": [
+      "e3909d97",
+      "Micro Bikini Armor",
+      1
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,27 @@
+diff --git a/runtime/core/hle.h b/runtime/core/hle.h
+index e2af38d..50edf1d 100644
+--- a/runtime/core/hle.h
++++ b/runtime/core/hle.h
+@@ -7,6 +7,7 @@ typedef void (*HleFn)(Cpu *c);
+ typedef struct { const char *name; HleFn fn; } HleEntry;   /* a subsystem's table, {0, 0}-terminated */
+ uint64_t guest_time_us(void);   /* display.c: the time the game sees (RECOMP_CLOCK=fixed: deterministic) */
+ int guest_clock_fixed(void);
++void guest_clock_add_vblanks(uint32_t n);   /* display.c: a hook's own frame wait, on the fixed clock (nothing otherwise) */
+ void guest_time_slept(uint32_t us);   /* display.c: a thread slept this long (the fixed clock advances by it) */
+ extern const HleEntry hle_kernel[], hle_display[], hle_ngs[], hle_libc[], hle_io[], hle_sysmem[], hle_apputil[], hle_fios[], hle_gpu[], hle_video[], hle_gesture[], hle_jpeg[], hle_camera[], hle_smart[], hle_audiodec[], hle_net[], hle_np[], hle_http[], hle_ssl_local[], hle_np_offline[], hle_net_offline[], hle_trophy[], hle_modload[], hle_netinfo[];
+ 
+diff --git a/runtime/gfx/display.c b/runtime/gfx/display.c
+index b36494f..31acda4 100644
+--- a/runtime/gfx/display.c
++++ b/runtime/gfx/display.c
+@@ -114,6 +114,10 @@ uint64_t guest_time_us(void) {
+ 	return (1ull << 32) + vclock_edges() * 16667ull + __atomic_load_n(&vreads, __ATOMIC_RELAXED);
+ }
+ int guest_clock_fixed(void) { return clock_fixed(); }
++/* (Valhalla Knights 3 patch 0004) a game hook's own frame wait, counted on the fixed clock: VK3 waits one vblank a frame and
++ * its 30 fps pacing is the pack's hook (a sleep on the wall), so under RECOMP_CLOCK=fixed its time moved half a frame's
++ * worth per frame -- an unpaced test reached the story's map at the frame a paced one reached character creation */
++void guest_clock_add_vblanks(uint32_t n) { if (clock_fixed()) vblanks_add(n); }
+ /* the same time as guest_time_us without its side effects (the fixed clock advances a microsecond
+  * per read past 16 in a row): for an observer that must not perturb what the game sees -- metrics.c */
+ uint64_t guest_time_us_peek(void) {

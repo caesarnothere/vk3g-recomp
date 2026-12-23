@@ -1,0 +1,34 @@
+VK3 patch 0026: a folder with [ ] in its name: glob took them for a pattern, LibAtrac9 was not found and the program did not link.
+diff --git a/pipeline/packconf.py b/pipeline/packconf.py
+--- a/pipeline/packconf.py
++++ b/pipeline/packconf.py
+@@ -97,7 +97,7 @@
+     """every pack: its shape, then every version it lists (and none), with and without each switch it has"""
+     import glob
+     here = os.path.dirname(os.path.abspath(__file__)); bad = 0
+-    for path in sorted(glob.glob(os.path.join(here, "..", "packs", "*", "pack.toml"))):
++    for path in sorted(glob.glob(os.path.join(glob.escape(here), "..", "packs", "*", "pack.toml"))):
+         title = os.path.basename(os.path.dirname(path))
+         try:
+             settings, versions, when = read(path)
+diff --git a/runtime/build.py b/runtime/build.py
+--- a/runtime/build.py
++++ b/runtime/build.py
+@@ -182,7 +182,7 @@
+     # Unicorn (the copy bundled with the Python package in .venv); objects in obj_verify/
+     EXTRA = []
+     if VERIFY:
+-        UC = ENV.get("UNICORN_DIR") or next(iter(sorted(glob.glob(os.path.join(ROOT, ".venv", "lib", "python3*", "site-packages", "unicorn")))), "")
++        UC = ENV.get("UNICORN_DIR") or next(iter(sorted(glob.glob(os.path.join(glob.escape(ROOT), ".venv", "lib", "python3*", "site-packages", "unicorn")))), "")
+         UCLIB = "-l:libunicorn.so.2" if os.path.isfile(os.path.join(UC, "lib", "libunicorn.so.2")) and not os.path.isfile(os.path.join(UC, "lib", "libunicorn.so")) else "-lunicorn"   # pip's Linux wheel
+         FLAGS += ["-DRECOMP_VERIFY", "-I", os.path.join(UC, "include")]
+         EXTRA = [part("verify"), "-L" + os.path.join(UC, "lib"), UCLIB, "-Wl,-rpath," + os.path.join(UC, "lib")]
+@@ -192,7 +192,7 @@
+     for b in [BASE] + mods:   # the game, then the modules loaded with it (recomp.py --module)
+         for s in [b + ".c"] + sorted(glob.glob(glob.escape(b) + "_part*.c")): header[s] = b + ".h"
+     srcs = list(header)
+-    srcs += sorted(glob.glob(os.path.join(ROOT, "third_party", "libatrac9", "*.c")))   # LibAtrac9 (MIT): the NGS ATRAC9 player's decoder
++    srcs += sorted(glob.glob(os.path.join(glob.escape(ROOT), "third_party", "libatrac9", "*.c")))   # LibAtrac9 (MIT): the NGS ATRAC9 player's decoder
+     # JOBS: compiles at once. A part file is ~10 MB of C: Uncharted's 40 parts all at once under GCC peaked
+     # at 27 GB and systemd-oomd killed the build on a 30 GB Linux machine (one that also keeps a language
+     # model resident). Default: one per 2 GB (3 under GCC) -- of the memory available now on Linux
