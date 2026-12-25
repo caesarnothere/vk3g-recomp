@@ -659,15 +659,17 @@ int vk3_ptr_art_load(void) {
 }
 int vk3_card_plate(float x, float y, float q[8]);   /* hooks.c */
 /* the quest card's plate under the pointer: an orange rim and a soft glow out from it, as round the menus' lit rows */
-static void card_rim(float x, float y, float px, float py, float u) {
+static void card_rim(float x, float y, float px, float py, float ux, float uy, float u) {
 	float q[8]; if (vk3_card_plate(x, y, q) < 0) return;
 	for (int i = 0; i < 18; i++) {
 		const float d = i * 0.5f, f = 1 - i / 18.0f; const unsigned col = i < 4 ? RGBA(255, 138, 62, 255) : RGBA(255, 128, 56, 150 * f * f);
 		const float c[8] = { q[0] - 1.25f * d, q[1] - d, q[2] + 0.8f * d, q[3] - d, q[4] + 1.25f * d, q[5] + d, q[6] - 0.8f * d, q[7] + d };
-		for (int k = 0; k < 4; k++) { const int n = (k + 1) & 3; ovd_line(px + c[2 * k] * u, py + c[2 * k + 1] * u, px + c[2 * n] * u, py + c[2 * n + 1] * u, col, 0.6f * u); }
+		for (int k = 0; k < 4; k++) { const int n = (k + 1) & 3; ovd_line(px + c[2 * k] * ux, py + c[2 * k + 1] * uy, px + c[2 * n] * ux, py + c[2 * n + 1] * uy, col, 0.6f * u); }
 	}
 }
-static void ptr_draw(float px, float py, float ph, double t) {
+/* (places go by each axis' own scale, sizes by the smaller one: with the picture stretched to the window -- Display > Stretch --
+ * the two differ, and the pointer was drawn left of the mouse's real place: a player's report, 2026-12-25) */
+static void ptr_draw(float px, float py, float pw, float ph, double t) {
 	float x = 0, y = 0; int st = window_menu_pointer ? window_menu_pointer(&x, &y) : 0;
 	static int test = -1; static float tx, ty; static int th;   /* RECOMP_VK3_PTR_SHOW=x:y[:1] (a check without a mouse: the pointer there, 1 held) */
 	if (test < 0) { const char *e = getenv("RECOMP_VK3_PTR_SHOW"); test = e && sscanf(e, "%f:%f:%d", &tx, &ty, &th) >= 2; }
@@ -676,8 +678,8 @@ static void ptr_draw(float px, float py, float ph, double t) {
 	static int held_was; static double click_t = -1;
 	if ((st & 2) && !held_was) click_t = t;
 	held_was = st & 2;
-	A = 1; const float u = ph / 544, X = px + x * u, Y = py + y * u;
-	card_rim(x, y, px, py, u);
+	A = 1; const float ux = pw / 960, uy = ph / 544, u = ux < uy ? ux : uy, X = px + x * ux, Y = py + y * uy;
+	card_rim(x, y, px, py, ux, uy, u);
 	const float k = PTR_SIZE * u * ((st & 2) ? 0.88f : 1.0f), x0 = X - PTR_TIP * k, y0 = Y - PTR_TIP * k, e = PTR_W * k;
 	const int pic = img_ptr[k > 2.4f ? 2 : k > 1.2f ? 1 : 0];
 	if (click_t >= 0 && t - click_t < 0.3) {   /* the click: a ring out from the tip */
@@ -691,7 +693,7 @@ static void ptr_draw(float px, float py, float ph, double t) {
 static void bar_draw(float px, float py, float pw, float ph, double t);
 void game_hud_draw(float px, float py, float pw, float ph, double t) {
 	bar_draw(px, py, pw, ph, t);
-	ptr_draw(px, py, ph, t);   /* (over everything of ours) */
+	ptr_draw(px, py, pw, ph, t);   /* (over everything of ours) */
 }
 static void bar_draw(float px, float py, float pw, float ph, double t) {
 	static Vk3BarSnap s; memcpy(&s, &vk3_bar_snap[vk3_bar_cur], sizeof s);
@@ -701,12 +703,12 @@ static void bar_draw(float px, float py, float pw, float ph, double t) {
 	last_t = t; fade = fade < 0 ? 0 : fade > 1 ? 1 : fade;
 	for (int k = 0; k < 8; k++) { if (s.used[k] != seen[k]) { flash_t[k] = t; seen[k] = s.used[k]; } }
 	if (fade <= 0 || !fnt) return;
-	A = fade; U = ph / 544;
+	const float ux = pw / 960, uy = ph / 544; A = fade; U = ux < uy ? ux : uy;   /* (as ptr_draw's: places by axis, sizes by the smaller) */
 	/* the gap: the HP's medallion ends near x 255 of the picture, Boost starts near 852 (both the game's own HUD) */
 	const float gl = 295, gr = 812, ggap = 22, pitch = (gr - gl - ggap) / 8;
 	const float cy = 489, r = 16.5f, kh = 13, ns = 9.5f, ss = 9;
-	#define PX(v) (px + (v) * U)
-	#define PY(v) (py + (v) * U)
+	#define PX(v) (px + (v) * ux)
+	#define PY(v) (py + (v) * uy)
 	/* the band behind the row */
 	{ const float y0 = PY(458), y1 = PY(539), x0 = PX(gl - 30), x1 = PX(gr + 30), f = 60 * U;
 	  ovd_rect_h(x0, y0, x0 + f, y1, RGBA(0, 0, 0, 0), RGBA(0, 0, 0, 120)); ovd_rect(x0 + f, y0, x1 - f, y1, RGBA(0, 0, 0, 120), 0, 0); ovd_rect_h(x1 - f, y0, x1, y1, RGBA(0, 0, 0, 120), RGBA(0, 0, 0, 0));
@@ -724,11 +726,11 @@ static void bar_draw(float px, float py, float pw, float ph, double t) {
 		if (fl > 0) ovd_circle(x, y, rr + 1.2f * U, RGBA(214, 40, 44, (int)(255 * fl)), 1.8f * U);
 		if (!empty) cmd_icon(c, x, y, rr * 0.8f, usable);
 		/* the key: a tab over the medallion's top */
-		key_small(x, y - rr, key, kh * U, (pitch - 6) * U, empty ? RGBA(200, 200, 200, 200) : RGBA(255, 255, 255, 255));
+		key_small(x, y - rr, key, kh * U, (pitch - 6) * ux, empty ? RGBA(200, 200, 200, 200) : RGBA(255, 255, 255, 255));
 		if (!empty && c->kind == VK3C_SKILL && c->sp > 0) { char b[16]; snprintf(b, sizeof b, "%d", c->sp); text_r(ss * U, x + rr + 3 * U, y + rr - ss * U * 0.95f, usable ? SPBLUE : BAD, b); }
 		/* the name, under it */
 		if (!empty) {
-			const float wrap = (pitch - 4) * U; float sz = ns * U;
+			const float wrap = (pitch - 4) * ux; float sz = ns * U;
 			if (wrap_lines(sz, wrap, c->name) > 2) sz = ns * 0.86f * U;
 			text_wrap_c(sz, x, y + rr + 3 * U, wrap, usable ? WHITE : RGBA(170, 168, 164, 255), c->name, 2);
 		}
