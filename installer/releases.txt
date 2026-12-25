@@ -2,3 +2,4 @@
 0.1.1 e0c26d520f ad1c879b32 502888e63e
 0.2.0 7235dfcec0 cba991e9f5 6c35bd32bd
 0.2.1 7235dfcec0 bacbffa2de 6c35bd32bd
+0.2.2 90bf8371bf cb38b2ffc4 6c35bd32bd

@@ -1,0 +1,63 @@
+diff --git a/runtime/audio/ngs.c b/runtime/audio/ngs.c
+index 2ad0668..4ab9f72 100644
+--- a/runtime/audio/ngs.c
++++ b/runtime/audio/ngs.c
+@@ -87,10 +87,14 @@ typedef struct Voice {
+ 	 * channel (the equalizer's four filters, then the filter module's) */
+ 	int env_pt, releasing, released_out; float env_ms, env_level, rel_from, rel_ms;
+ 	float bq[5][2][2];
++	float gain;                            /* the gain module's level at the end of the last granule (voice_stages) */
+ 	uint64_t at9_waited, at9_decoded;   /* RECOMP_NGS_AT9_LOG: output samples spent waiting for data, source samples decoded */
+ } Voice;
+ typedef struct { uint32_t src, dst, input; float vol[2][2]; int active; int32_t out, sub; } Patch;   /* (out, sub: the source output and its slot -- HLE-PORT-01) */
+ #define ENV_ID 0x5ce3   /* the envelope module's parameter block id (voice_stages, below) */
++/* the gain module of a player voice, {desc; f32 gain}: where Valhalla Knights 3 (OROCHI 3) puts the whole volume of every
++ * sound -- its options' VOICE / BGM / SE, the distance, the fades. Unread, everything played at full level. */
++#define GAIN_ID 0x5ce9
+ static int stages_off(void); static int stage_module(const Voice *v, uint32_t id);
+ 
+ /* the reverb bus: a Freeverb-style room (four parallel feedback combs with damping into two
+@@ -465,6 +469,7 @@ static void h_voice_play(Cpu *c) {
+ 		v->pcm_len = v->pcm_pos = 0; v->at9_cfg = 0; v->stage_on = 0;   /* (a fresh decoder: ATRAC9 frames carry state) */
+ 		v->ad_valid = 0; v->ad_idx = 0; memset(v->ad_hist, 0, sizeof v->ad_hist);
+ 		v->at9_waited = v->at9_decoded = 0; v->env_pt = 0; v->env_ms = 0; v->env_level = 0; v->releasing = v->released_out = 0; v->rel_ms = 0; memset(v->bq, 0, sizeof v->bq);
++		v->gain = -1;   /* (a new sound starts at its own level) */
+ 		uint32_t pp = v->params[0]; if (pp && PCM_PLAYER(v->def)) { v->buffer = hle_ngs_player_start((int8_t)RD8(pp + P_START)); } }
+ 	dump_setup();
+ 	if (v && dump_dir && PLAYER_VOICE(v->def)) {
+@@ -544,6 +549,8 @@ static void h_voice_info(Cpu *c) {
+ static void h_voice_lock(Cpu *c) {
+ 	Voice *v = voice_of(A0);
+ 	if (!v || A1 >= MAX_MODULES) { RET(0x804a0005u); return; }
++	/* (the game writes only the gain, not the block's header: a block it has not named yet gets its id and the neutral level) */
++	if (PLAYER_VOICE(v->def) && A1 && (A2 & 0xffff) == GAIN_ID && !RD32(v->params[A1])) { const float one = 1; WR32(v->params[A1], A2); WR32(v->params[A1] + 4, 12); memcpy(G(v->params[A1] + 8), &one, 4); }
+ 	WR32(A3, v->params[A1]); WR32(A3 + 4, PARAMS_SIZE); RET(0);
+ }
+ static void h_voice_unlock(Cpu *c) {
+@@ -553,6 +560,9 @@ static void h_voice_unlock(Cpu *c) {
+ 		for (uint32_t k = 8; k < 48; k += 4) { float f; uint32_t w = RD32(p + k); memcpy(&f, &w, 4); fprintf(stderr, " %g/%#x", f, w); }
+ 		fprintf(stderr, "\n");
+ 	}
++	if (v && dump_log && PLAYER_VOICE(v->def) && A1 && A1 < MAX_MODULES && (RD32(v->params[A1]) & 0xffff) == GAIN_ID) {
++		float f; memcpy(&f, G(v->params[A1] + 8), 4); fprintf(dump_log, "upd %llu v %d gain %.4f\n", (unsigned long long)updates, VIDX(v), f);
++	}
+ 	if (v && dump_log && v->def == DEF_REVERB && A1 < MAX_MODULES) {   /* the reverb settings set through Lock/Unlock */
+ 		uint32_t p = v->params[A1];
+ 		fprintf(dump_log, "upd %llu v %d reverb unlock module %u id %#x:", (unsigned long long)updates, VIDX(v), A1, RD32(p));
+@@ -1050,6 +1060,16 @@ static void voice_stages(Voice *v, float *buf, uint32_t gn) {
+ 		Biquad q = biquad_of(RD32(f), fr, re, ga);
+ 		if (q.on) biquad_run(&q, v->bq[4], buf, gn);
+ 	}
++	if ((m = stage_module(v, GAIN_ID)) >= 0) {   /* from the last level to the new one over the granule: no clicks while a slider or a fade moves */
++		float to; memcpy(&to, G(v->params[m] + 8), 4);
++		if (!(to >= 0 && to < 64)) to = to >= 64 ? 64 : 0;
++		const float from = v->gain < 0 ? to : v->gain;
++		if (from != 1 || to != 1) for (uint32_t f = 0; f < gn; f++) {
++			const float g = from + (to - from) * (float)(f + 1) / (float)gn;
++			buf[2 * f] *= g; buf[2 * f + 1] *= g;
++		}
++		v->gain = to;
++	}
+ }
+ 
+ /* a voice's (stereo) output through every active patch out of it, into the destinations' inputs */

@@ -1072,18 +1072,44 @@ static float vk3_text_w(const char *s) {   /* a line's advances (vk3_text_adv wa
 	for (; *p && *p < 128; p++) w += a[*p];
 	return *p ? w + vk3_text_adv((const char *)p) : w;
 }
+/* RECOMP_VK3_FIT=3 (test runs): every text a menu shows, once ("vk3 text"), and every pair still running into each other after the
+ * squeeze or a text past the screen's edge ("vk3 clash") */
+typedef struct { int view, layer, k, al; float l, r, y, sx; const char *s; } Vk3Aud;
+static Vk3Aud vk3_aud[1024]; static int vk3_aud_n, vk3_aud_layer;
+static int vk3_aud_new(uint32_t h) {
+	static uint32_t seen[1 << 16]; if (!h) h = 1;
+	for (uint32_t i = h & 65535, k = 0; k < 64; k++, i = (i + 1) & 65535) { if (seen[i] == h) return 0; if (!seen[i]) { seen[i] = h; return 1; } }
+	return 0;
+}
+static uint32_t vk3_aud_h(uint32_t h, const char *s) { for (; *s; s++) h = (h ^ (unsigned char)*s) * 16777619u; return h; }
+static int vk3_aud_on(void) { static int on = -1; if (on < 0) { const char *e = getenv("RECOMP_VK3_FIT"); on = e && *e == '3'; } return on; }
+static void vk3_aud_report(void) {
+	static int adv; if (!adv) { adv = 1; char t[2] = {0, 0}; for (int i = 32; i < 127; i++) { t[0] = (char)i; fprintf(stderr, "vk3 adv: %d %.3f\n", i, (double)vk3_text_adv(t)); } }
+	const unsigned long long f = (unsigned long long)display_frames();
+	for (int i = 0; i < vk3_aud_n; i++) {
+		const Vk3Aud *a = &vk3_aud[i]; const uint32_t ha = vk3_aud_h(2166136261u ^ (uint32_t)(a->view * 7919 + a->layer * 331 + a->k), a->s);
+		if (vk3_aud_new(ha)) fprintf(stderr, "vk3 text: %llu view %d %d/%d al %d x %.0f..%.0f y %.0f sx %.2f \"%s\"\n", f, a->view, a->layer, a->k, a->al, a->l, a->r, a->y, a->sx, a->s);
+		if ((a->l < 0 || a->r > 960) && vk3_aud_new(ha * 31 + 5)) fprintf(stderr, "vk3 clash: %llu view %d %d/%d off the screen %.0f..%.0f y %.0f \"%s\"\n", f, a->view, a->layer, a->k, a->l, a->r, a->y, a->s);
+		for (int j = i + 1; j < vk3_aud_n; j++) {
+			const Vk3Aud *b = &vk3_aud[j]; if (b->view != a->view || fabsf(a->y - b->y) > 9 || (a->al == 3 && b->al == 3)) continue;
+			const float o = (a->r < b->r ? a->r : b->r) - (a->l > b->l ? a->l : b->l);
+			if (o > 1 && vk3_aud_new(vk3_aud_h(ha * 31, b->s))) fprintf(stderr, "vk3 clash: %llu view %d y %.0f by %.0f: %d/%d al %d %.0f..%.0f \"%s\" | %d/%d al %d %.0f..%.0f \"%s\"\n", f, a->view, a->y, o, a->layer, a->k, a->al, a->l, a->r, a->s, b->layer, b->k, b->al, b->l, b->r, b->s);
+		}
+	}
+	vk3_aud_n = 0;
+}
 static void vk3_fit_layer(uint32_t t, int view) {
-	typedef struct { uint32_t n; float x, y, l, r, w; int al; Vk3Fit *f; float sx, dx; } It;
+	typedef struct { uint32_t n; float x, y, l, r, w; int al, k; Vk3Fit *f; float sx, dx; const char *s; int see; } It;
 	static It it[512]; int n = 0;
 	for (int k = 0; k < 512 && n < 512; k++) {
 		const uint32_t nd = RD32(t + 4 * (uint32_t)k); if (!vk3_node_ok(nd)) break;
 		if ((RD32(nd + 0x10) & 0x10) || rdf(nd + 0x2c) < 0.05f) continue;
-		It *e = &it[n]; e->n = nd; e->x = rdf(nd + 0x18); e->y = rdf(nd + 0x1c); e->f = NULL; e->dx = 0;
+		It *e = &it[n]; e->n = nd; e->k = k; e->x = rdf(nd + 0x18); e->y = rdf(nd + 0x1c); e->f = NULL; e->dx = 0; e->s = "<picture>"; e->see = 0;
 		if (e->y > 512 || e->y < 0) continue;   /* (the help bar has its own) */
 		if (RD32(nd) == 0x81607eb8u) {
 			const uint32_t len = RD32(nd + 0xe4), cap = RD32(nd + 0xe8), sp = cap > 15 ? RD32(nd + 0xd4) : nd + 0xd4;
 			if (!len || len > 120 || sp < 0x81000000u) continue;
-			const char *s = (const char *)G(sp); if (strpbrk(s, "\n<")) continue;   /* (one-line texts only) */
+			const char *s = e->s = (const char *)G(sp); if (strpbrk(s, "\n<")) continue;   /* (one-line texts only) */
 			e->f = vk3_fit_of(nd); if (!e->f) continue;
 			const float sx = rdf(nd + 0x30); if (sx != e->f->ours) e->f->base = e->f->ours = sx;   /* (the game's own scale, new) */
 			if (e->x != e->f->xo) e->f->xb = e->f->xo = e->x;   /* (and place) */
@@ -1091,6 +1117,19 @@ static void vk3_fit_layer(uint32_t t, int view) {
 			e->al = (int)RD32(nd + 0xcc); e->w = vk3_text_w(s) * e->f->base * 0.5f; e->sx = e->f->base;
 			if (e->w < 1 || e->al < 0 || e->al > 2) continue;
 			e->l = e->al == 0 ? e->x - 9 : e->al == 1 ? e->x - e->w / 2 : e->x - e->w; e->r = e->l + e->w;
+		} else if (RD32(nd) == 0x81607ed0u && (int32_t)RD32(nd + 0x58) < 0) {   /* a number (a price, how many), a text of its own kind filled up with spaces: only for the test runs' report (see) */
+			if (!vk3_aud_on()) continue; e->see = 1;
+			const uint32_t len = RD32(nd + 0xe4), cap = RD32(nd + 0xe8), sp = cap > 15 ? RD32(nd + 0xd4) : nd + 0xd4;
+			if (!len || len > 40 || sp < 0x81000000u) continue;
+			const char *s = e->s = (const char *)G(sp); const float u = rdf(nd + 0x30) * 0.5f, w = vk3_text_w(s) * u; int q = 0; while (s[q] == ' ') q++;
+			if (!s[q] || strpbrk(s, "\n<")) continue;
+			e->al = (int)RD32(nd + 0xcc); if (e->al < 0 || e->al > 2) continue;
+			e->l = e->al == 0 ? e->x - 9 : e->al == 1 ? e->x - w / 2 : e->x - w; e->r = e->l + w; e->l += vk3_text_w(" ") * u * (float)q; e->w = e->r - e->l;
+		} else if (RD32(nd) == 0x81607e58u && (int32_t)RD32(nd + 0x58) < 0) {   /* a single picture (an item's icon, the "worn" mark): its sprite's size, about its x; for the report, and for the Slots page below */
+			if (!vk3_aud_on() && view != 19) continue; e->see = 1;
+			const uint32_t sp = RD32(nd + 0x7c); if (sp < 0x81000000u || sp >= 0xe0000000u) continue;
+			const float w = rdf(sp + 0x48) * rdf(nd + 0x30), h = rdf(sp + 0x4c) * rdf(nd + 0x34); if (!(w >= 6 && w <= 44 && h >= 6 && h <= 44)) continue;
+			e->l = e->x - w / 2 + 4; e->r = e->x + w / 2 - 4; e->w = e->r - e->l; e->al = 3;
 		} else {   /* a small picture: an icon, an arrow, a star */
 			float x0 = 1e9f, x1 = -1e9f, y0 = 1e9f, y1 = -1e9f; vk3_niv = 0; vk3_node_parts(nd, -100, 644, 44, &x0, &x1, &y0, &y1);
 			if (x1 - x0 < 6 || x1 - x0 > 44 || y1 - y0 < 6) continue;
@@ -1098,8 +1137,24 @@ static void vk3_fit_layer(uint32_t t, int view) {
 		}
 		n++;
 	}
+	for (int i = 0; i < n; i++) if (view == 19 && it[i].f && it[i].al == 1) {   /* the Slots page: a long skill name on its plate ran under the icon in front of it (2026-12-26): it stays between the two icon places */
+		It *a = &it[i]; float L = -1e9f, R = 1e9f;
+		for (int j = 0; j < n; j++) { const It *b = &it[j]; if (!b->see || b->al != 3 || fabsf(a->y - b->y) > 9) continue;
+			if (b->x < a->x - 12 && b->r > L) L = b->r; if (b->x > a->x + 12 && b->l < R) R = b->l; }
+		if (a->l >= L + 2 && a->r <= R - 2) continue;
+		if (L < -1e8f) L = a->l - 3; if (R > 1e8f) R = a->r + 3;
+		float g = (R - L - 6) / a->w; if (g > 1) g = 1; if (g < 0.55f) g = 0.55f;
+		const float h = a->w * g / 2; float x = a->x; if (x - h < L + 3) x = L + 3 + h; if (x + h > R - 3) x = R - 3 - h;
+		a->sx = a->f->base * g; a->dx = x - a->x;
+	}
 	for (int i = 0; i < n; i++) if (it[i].f) for (int j = 0; j < n; j++) {
 		It *a = &it[i]; const It *b = &it[j];
+		if (b->see) continue;
+		if (j != i && b->f && (b->al == 1 || b->al == 2) && a->w >= 1 && fabsf(a->y - b->y) <= 9 && b->x > a->x + 12 && b->l < a->r + 4 && (a->al == 2 || b->l < a->l + 12)) {
+			float g = (b->x - a->r - 5) / (b->al == 1 ? b->w / 2 : b->w); if (g < 0.55f) g = 0.55f;   /* a long one growing left over its neighbour ("Unidentified Item" over a skill's SP, 2026-12-26): it alone gives way */
+			if (g < 1 && b->f->base * g < it[j].sx) it[j].sx = b->f->base * g;
+			continue;
+		}
 		if (j == i || fabsf(a->y - b->y) > 9 || b->l < a->l + 12 || b->x <= a->x || a->r <= b->l - 4) continue;   /* (one on top of the other: shown in turn) */
 		float f;
 		if (a->al == 0) f = (b->l - 5 - a->l) / a->w;
@@ -1125,6 +1180,10 @@ static void vk3_fit_layer(uint32_t t, int view) {
 		if (log) fprintf(stderr, "vk3 fit: frame %llu: view %d at %.0f,%.0f: %.3f -> %.3f \"%s\"\n", (unsigned long long)display_frames(), view, it[i].x, it[i].y, it[i].f->ours, sx, (const char *)G(RD32(nd + 0xe8) > 15 ? RD32(nd + 0xd4) : nd + 0xd4));
 		memcpy(G(nd + 0x30), &sx, 4); *(uint8_t *)G(nd + 0x9c) = 1; it[i].f->ours = sx;
 	}
+	if (vk3_aud_on()) for (int i = 0; i < n && vk3_aud_n < 1024; i++) if (!it[i].f) vk3_aud[vk3_aud_n++] = (Vk3Aud){view, vk3_aud_layer, it[i].k, it[i].al, it[i].l, it[i].r, it[i].y, 1, it[i].s}; else {
+		const uint32_t nd = it[i].n; const float w = it[i].w * it[i].sx / it[i].f->base, x = it[i].f->xb + it[i].dx, l = it[i].al == 0 ? x - 9 : it[i].al == 1 ? x - w / 2 : x - w;
+		vk3_aud[vk3_aud_n++] = (Vk3Aud){view, vk3_aud_layer, it[i].k, it[i].al, l, l + w, it[i].y, it[i].sx, (const char *)G(RD32(nd + 0xe8) > 15 ? RD32(nd + 0xd4) : nd + 0xd4)};
+	}
 }
 static void vk3_fit_tick(uint32_t m) {   /* m: the menu manager; its views +0x3c, how often each is open +0x5c */
 	static int on = -1; if (on < 0) { const char *e = getenv("RECOMP_VK3_FIT"); on = !(e && *e == '0') && !vk3_ja; }
@@ -1135,9 +1194,10 @@ static void vk3_fit_tick(uint32_t m) {   /* m: the menu manager; its views +0x3c
 		for (int Li = 0; la >= 0x81000000u && la < 0xe0000000u && Li < 6; Li++) {
 			const uint32_t ly = RD32(la + 4 * (uint32_t)Li), t = ly >= 0x81000000u && ly < 0xe0000000u ? RD32(ly + 0x10c) : 0;
 			if (t < 0x81000000u || t >= 0xe0000000u) break;
-			vk3_fit_layer(t, v);
+			vk3_aud_layer = Li; vk3_fit_layer(t, v);
 		}
 	}
+	if (vk3_aud_n) vk3_aud_report();
 }
 
 static struct { int on; float x0, x1, y0, y1; } vk3_date;   /* the girl's menu: its "date" plate */
@@ -1335,6 +1395,50 @@ static int vk3_hold30;                      /* a shop's minigame is on: 30 fps w
 uint32_t display_edge_us(void);             /* (runtime gfx/display.c) */
 static float vk3_k = 1.0f;                  /* this frame's time over 1/30 s (1 at the 30 fps setting) */
 static int vk3_tk = 1, vk3_tk_was = 1;      /* a 1/30 s step ends in this frame; ended in the last one */
+/* The game's heaps are locked only while the task manager runs its parallel phase (flag 4 of the heap's +0x40: the lock and the
+ * unlock each ask fn_81253358's [[0x8162fa0c]+0x98]+0x28). The render thread works outside that phase too: when the phase ended
+ * between its lock and its unlock, the heap stayed locked for good and the game stood still at the main thread's next allocation
+ * (2026-12-26, a menu opened in play); when it began in between, two threads were in the heap at once. So a heap with flag 4
+ * takes flag 2 (always locked) before its first use. vk3_heap: right before the lock's test, at all three places that take it.
+ * Tests: RECOMP_VK3_HEAP_RACE=old | wide | old,wide -- old: as the game has it; wide: once in 30
+ * frames the render thread takes and lets go the effects' heap with the game's own two functions, in only once the phase runs
+ * and out only after its end, so the old way hangs at once; log: who uses the heaps. */
+static int vk3_heap_test(void) {
+	static int m = -1;
+	if (m < 0) { const char *e = getenv("RECOMP_VK3_HEAP_RACE"); m = e ? (strstr(e, "old") ? 1 : 0) | (strstr(e, "wide") ? 2 : 0) | (strstr(e, "log") ? 4 : 0) : 0; }
+	return m;
+}
+static __thread int vk3_heap_forced;   /* inside vk3_heap_tick */
+/* wide: the forced lock and unlock wait, at most 50 ms, for the phase to run (on = 1) or to end; the ms it took, -1: not forced */
+static int vk3_heap_wide(Cpu *c, int on) {
+	if (!vk3_heap_forced) return -1;
+	const uint32_t s = RD32(0x8162fa0cu), t = s ? RD32(s + 0x98) : 0; int ms = 0;
+	if (!t) return -1;
+	while (!RD32(t + 0x28) == on && ms < 500) { struct timespec d = { 0, 100000 }; nanosleep(&d, 0); ms++; }
+	return ms / 10;
+}
+void recomp_hook_vk3_heap(Cpu *c) {
+	const uint32_t a = c->r[0] + 0x40, f = RD32(a);
+	if (vk3_heap_test() & 4) {   /* log: who takes the heaps besides the main thread: the thread's stack, the heap, the return addresses */
+		static uint32_t seen[256]; static int n; uint32_t k = c->r[13] & 0xffffe000u, r[7] = { 0 }; int m = 0;
+		for (uint32_t q = c->r[13]; q < c->r[13] + 0x180 && m < 7 && (q & 0xfff || q == c->r[13]); q += 4) { const uint32_t w = RD32(q); if ((w & 1) && w > 0x81000000u && w < 0x81450000u) r[m++] = w - 1; }
+		k ^= r[1] * 31 ^ r[2] * 7; int i = 0; while (i < n && seen[i] != k) i++;
+		if (i == n && n < 256 && ((c->r[13] >> 28) == 0xb || (f & 4))) { seen[n++] = k; fprintf(stderr, "vk3 heap user: sp %#x heap %#x flags %#x from %#x %#x %#x %#x %#x %#x\n", c->r[13], c->r[0], f, r[0], r[1], r[2], r[3], r[4], r[5]); }
+	}
+	vk3_heap_wide(c, 1);
+	if ((f & 6) == 4 && !(vk3_heap_test() & 1)) WR32(a, f | 2);
+}
+/* (tests only) right before the unlock's test (fn_8123f5c4) */
+void recomp_hook_vk3_heap_end(Cpu *c) {
+	static int n; const int ms = vk3_heap_wide(c, 0);
+	if (ms >= 0 && (++n <= 5 || n % 20 == 0)) fprintf(stderr, "vk3 heap: render thread held heap %#x to the phase's end, %d ms (%d)\n", c->r[0], ms, n);
+}
+static void vk3_heap_tick(Cpu *c) {   /* from vk3_pace: the render thread, once a frame */
+	static int k; if (!(vk3_heap_test() & 2) || ++k < 1500 || k % 30) return;
+	const uint32_t h = RD32(0x816b068cu); if (!h || !(RD32(h + 0x40) & 4)) return;
+	vk3_heap_forced = 1; guest_call(c, 0x8123f5ff, h, 0); guest_call(c, 0x8123f5c5, h, 0); vk3_heap_forced = 0;
+}
+
 /* fn_8125be7c, the system update, before it takes the frame's time. The time measured of a frame shakes by a part of a
  * millisecond; the picture is shown on the grid, so the time is put on whole periods of it (the rest is carried on: no time
  * is lost), and the motion is even. Then this frame's share of the console's 1/30 s for the counts below. */
@@ -1380,6 +1484,7 @@ void recomp_ihook_vk3_fx_step(Cpu *c, int reg) { (void)reg;
 static int vk3_snd_n;   /* sounds asked for so far */
 static int vk3_rates_cur(void) { return vk3_snd_n; }   /* (vk3_framescan.h) */
 void recomp_hook_vk3_pace(Cpu *c) {
+	vk3_heap_tick(c);
 	vk3_framescan_tick(c);
 	vk3_short_tick(c);
 	vk3_bar_tick();
@@ -1488,6 +1593,15 @@ void recomp_hook_vk3_pace(Cpu *c) {
 		  if (g && off < 0xc5db8) { fprintf(stderr, "vk3 poke: frame %llu: +0x%x 0x%x -> 0x%x\n", (unsigned long long)display_frames(), off, by ? RD8(g + off) : RD32(g + off), val); if (by) *(uint8_t *)G(g + off) = (uint8_t)val; else WR32(g + off, val); }
 		  vk3_pk_n = nh; vk3_pk = &hv[0].off; pk = *q == ',' ? q + 1 : NULL; }
 	  for (int i = 0; i < vk3_pk_n; i++) { const uint32_t g = RD32(0x81626520); if (g && vk3_pk[2 * i] < 0xc5db8) WR32(g + vk3_pk[2 * i], vk3_pk[2 * i + 1]); } }
+	{ /* RECOMP_VK3_VOLUME=<frame>:<voice>:<bgm>:<se>,... (test runs): the options' three volumes in %, stored and handed to the sound as the options page does
+	   * (the store keeps 100 - %; the setters fn_8120bcf6 / bd60 voice, bbd8 BGM, bc40 SE) */
+	  static const char *vk; static int init; if (!init) { init = 1; vk = getenv("RECOMP_VK3_VOLUME"); } unsigned at, v[3];
+	  if (vk && sscanf(vk, "%u:%u:%u:%u", &at, &v[0], &v[1], &v[2]) == 4 && display_frames() >= at) { static const char *key[3] = {"OPTION_VOLUME_VOICE", "OPTION_VOLUME_BGM", "OPTION_VOLUME_SE"}; static const uint32_t set[4] = {0x8120bcf7, 0x8120bd61, 0x8120bbd9, 0x8120bc41};
+		  vk = strchr(vk, ','); if (vk) vk++; const uint32_t st = guest_call(c, 0x8107f001, 0, 0);
+		  for (int i = 0; i < 3; i++) { uint32_t k = 0; for (uint32_t q = 0x81573000u; q < 0x81575000u && !k; q++) if (!strcmp((const char *)G(q), key[i])) k = q;
+			  if (k) guest_call4(c, 0x81221129, st, k, 100 - (v[i] > 100 ? 100 : v[i]), 0);
+			  fprintf(stderr, "vk3 volume: frame %llu: %s (0x%x) %u%%, stored %u\n", (unsigned long long)display_frames(), key[i], k, v[i], k ? guest_call(c, 0x81221061, st, k) : 0); }
+		  for (int i = 0; i < 4; i++) guest_call(c, set[i], 0, 0); } }
 	{ /* RECOMP_VK3_MENU_AS=<type>:<other> (test runs): the scripts' CallMenu of MENU_TYPE <type> opens <other> (its name's number in the table
 	   * 0x815900ec: number, name) -- a menu that needs its scene, e.g. 1:3 with the event OP_CharaMake: the machine's making */
 	  static int done; if (!done) { done = 1; const char *e = getenv("RECOMP_VK3_MENU_AS"); char *q; if (e && *e) { const uint32_t a = (uint32_t)strtoul(e, &q, 0), b = *q == ':' ? (uint32_t)strtoul(q + 1, NULL, 0) : a;

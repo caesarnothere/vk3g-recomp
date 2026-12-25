@@ -1,0 +1,5 @@
+# the heap race, old way (slot a) and fixed (slot b), side by side
+$r=(Resolve-Path (Join-Path $PSScriptRoot '..')).Path; Set-Location $r
+$jobs=@{a='old,wide';b='wide'}.GetEnumerator() | % { Start-Job -ArgumentList $_.Key,$_.Value,$r -ScriptBlock { param($s,$v,$r) Set-Location $r; $env:TIMEOUT='110'; .\tools\vk3-run.ps1 -Name "heap_$s" -Slot $s -Saves battle -Frames 600 -Every 60 -Sticks '60-105:128,128,255,128;120-1000:128,0,128,128' -Keys '300-304:8,400-404:4000,600-604:8,700-704:4000' -Env "RECOMP_GPU_ASYNC=1 RECOMP_VK3_HEAP_RACE=$v" *> "logs\heap_$s.log"; "$s ($v) exit $LASTEXITCODE" } }
+$jobs | Wait-Job -Timeout 200 | Receive-Job
+foreach($s in 'a','b'){ $t="external\nativ-win\ProjectNativ\library\decrypted\PCSG00307\recomp\test_${s}_win\test.log"; "== $s"; Get-Content logs\heap_$s.log -Tail 3 | % { $_.Substring(0,[Math]::Min(170,$_.Length)) }; $m=@(Select-String $t -Pattern 'vk3 heap:|heap user.*flags 0x[46]'); "heap lines $($m.Count)"; $m | Select-Object -Last 2 | % Line; Select-String $t -Pattern 'frame \d+:' | Select-Object -Last 1 | % Line; Get-Content $t -Tail 1 }
