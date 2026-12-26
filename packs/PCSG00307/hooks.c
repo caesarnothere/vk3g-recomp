@@ -1474,6 +1474,30 @@ void recomp_ihook_vk3_ts0(Cpu *c, int reg) { (void)reg; if (!vk3_tk) c->vfp.f[0]
 void recomp_ihook_vk3_ts1(Cpu *c, int reg) { (void)reg; if (!vk3_tk) c->vfp.f[1] = 0; }
 void recomp_ihook_vk3_ts4(Cpu *c, int reg) { (void)reg; if (!vk3_tk) c->vfp.f[4] = 0; }
 void recomp_ihook_vk3_ts5(Cpu *c, int reg) { (void)reg; if (!vk3_tk) c->vfp.f[5] = 0; }
+/* fn_812244e8(vm, name, text, size): a game script's text, right before it is compiled. The opening's narration and five more scenes give each
+ * voice line a time to be read out (WaitLittleAndPushButton) and count it in frames, a turn of the loop each: at 120 fps the line
+ * was cut off after a quarter of it (a player's report, 2026-12-26). The count goes by the time passed instead, as the scripts' own Wait does;
+ * written over the count and the debug print after it, the same length, in both languages. */
+void recomp_hook_vk3_script(Cpu *c) {
+	static const char old[] = "cnt++\r\n\t}\r\n\tPrint(\"count->[ \"+cnt+\" ]\")", ours[] = "cnt+=GetElapsedTime()*30\r\n\t}";
+	enum { N = sizeof old - 1, M = sizeof ours - 1 };
+	_Static_assert(M <= N, "the script's text cannot grow");
+	const uint32_t t = c->r[2], n = c->r[3];
+	if (t < 0x81000000u || n < N || n > 0x400000u) return;
+	for (uint32_t i = 0; i + N <= n; i++) {
+		if (RD8(t + i) != 'c') continue;
+		uint32_t k = 1; while (k < N && RD8(t + i + k) == (uint8_t)old[k]) k++;
+		if (k < N) continue;
+		for (k = 0; k < N; k++) WR8(t + i + k, k < M ? (uint8_t)ours[k] : ' ');
+		fprintf(stderr, "vk3 script: a voice line's wait goes by time\n");
+	}
+}
+/* fn_81007118, an element's fade: its speed (alpha / duration, endless for an instant fade) times the whole 1/30 s steps of
+ * this frame (the +0x2c of [0x8162d814]) -- at 60 and more often 0 of them, and endless x 0 is not a number: the alpha never came to its end,
+ * and the menu waited for it for good (stat points opened and closed: no key worked; a player's report, 2026-12-26).
+ * An instant fade ends in any frame. Right after both products. */
+void recomp_ihook_vk3_fade1(Cpu *c, int reg) { (void)reg; if (isnan(c->vfp.f[1])) c->vfp.f[1] = INFINITY; }
+void recomp_ihook_vk3_fade2(Cpu *c, int reg) { (void)reg; if (isnan(c->vfp.f[2])) c->vfp.f[2] = INFINITY; }
 void recomp_hook_vk3_lay_step(Cpu *c) { c->vfp.f[0] *= vk3_dt30(); }
 void recomp_ihook_vk3_fx_step(Cpu *c, int reg) { (void)reg;
 	static int tr = -1; if (tr < 0) tr = getenv("RECOMP_VK3_FX_TRACE") != 0;
@@ -1496,6 +1520,20 @@ void recomp_hook_vk3_pace(Cpu *c) {
 	  static int on = -1; if (on < 0) on = getenv("RECOMP_VK3_MENU_PROBE") != 0;
 	  static uint32_t obj[4], snap[4][0x100]; static uint8_t noisy[4][0x100];
 	  const uint32_t m = on ? guest_call(c, 0x8103c8e5, 0, 0) : 0;
+	  if (m) { /* the manager's change of menus (+0xa0: 0 the new one loads, 1 the old one closes, 2 the new one opens, 3 none on), and
+		   * what holds it when it lasts over 2 s: the elements whose fade (+0xac) has not come to its end, 2 (fn_81009a9c) */
+		  static uint32_t st = 99; static uint64_t since; static int said; const uint32_t s = RD32(m + 0xa0);
+		  if (s != st) { fprintf(stderr, "vk3 probe: frame %llu: menu change %u -> %u\n", (unsigned long long)display_frames(), st, s); st = s; since = display_frames(); said = 0; }
+		  if (s != 3 && !said && display_frames() - since > 2u * (unsigned)(display_frame_rate() > 30 ? display_frame_rate() : 30)) { said = 1;
+			  const uint32_t vs = RD32(m + 0x3c), cn = RD32(m + 0x4c);
+			  for (int v = 0; vs && v < 0x61; v++) { const uint32_t w = RD32(vs + 4 * v); if (!w || !RD32(cn + 4 * v)) continue;
+				  const int groups = (int)RD32(w + 0x38), copies = (int)RD32(w + 0x8c); int bad = 0;
+				  for (int k = 0; k < (copies > 0 ? copies : 1); k++) for (int g = 0; g < groups && g < 16; g++) {
+					  const uint32_t t = copies > 0 ? RD32(RD32(w + 0x90) + 4 * g) + 0x140 * k : RD32(RD32(w + 0x80) + 4 * g); if (t < 0x81000000u) continue;
+					  for (int e = 0; e < (int)RD32(t + 0x110); e++) { const uint32_t q = RD32(RD32(t + 0x10c) + 4 * e); if (q < 0x81000000u || (RD32(q + 0x10) & 0x10) || RD32(q + 0xac) == 2) continue;
+						  if (bad++ < 6) fprintf(stderr, "vk3 probe: held: view %d element %d: state %d, alpha %g, a ms %g, shown %u, wait %u\n", v, e, (int)RD32(q + 0xac), rdf(q + 0x2c), rdf(q + 0xb4), RD8(q + 0x9c), RD8(q + 0xc9)); } }
+				  fprintf(stderr, "vk3 probe: held: view %d: %d elements not at their end\n", v, bad); } }
+	  }
 	  if (m) {
 		  const unsigned long long f = (unsigned long long)display_frames();
 		  uint32_t want[4] = { RD32(m + 0xa8), RD32(m + 0x74), RD32(m + 0x78), RD32(m + 0x7c) };

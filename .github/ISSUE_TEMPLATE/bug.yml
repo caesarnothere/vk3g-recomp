@@ -39,6 +39,6 @@ body:
     attributes:
       label: Version
       description: The number at the bottom of the program's window
-      placeholder: "0.2.2"
+      placeholder: "0.2.3"
     validations:
       required: false

@@ -1,0 +1,14 @@
+diff --git a/runtime/gfx/gfx_gpu.c b/runtime/gfx/gfx_gpu.c
+--- a/runtime/gfx/gfx_gpu.c
++++ b/runtime/gfx/gfx_gpu.c
+@@ -7085,7 +7085,9 @@
+ 		hist_record(base, e, TSX(e, width), TSY(e, height), via_gpu);
+ 		{ const int m = __atomic_exchange_n(&hist_save_mark, 0, __ATOMIC_ACQ_REL); if (m) hist_save(m); }
+ 		{ static long at = -2; if (at == -2) { const char *v = getenv("RECOMP_FRAME_HISTORY_SAVE_AT"); at = v ? atol(v) : -1; }   /* RECOMP_FRAME_HISTORY_SAVE_AT=frame: F5's save without a window (tests) */
+-		  extern uint64_t display_frames(void); if (at >= 0 && (long)display_frames() >= at) { at = -1; hist_save(0); } }
++		  extern uint64_t display_frames(void); if (at >= 0 && (long)display_frames() >= at) {
++			static long every = -1; if (every < 0) { const char *v = getenv("RECOMP_FRAME_HISTORY_SAVE_EVERY"); every = v ? atol(v) : 0; }   /* (VK3 patch 0037) and again every n frames: long runs looked through for flicker */
++			at = every > 0 ? at + every : -1; hist_save(0); } }
+ 		if (via_gpu) {   /* (an sRGB-format frame would decode in a blit: copied raw on Vulkan, else it presents from its raw bytes below) */
+ 			/* the frame goes to the window from the GPU texture: no fence wait, encode and re-upload
+ 			 * per frame. Guest memory keeps the frame before this one until something reads it (a
