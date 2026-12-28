@@ -1,0 +1,38 @@
+diff --git a/runtime/gfx/usse_spirv.c b/runtime/gfx/usse_spirv.c
+--- a/runtime/gfx/usse_spirv.c
++++ b/runtime/gfx/usse_spirv.c
+@@ -1533,6 +1533,26 @@
+ 	for (int c = 0; c < 4; c++) if ((w->mask >> c) & 1 && w->dst.num + c / lpw == word) return 1;
+ 	return 0;
+ }
++/* a repeated I32MAD forms several pointers, a register each: one of its later repeats writes `word` -> the SA word of that
++ * repeat's addend, else -1. Its steps are the last SMLSI's before it (slot_off, imad_offsets), a register a repeat without one.
++ * Valhalla Knights 3's four-bone skinning: "smlsi dst 1 src0 1 src1 1 src2 0; i32mad x2 o2 = pa6 * 48 + sa46" -- o3 is the
++ * fourth bone's; every such character was drawn on the CPU (Nobles' Hall: 10 fps) */
++static int repeat_pointer_sa(const UOp *code, int j, int bank, int word) {
++	const UOp *w = &code[j], *t = 0;
++	if (w->reps < 2 || w->repmode != RM_SLMSI || w->dst.bank != bank || w->s2.bank != BK_SA) return -1;
++	if (!(w->op == OP_I32MAD && w->sub2 == 2) && !(w->op == OP_I32MAD2 && !w->sub2 && !(w->s2.negabs & 1))) return -1;
++	for (int k = j - 1; k >= 0 && !t; k--) { if (code[k].op == OP_SMLSI) t = &code[k]; else if (code[k].op == OP_SMBO) return -1; }
++	for (int r = w->reps - 1; r > 0; r--) {
++		int inc[4];
++		for (int sl = 0; sl < 4; sl++) {
++			const int v = t ? t->args[sl] : 1;
++			if ((v >> 8) & 1 && r > 3) return -1;
++			inc[sl] = (v >> 8) & 1 ? ((v & 0xff) >> (2 * r)) & 3 : r * (int8_t)(v & 0xff);
++		}
++		if (w->dst.num + inc[3] == word) return w->s2.num + inc[2];
++	}
++	return -1;
++}
+ static int ldst_pointer_sa(const UOp *code, int i) {
+ 	const UOp *op = &code[i];
+ 	if (op->s0.bank == BK_SA) return op->s0.num;
+@@ -1540,6 +1560,7 @@
+ 	for (int j = i - 1; j >= 0; j--) {   /* the latest writer of the base register */
+ 		const UOp *w = &code[j];
+ 		if (w->op == OP_NOP || w->op == OP_SMLSI || w->op == OP_SMBO || w->op == OP_BR || w->op == OP_KILL) continue;
++		{ const int sa = repeat_pointer_sa(code, j, op->s0.bank, op->s0.num); if (sa >= 0) return sa; }
+ 		if (!writes_word(w, op->s0.bank, op->s0.num)) continue;
+ 		if (w->op == OP_I32MAD && w->sub2 == 2 && w->s2.bank == BK_SA) return w->s2.num;   /* a full-width addend from SA: the pointer */
+ 		if (w->op == OP_I32MAD2 && !w->sub2 && w->s2.bank == BK_SA && !(w->s2.negabs & 1)) return w->s2.num;   /* I32MAD2's addend is always whole (Killzone's quarter-res pass: (960y + x) * 32 + SA11) */
