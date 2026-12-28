@@ -5,3 +5,4 @@
 0.2.2 90bf8371bf cb38b2ffc4 6c35bd32bd
 0.2.3 90bf8371bf df94f6ef51 6c35bd32bd
 0.2.4 90bf8371bf 64dd890cfe 6c35bd32bd
+0.2.5 eec9da01d5 5538f88d7c 6c35bd32bd

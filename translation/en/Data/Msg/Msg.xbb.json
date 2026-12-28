@@ -2298,7 +2298,7 @@
    },
    "GetItem": {
     "jp": "51d42444",
-    "text": "<FUKI_SYSTEM_WINDOW>\r\n<BLACK>You got <BLUE><ITEMNAME0></BLUE><BLACK>\nx<BLUE><MOJI0></BLUE>.</BLACK>"
+    "text": "<FUKI_SYSTEM_WINDOW>\r\n<BLACK>Obtained</BLACK> <BLUE><MOJI0></BLUE> <BLUE><ITEMNAME0></BLUE><BLACK>.</BLACK>"
    },
    "GetMoney": {
     "jp": "e0231e96",
@@ -3181,9 +3181,9 @@
     "fields": [
      "Msg",
      960,
-     "<FUKI_SYSTEM_WINDOW>\r\n<SPEED_IMME><BLACK>Obtained</BLACK>\n<BLUE><MOJI0></BLUE> <BLUE><ITEMNAME0></BLUE>.",
+     "<FUKI_SYSTEM_WINDOW>\r\n<SPEED_IMME><BLACK>Obtained</BLACK> <BLUE><MOJI0></BLUE> <BLUE><ITEMNAME0></BLUE><BLACK>.</BLACK>",
      "MES_ITEM_GET",
-     "<SPEED_IMME><BLACK>Obtained</BLACK>\n<BLUE><MOJI0></BLUE> <BLUE><ITEMNAME0></BLUE>."
+     "<SPEED_IMME><BLACK>Obtained</BLACK> <BLUE><MOJI0></BLUE> <BLUE><ITEMNAME0></BLUE><BLACK>.</BLACK>"
     ],
     "jp": "fe413220"
    },
@@ -24986,9 +24986,9 @@
     "fields": [
      "Msg",
      960,
-     "<FUKI_SYSTEM_WINDOW>\r\n<SPEED_IMME><BLACK>Obtained\n<BLUE><MOJI0></BLUE> <BLUE><ITEMNAME0></BLUE>.</BLACK>",
+     "<FUKI_SYSTEM_WINDOW>\r\n<SPEED_IMME><BLACK>Obtained</BLACK> <BLUE><MOJI0></BLUE> <BLUE><ITEMNAME0></BLUE><BLACK>.</BLACK>",
      "MES_ITEM_01",
-     "<SPEED_IMME><BLACK>Obtained\n<BLUE><MOJI0></BLUE> <BLUE><ITEMNAME0></BLUE>.</BLACK>",
+     "<SPEED_IMME><BLACK>Obtained</BLACK> <BLUE><MOJI0></BLUE> <BLUE><ITEMNAME0></BLUE><BLACK>.</BLACK>",
      "2013/07/22 00:00:00"
     ],
     "jp": "fe413220"
@@ -24997,9 +24997,9 @@
     "fields": [
      "Msg",
      960,
-     "<FUKI_SYSTEM_WINDOW>\r\n<SPEED_IMME><BLACK>Obtained\n<BLUE><MOJI0></BLUE> <BLUE><ITEMNAME0></BLUE>.</BLACK>",
+     "<FUKI_SYSTEM_WINDOW>\r\n<SPEED_IMME><BLACK>Obtained</BLACK> <BLUE><MOJI0></BLUE> <BLUE><ITEMNAME0></BLUE><BLACK>.</BLACK>",
      "MES_ITEM_02",
-     "<SPEED_IMME><BLACK>Obtained\n<BLUE><MOJI0></BLUE> <BLUE><ITEMNAME0></BLUE>.</BLACK>",
+     "<SPEED_IMME><BLACK>Obtained</BLACK> <BLUE><MOJI0></BLUE> <BLUE><ITEMNAME0></BLUE><BLACK>.</BLACK>",
      "2013/07/22 00:00:00"
     ],
     "jp": "fe413220"
@@ -25008,9 +25008,9 @@
     "fields": [
      "Msg",
      960,
-     "<FUKI_SYSTEM_WINDOW>\r\n<SPEED_IMME><BLACK>Obtained\n<BLUE><MOJI0></BLUE> <BLUE><ITEMNAME0></BLUE>.</BLACK>",
+     "<FUKI_SYSTEM_WINDOW>\r\n<SPEED_IMME><BLACK>Obtained</BLACK> <BLUE><MOJI0></BLUE> <BLUE><ITEMNAME0></BLUE><BLACK>.</BLACK>",
      "MES_ITEM_03",
-     "<SPEED_IMME><BLACK>Obtained\n<BLUE><MOJI0></BLUE> <BLUE><ITEMNAME0></BLUE>.</BLACK>",
+     "<SPEED_IMME><BLACK>Obtained</BLACK> <BLUE><MOJI0></BLUE> <BLUE><ITEMNAME0></BLUE><BLACK>.</BLACK>",
      "2013/07/22 00:00:00"
     ],
     "jp": "fe413220"
@@ -25019,9 +25019,9 @@
     "fields": [
      "Msg",
      960,
-     "<FUKI_SYSTEM_WINDOW>\r\n<SPEED_IMME><BLACK>Obtained\n<BLUE><MOJI0></BLUE> <BLUE><ITEMNAME0></BLUE>.</BLACK>",
+     "<FUKI_SYSTEM_WINDOW>\r\n<SPEED_IMME><BLACK>Obtained</BLACK> <BLUE><MOJI0></BLUE> <BLUE><ITEMNAME0></BLUE><BLACK>.</BLACK>",
      "MES_ITEM_04",
-     "<SPEED_IMME><BLACK>Obtained\n<BLUE><MOJI0></BLUE> <BLUE><ITEMNAME0></BLUE>.</BLACK>",
+     "<SPEED_IMME><BLACK>Obtained</BLACK> <BLUE><MOJI0></BLUE> <BLUE><ITEMNAME0></BLUE><BLACK>.</BLACK>",
      "2013/07/22 00:00:00"
     ],
     "jp": "fe413220"
@@ -38995,9 +38995,9 @@
     "fields": [
      "Msg",
      960,
-     "<FUKI_SYSTEM_WINDOW>\r\n<SPEED_IMME><BLACK>Obtained\n<BLUE><MOJI0></BLUE></BLACK> <BLUE><ITEMNAME0></BLUE>.",
+     "<FUKI_SYSTEM_WINDOW>\r\n<SPEED_IMME><BLACK>Obtained</BLACK> <BLUE><MOJI0></BLUE> <BLUE><ITEMNAME0></BLUE><BLACK>.</BLACK>",
      "MES_ITEM1",
-     "<SPEED_IMME><BLACK>Obtained\n<BLUE><MOJI0></BLUE></BLACK> <BLUE><ITEMNAME0></BLUE>."
+     "<SPEED_IMME><BLACK>Obtained</BLACK> <BLUE><MOJI0></BLUE> <BLUE><ITEMNAME0></BLUE><BLACK>.</BLACK>"
     ],
     "jp": "0adbc65a"
    },
@@ -39005,9 +39005,9 @@
     "fields": [
      "Msg",
      960,
-     "<FUKI_SYSTEM_WINDOW>\r\n<SPEED_IMME><BLACK>Obtained\n<BLUE><MOJI0></BLUE></BLACK> <BLUE><ITEMNAME0></BLUE>.",
+     "<FUKI_SYSTEM_WINDOW>\r\n<SPEED_IMME><BLACK>Obtained</BLACK> <BLUE><MOJI0></BLUE> <BLUE><ITEMNAME0></BLUE><BLACK>.</BLACK>",
      "MES_ITEM10",
-     "<SPEED_IMME><BLACK>Obtained\n<BLUE><MOJI0></BLUE></BLACK> <BLUE><ITEMNAME0></BLUE>."
+     "<SPEED_IMME><BLACK>Obtained</BLACK> <BLUE><MOJI0></BLUE> <BLUE><ITEMNAME0></BLUE><BLACK>.</BLACK>"
     ],
     "jp": "0adbc65a"
    },
@@ -39015,9 +39015,9 @@
     "fields": [
      "Msg",
      960,
-     "<FUKI_SYSTEM_WINDOW>\r\n<SPEED_IMME><BLACK>Obtained\n<BLUE><MOJI0></BLUE></BLACK> <BLUE><ITEMNAME0></BLUE>.",
+     "<FUKI_SYSTEM_WINDOW>\r\n<SPEED_IMME><BLACK>Obtained</BLACK> <BLUE><MOJI0></BLUE> <BLUE><ITEMNAME0></BLUE><BLACK>.</BLACK>",
      "MES_ITEM2",
-     "<SPEED_IMME><BLACK>Obtained\n<BLUE><MOJI0></BLUE></BLACK> <BLUE><ITEMNAME0></BLUE>."
+     "<SPEED_IMME><BLACK>Obtained</BLACK> <BLUE><MOJI0></BLUE> <BLUE><ITEMNAME0></BLUE><BLACK>.</BLACK>"
     ],
     "jp": "0adbc65a"
    },
@@ -39025,9 +39025,9 @@
     "fields": [
      "Msg",
      960,
-     "<FUKI_SYSTEM_WINDOW>\r\n<SPEED_IMME><BLACK>Obtained\n<BLUE><MOJI0></BLUE></BLACK> <BLUE><ITEMNAME0></BLUE>.",
+     "<FUKI_SYSTEM_WINDOW>\r\n<SPEED_IMME><BLACK>Obtained</BLACK> <BLUE><MOJI0></BLUE> <BLUE><ITEMNAME0></BLUE><BLACK>.</BLACK>",
      "MES_ITEM3",
-     "<SPEED_IMME><BLACK>Obtained\n<BLUE><MOJI0></BLUE></BLACK> <BLUE><ITEMNAME0></BLUE>."
+     "<SPEED_IMME><BLACK>Obtained</BLACK> <BLUE><MOJI0></BLUE> <BLUE><ITEMNAME0></BLUE><BLACK>.</BLACK>"
     ],
     "jp": "0adbc65a"
    },
@@ -39035,9 +39035,9 @@
     "fields": [
      "Msg",
      960,
-     "<FUKI_SYSTEM_WINDOW>\r\n<SPEED_IMME><BLACK>Obtained\n<BLUE><MOJI0></BLUE></BLACK> <BLUE><ITEMNAME0></BLUE>.",
+     "<FUKI_SYSTEM_WINDOW>\r\n<SPEED_IMME><BLACK>Obtained</BLACK> <BLUE><MOJI0></BLUE> <BLUE><ITEMNAME0></BLUE><BLACK>.</BLACK>",
      "MES_ITEM4",
-     "<SPEED_IMME><BLACK>Obtained\n<BLUE><MOJI0></BLUE></BLACK> <BLUE><ITEMNAME0></BLUE>."
+     "<SPEED_IMME><BLACK>Obtained</BLACK> <BLUE><MOJI0></BLUE> <BLUE><ITEMNAME0></BLUE><BLACK>.</BLACK>"
     ],
     "jp": "0adbc65a"
    },
@@ -39045,9 +39045,9 @@
     "fields": [
      "Msg",
      960,
-     "<FUKI_SYSTEM_WINDOW>\r\n<SPEED_IMME><BLACK>Obtained\n<BLUE><MOJI0></BLUE></BLACK> <BLUE><ITEMNAME0></BLUE>.",
+     "<FUKI_SYSTEM_WINDOW>\r\n<SPEED_IMME><BLACK>Obtained</BLACK> <BLUE><MOJI0></BLUE> <BLUE><ITEMNAME0></BLUE><BLACK>.</BLACK>",
      "MES_ITEM5",
-     "<SPEED_IMME><BLACK>Obtained\n<BLUE><MOJI0></BLUE></BLACK> <BLUE><ITEMNAME0></BLUE>."
+     "<SPEED_IMME><BLACK>Obtained</BLACK> <BLUE><MOJI0></BLUE> <BLUE><ITEMNAME0></BLUE><BLACK>.</BLACK>"
     ],
     "jp": "0adbc65a"
    },
@@ -39055,9 +39055,9 @@
     "fields": [
      "Msg",
      960,
-     "<FUKI_SYSTEM_WINDOW>\r\n<SPEED_IMME><BLACK>Obtained\n<BLUE><MOJI0></BLUE></BLACK> <BLUE><ITEMNAME0></BLUE>.",
+     "<FUKI_SYSTEM_WINDOW>\r\n<SPEED_IMME><BLACK>Obtained</BLACK> <BLUE><MOJI0></BLUE> <BLUE><ITEMNAME0></BLUE><BLACK>.</BLACK>",
      "MES_ITEM6",
-     "<SPEED_IMME><BLACK>Obtained\n<BLUE><MOJI0></BLUE></BLACK> <BLUE><ITEMNAME0></BLUE>."
+     "<SPEED_IMME><BLACK>Obtained</BLACK> <BLUE><MOJI0></BLUE> <BLUE><ITEMNAME0></BLUE><BLACK>.</BLACK>"
     ],
     "jp": "0adbc65a"
    },
@@ -39065,9 +39065,9 @@
     "fields": [
      "Msg",
      960,
-     "<FUKI_SYSTEM_WINDOW>\r\n<SPEED_IMME><BLACK>Obtained\n<BLUE><MOJI0></BLUE></BLACK> <BLUE><ITEMNAME0></BLUE>.",
+     "<FUKI_SYSTEM_WINDOW>\r\n<SPEED_IMME><BLACK>Obtained</BLACK> <BLUE><MOJI0></BLUE> <BLUE><ITEMNAME0></BLUE><BLACK>.</BLACK>",
      "MES_ITEM7",
-     "<SPEED_IMME><BLACK>Obtained\n<BLUE><MOJI0></BLUE></BLACK> <BLUE><ITEMNAME0></BLUE>."
+     "<SPEED_IMME><BLACK>Obtained</BLACK> <BLUE><MOJI0></BLUE> <BLUE><ITEMNAME0></BLUE><BLACK>.</BLACK>"
     ],
     "jp": "0adbc65a"
    },
@@ -39075,9 +39075,9 @@
     "fields": [
      "Msg",
      960,
-     "<FUKI_SYSTEM_WINDOW>\r\n<SPEED_IMME><BLACK>Obtained\n<BLUE><MOJI0></BLUE></BLACK> <BLUE><ITEMNAME0></BLUE>.",
+     "<FUKI_SYSTEM_WINDOW>\r\n<SPEED_IMME><BLACK>Obtained</BLACK> <BLUE><MOJI0></BLUE> <BLUE><ITEMNAME0></BLUE><BLACK>.</BLACK>",
      "MES_ITEM8",
-     "<SPEED_IMME><BLACK>Obtained\n<BLUE><MOJI0></BLUE></BLACK> <BLUE><ITEMNAME0></BLUE>."
+     "<SPEED_IMME><BLACK>Obtained</BLACK> <BLUE><MOJI0></BLUE> <BLUE><ITEMNAME0></BLUE><BLACK>.</BLACK>"
     ],
     "jp": "0adbc65a"
    },
@@ -39085,9 +39085,9 @@
     "fields": [
      "Msg",
      960,
-     "<FUKI_SYSTEM_WINDOW>\r\n<SPEED_IMME><BLACK>Obtained\n<BLUE><MOJI0></BLUE></BLACK> <BLUE><ITEMNAME0></BLUE>.",
+     "<FUKI_SYSTEM_WINDOW>\r\n<SPEED_IMME><BLACK>Obtained</BLACK> <BLUE><MOJI0></BLUE> <BLUE><ITEMNAME0></BLUE><BLACK>.</BLACK>",
      "MES_ITEM9",
-     "<SPEED_IMME><BLACK>Obtained\n<BLUE><MOJI0></BLUE></BLACK> <BLUE><ITEMNAME0></BLUE>."
+     "<SPEED_IMME><BLACK>Obtained</BLACK> <BLUE><MOJI0></BLUE> <BLUE><ITEMNAME0></BLUE><BLACK>.</BLACK>"
     ],
     "jp": "0adbc65a"
    }
@@ -51662,7 +51662,7 @@
    },
    "MSG_00_11": {
     "jp": "0adbc65a",
-    "text": "<FUKI_SYSTEM_WINDOW>\r\n<SPEED_IMME>You got <BLUE><ITEMNAME0></BLUE><BLACK>\nx<BLUE><MOJI0></BLUE><BLACK>.</BLACK>"
+    "text": "<FUKI_SYSTEM_WINDOW>\r\n<SPEED_IMME><BLACK>Obtained</BLACK> <BLUE><MOJI0></BLUE> <BLUE><ITEMNAME0></BLUE><BLACK>.</BLACK>"
    }
   },
   "MES_NPC_CHAGAN": {
@@ -85682,23 +85682,23 @@
   "WeaponPrefix": {
    "WeaponPrefix00": {
     "jp": "1ac868f5",
-    "text": "Fool's"
+    "text": "Fool's "
    },
    "WeaponPrefix01": {
     "jp": "3fc27812",
-    "text": "Victor's"
+    "text": "Victor's "
    },
    "WeaponPrefix02": {
     "jp": "a240defe",
-    "text": "Hero's"
+    "text": "Hero's "
    },
    "WeaponPrefix03": {
     "jp": "5ddaf704",
-    "text": "King's"
+    "text": "King's "
    },
    "WeaponPrefix04": {
     "jp": "a6e7caae",
-    "text": "God's"
+    "text": "God's "
    }
   }
  },

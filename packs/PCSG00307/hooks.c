@@ -1428,6 +1428,49 @@ void recomp_hook_vk3_heap(Cpu *c) {
 	vk3_heap_wide(c, 1);
 	if ((f & 6) == 4 && !(vk3_heap_test() & 1)) WR32(a, f | 2);
 }
+/* The end of a movie. Every frame the main thread queues "draw the movie's node" (fn_812a4306) and the render thread does it later
+ * (fn_812a4432: the player is asked for its frame). At the end the main thread closes the player (fn_812a4e14) and at its next step deletes
+ * the node, the movie and the player's owner (fn_811ad6da) without a look at what is still queued: a render thread one frame behind
+ * drew from freed memory, where the title's picture was being loaded -- the video library walked a list without an end: a stack
+ * overflow at the end of the first logo (seen once, 2026-12-28). Now a draw and a close or delete take turns, and a queued draw
+ * of a deleted node draws nothing.
+ * RECOMP_VK3_MOVIE_RACE (tests): old: as the game had it; wide: after a close the render thread is late (0.3 s a draw); log. */
+static pthread_mutex_t vk3_movie_mx = PTHREAD_MUTEX_INITIALIZER; static __thread int vk3_movie_in; static volatile int vk3_movie_closed;
+static uint32_t vk3_movie_dead[16]; static int vk3_movie_ndead;   /* deleted nodes (under the lock) */
+static int vk3_movie_test(void) {
+	static int m = -1;
+	if (m < 0) { const char *e = getenv("RECOMP_VK3_MOVIE_RACE"); m = e ? (strstr(e, "old") ? 1 : 0) | (strstr(e, "wide") ? 2 : 0) | (strstr(e, "log") ? 4 : 0) : 0; }
+	return m;
+}
+static void vk3_movie_lock(void) { if (!(vk3_movie_test() & 1) && !vk3_movie_in) { pthread_mutex_lock(&vk3_movie_mx); vk3_movie_in = 1; } }
+static void vk3_movie_unlock(void) { if (vk3_movie_in) { vk3_movie_in = 0; pthread_mutex_unlock(&vk3_movie_mx); } }
+static int vk3_movie_find(uint32_t node) { for (int i = 0; i < 16; i++) if (node && vk3_movie_dead[i] == node) return i; return -1; }
+/* fn_812a4432(node), in: the render thread draws */
+void recomp_hook_vk3_movie_draw(Cpu *c) {
+	if (vk3_movie_test() & 2 && vk3_movie_closed) { struct timespec d = { 0, 300000000 }; nanosleep(&d, 0); }
+	vk3_movie_lock();
+	if (vk3_movie_find(c->r[0]) < 0) return;
+	fprintf(stderr, "vk3 movie: a draw of a deleted node %#x%s\n", c->r[0], vk3_movie_test() & 1 ? "" : ", skipped");
+	if (vk3_movie_test() & 1) return;
+	static uint32_t none; if (!none) { none = guest_alloc(0x40, 16); memset(G(none), 0, 0x40); }
+	c->r[0] = none;   /* (a node without a movie: the function does nothing) */
+}
+void recomp_ihook_vk3_movie_drawn(Cpu *c, int rd) { (void)c; (void)rd; vk3_movie_unlock(); }   /* its only way out (0x812a444a) */
+void recomp_ihook_vk3_movie_close(Cpu *c, int rd) { (void)c; (void)rd; vk3_movie_lock(); }     /* right before the close (0x812a4e60) */
+void recomp_ihook_vk3_movie_gone(Cpu *c, int rd) {                                             /* the handle is 0 (0x812a4e6a) */
+	(void)c; (void)rd; vk3_movie_closed = 1; vk3_movie_unlock(); if (vk3_movie_test() & 4) fprintf(stderr, "vk3 movie: closed\n");
+}
+/* fn_812a41a0(node), the constructor: the address is a live node again */
+void recomp_hook_vk3_movie_node(Cpu *c) { pthread_mutex_lock(&vk3_movie_mx); const int i = vk3_movie_find(c->r[0]); if (i >= 0) vk3_movie_dead[i] = 0; vk3_movie_closed = 0; pthread_mutex_unlock(&vk3_movie_mx); }
+/* the destructors (fn_812a4208, fn_812a4236; fn_812a4272, fn_812a42b6 get node + 4); the node goes first, the player's owner after it */
+static void vk3_movie_delete(uint32_t node) {
+	pthread_mutex_lock(&vk3_movie_mx);
+	if (vk3_movie_find(node) < 0) vk3_movie_dead[vk3_movie_ndead++ & 15] = node;
+	pthread_mutex_unlock(&vk3_movie_mx);
+	if (vk3_movie_test() & 4) fprintf(stderr, "vk3 movie: node %#x deleted, the render thread's last word on it: %u\n", node, RD32(node + 0x2c));
+}
+void recomp_hook_vk3_movie_del(Cpu *c) { vk3_movie_delete(c->r[0]); }
+void recomp_hook_vk3_movie_del4(Cpu *c) { vk3_movie_delete(c->r[0] - 4); }
 /* (tests only) right before the unlock's test (fn_8123f5c4) */
 void recomp_hook_vk3_heap_end(Cpu *c) {
 	static int n; const int ms = vk3_heap_wide(c, 0);
@@ -1622,6 +1665,21 @@ void recomp_hook_vk3_pace(Cpu *c) {
 			  if (off >= wait + 80 && (off - wait - 80) % 30 == 0 && ns) vk3_sv_press = 2;
 		  }
 	  } }
+	{ /* a weapon found gets its name once ("Fool's " + "Short Bow"), and the save keeps it (name[0x40]): up to 0.2.4 our text had the first
+	   * part without its space, so saves hold "Fool'sShort Bow". The space is put back in the game data block, every ~4 s (a load may come any time) */
+	  static const char *const pre[5] = {"Fool's", "Victor's", "Hero's", "King's", "God's"};
+	  const uint32_t g = RD32(0x81626520);
+	  if (g && !vk3_ja && display_frames() % 128 == 0) {
+		  char *const b = (char *)G(g), *const e = b + 0xc5db8 - 0x40;
+		  for (char *q = b + 8; q < e && (q = (char *)memchr(q, '\'', (size_t)(e - q))) != NULL; q++) {
+			  if (q[1] != 's' || q[2] < 'A' || q[2] > 'Z') continue;
+			  for (int i = 0; i < 5; i++) {
+				  const size_t n = strlen(pre[i]); char *const w = q + 2 - n;
+				  if (memcmp(w, pre[i], n) || (w[-1] >= 0x20 && w[-1] < 0x7f)) continue;
+				  const size_t l = strnlen(w, 0x40); if (l + 1 >= 0x40) break;
+				  memmove(w + n + 1, w + n, l - n + 1); w[n] = ' ';
+				  fprintf(stderr, "vk3 names: frame %llu: \"%s\" (+0x%x)\n", (unsigned long long)display_frames(), w, (unsigned)(w - b)); break;
+			  } } } }
 	{ /* RECOMP_VK3_POKE=<frame>:<offset>:<value>[b],... (test runs): writes a word (b: a byte; h: again every frame) of the game data block (DAT_81626520, the
 	   * savedata's layout) at that frame -- what a load resets, e.g. an illness: 0x3f800000 at a hero's +0x1b8 */
 	  static const char *pk; static int init; if (!init) { init = 1; pk = getenv("RECOMP_VK3_POKE"); }

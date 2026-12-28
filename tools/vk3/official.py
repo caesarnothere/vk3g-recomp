@@ -310,6 +310,37 @@ def cmd_count():
     print(f"all: {len(take)} official, {len(stay)} stay ours")
 
 
+# what an item's hidden skill adds: tag -> the columns of SkillParamTable.pp, (plain number, per cent)
+GAINS = {"STR": (161, 0), "VIT": (162, 0), "TEC": (163, 0), "INT": (164, 0), "SPI": (165, 0), "DEX": (166, 0), "Max Weight": (175, 0), "Max HP": (168, 176),
+         "Max SP": (169, 177), "Melee": (0, 178), "Ranged": (0, 179), "Magic": (0, 180), "Defense": (0, 181), "Magic Def.": (0, 182)}
+
+
+def gains(doc):
+    """"[Max HP Up]" -> "[Max HP +500]" in the items' effect lines. The game itself never shows these numbers (the details say 0: the
+    gain is in a hidden skill; a player's question, 2026-12-28): item column 5 -> ItemSpecialEffect.pp (kind 5) -> the skill's columns."""
+    recs = lambda d: [r["fields"] for r in xbb.papa_records(d, xbb.column_types(d)) if r.get("fields")]  # noqa: E731
+    file = lambda rel: T.game_file(X.APP0, X.PATCH0, P + rel)  # noqa: E731
+    items, effects = recs(file("ItemDataTable.pp")), recs(file("ItemSpecialEffect.pp"))
+    skills = {f[1]: f for e in xbb.read(file("SkillData.xbb")) if e["name"] == "SkillParamTable.pp" for f in recs(e["data"])}
+    n = 0
+    for k, c in doc["tables"][""]["records"].items():
+        e = effects[items[int(k)][5]] if "124" in c and 0 < items[int(k)][5] < len(effects) else None
+        if not e or e[2] != 5:
+            continue
+        sk = skills[e[3]]
+
+        def put(m):
+            v, per = [(x - (1 << 32) if x >> 31 else x) for x in (sk[i] if i else 0 for i in GAINS.get(m.group(1), (0, 0)))]
+            if (v or per) and ((v or per) > 0) == (m.group(2) == "Up"):
+                return "[%s %+d%s]" % (m.group(1), v or per, "" if v else "%")
+            return m.group()
+        new = re.sub(r"\[([^\]]+?) (Up|Down)\]", put, c["124"][1])
+        if new != c["124"][1]:
+            c["124"] = [c["124"][0], new, 1]
+            n += 1
+    return n
+
+
 def cmd_build(out):
     take, stay, cells = layer()
     ren, moved, lost = renames(take), {}, []
@@ -347,6 +378,7 @@ def cmd_build(out):
             doc(rel)["tables"][name]["records"][k][c] = [T.crc(r["jp"]), en, 1]
     for i, (r, en) in prog.items():
         doc(T.EBOOT)["strings"][i[2:]] = [T.crc(r["jp"]), en, 1]
+    numbers = gains(doc(P + "ItemDataTable.pp"))
     with open(os.path.join(os.path.dirname(US), "renamed.tsv"), "w", encoding="utf-8", newline="\n") as f:
         for i, en in moved.items():
             f.write("\t".join((i, stay[i][0]["en"], en)).replace("\r", "").replace("\n", "\\n") + "\n")
@@ -355,7 +387,7 @@ def cmd_build(out):
         with open(os.path.join(out, *rel.split("/")) + ".json", "w", encoding="utf-8", newline="\n") as f:
             json.dump(d, f, ensure_ascii=False, indent=1, sort_keys=True)
     print(f"{out}: {len(take)} official lines over ours; {len(ren)} names, {len(moved)} of our lines follow them, "
-          f"{len(lost)} do not fit (work/us/renamed.tsv); {len(prog)} names in the program")
+          f"{len(lost)} do not fit (work/us/renamed.tsv); {len(prog)} names in the program; {numbers} items show what they add")
 
 
 def cmd_names():
